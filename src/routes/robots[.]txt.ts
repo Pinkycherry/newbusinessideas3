@@ -32,7 +32,7 @@ const BODY = () =>
         `Sitemap: ${siteUrl()}/sitemap-index.xml`,
         "",
       ]
-    : ["User-agent: *", "Allow: /", ""] // crawl stays open so every page's noindex is read; no sitemap
+    : ["# Private while the founder prepares this site. No crawler of any kind is invited.", "User-agent: *", "Disallow: /", ""]
   ).join("\n");
 
 export const Route = createFileRoute("/robots.txt")({
