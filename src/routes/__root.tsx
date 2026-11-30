@@ -21,7 +21,7 @@ import { PageTransition } from "../motion";
 import { catalogQuery } from "../lib/catalog";
 import { getPageResources } from "../lib/resources.functions";
 import { JsonLd, organisationSchema } from "@/lib/schema";
-import { canonicalUrl } from "../lib/site-config";
+import { canonicalUrl, siteIndexable } from "../lib/site-config";
 import { SiteInteractions } from "@/components/v2/site-interactions";
 
 /**
@@ -216,9 +216,9 @@ function CanonicalLink() {
  * change. Nothing else in the tree needs to know.
  */
 function RobotsMeta() {
-  // AdSense approval (founder, 6 Nov 2026): no site-wide noindex,nofollow. Hub and topic pages are
-  // indexed; idea and calculator pages set their own "noindex, follow".
-  return null;
+  // Founder decision (1 Dec 2026): site-wide noindex,nofollow while this app is not the AdSense site.
+  if (siteIndexable()) return null;
+  return <meta name="robots" content="noindex,nofollow" />;
 }
 
 /** The blog's body-portalled sticky CTA still inherits Geist. Other route
@@ -276,14 +276,6 @@ function RootShell({ children }: { children: ReactNode }) {
         <FontStylesheet />
         <CanonicalLink />
         <RobotsMeta />
-        {/* Google AdSense: site verification and the ads script (owner, ca-pub-8835654119501794).
-            Restored 15 Nov 2026: it existed only in _live/ and never reached the deployed head. */}
-        <meta name="google-adsense-account" content="ca-pub-8835654119501794" />
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8835654119501794"
-          crossOrigin="anonymous"
-        />
         {/* The publishing entity, declared once for the whole site rather than
             per route. Every page already said what it was about; none said who
             stands behind it, which is the E-E-A-T signal that was missing. */}

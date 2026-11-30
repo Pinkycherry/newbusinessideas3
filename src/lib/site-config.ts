@@ -88,8 +88,10 @@ export function contactEmail(): string {
  * the index for months.
  */
 export function siteIndexable(): boolean {
-  const raw = typeof process !== "undefined" ? process.env?.["SITE_INDEXABLE"] : undefined;
-  return (raw ?? "").trim().toLowerCase() !== "false";
+  // Founder decision (1 Dec 2026): this app moves to the premium domain and must stay
+  // noindex,nofollow everywhere, with no sitemaps, until the founder says otherwise.
+  // bbusiness.online now runs on WordPress and is the only site under AdSense review.
+  return false;
 }
 
 /**
