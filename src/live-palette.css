@@ -1,6 +1,6 @@
 /*
  * AdSense swap (founder, 6 Nov 2026): the new layouts keep their structure but use the live
- * bbusiness.online colours. Tailwind's blue and violet scales, which the new layouts use for
+ * businessidea.io colours. Tailwind's blue and violet scales, which the new layouts use for
  * accents, are pointed at the live primary indigo (--primary #4643ba in styles.css).
  * Unlayered on purpose so it wins over Tailwind's @layer theme values.
  */

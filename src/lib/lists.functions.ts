@@ -202,7 +202,7 @@ export const getListPage = createServerFn({ method: "GET" })
     };
   });
 
-// Live bbusiness.online listicle functions kept for /list and /list/$slug (6 Nov 2026).
+// Live businessidea.io listicle functions kept for /list and /list/$slug (6 Nov 2026).
 export {
   getListicle,
   getListicleIndex,

@@ -115,7 +115,7 @@ export function IdeaArticle({ data }: { data: IdeaArticleData }) {
             ))}
           </dl>
         )}
-        <p className="mt-5 flex items-center gap-2 text-xs text-slate-500"><ShieldCheck size={15} className="text-[#4643ba]" /><a href="/about" className="font-semibold text-slate-700 hover:text-[#4643ba]">bbusiness.online</a>{data.published && <span>· Published {new Date(data.published).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>}</p>
+        <p className="mt-5 flex items-center gap-2 text-xs text-slate-500"><ShieldCheck size={15} className="text-[#4643ba]" /><a href="/about" className="font-semibold text-slate-700 hover:text-[#4643ba]">businessidea.io</a>{data.published && <span>· Published {new Date(data.published).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>}</p>
       </div>
     </div>
 

@@ -1,5 +1,5 @@
 /**
- * The glass and 3D system for bbusiness.online (6 Nov 2026), first used on the home page.
+ * The glass and 3D system for businessidea.io (6 Nov 2026), first used on the home page.
  * Plain CSS so any page can reuse it with one <style> tag: buttons (.g-btn, .g-btn-light),
  * frosted tiles (.g-tile), 3D icons (.g-icon + colour), the hub disc (.g-hub), flowing
  * connector lines (.g-flow), numbered glass cards (.g-step) and the scroll reveal.

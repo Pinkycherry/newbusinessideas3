@@ -1,5 +1,5 @@
 /*
- * BBI India Idea Atlas. Loaded ONLY by the /india/ideas routes (route
+ * BusinessIdea.io India Idea Atlas. Loaded ONLY by the /india/ideas routes (route
  * `head.links`), never from styles.css.
  *
  * Every selector starts `.india-atlas.ia`: two classes on the root, then the

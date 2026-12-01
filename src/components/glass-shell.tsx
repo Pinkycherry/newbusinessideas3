@@ -48,16 +48,16 @@ export function GlassHeader() {
   return (
     <header className="gh-header">
       <div className="gh-nav">
-        <Link to="/" className="gh-brand" aria-label="bbusiness.online home" onClick={() => setMenuOpen(false)}>
+        <Link to="/" className="gh-brand" aria-label="businessidea.io home" onClick={() => setMenuOpen(false)}>
           <span className="gh-brand-mark" aria-hidden="true">b<span>.</span></span>
-          <span className="gh-brand-name">bbusiness<span>.online</span></span>
+          <span className="gh-brand-name">businessidea<span>.io</span></span>
         </Link>
         <nav className="gh-nav-links" aria-label="Main navigation">
           {navGroups.map((group) => (
             <details className="gh-nav-group" key={group.label}>
               <summary>{group.label}<ChevronDown size={14} aria-hidden="true" /></summary>
               <div className="gh-nav-dropdown">
-                <span className="gh-nav-dropdown-label">{group.label} at BBI</span>
+                <span className="gh-nav-dropdown-label">{group.label} at BusinessIdea.io</span>
                 {group.links.map((item) => (
                   <Link key={item.label} to={item.to} onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); }}>
                     <span><strong>{item.label}</strong><small>{item.description}</small></span><ArrowUpRight size={17} aria-hidden="true" />

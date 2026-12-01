@@ -12,9 +12,9 @@ import { absoluteUrl } from "@/lib/schema";
 export const Route = createFileRoute("/topics")({
   head: () => ({
     meta: [
-      { title: "Answers for India: starting, checking and funding a small business | bbusiness.online" },
+      { title: "Answers for India: starting, checking and funding a small business | businessidea.io" },
       { name: "description", content: "Plain answers for Indian founders: how to check an idea, how much money you need, where funding comes from and which numbers to track. Free to read." },
-      { property: "og:title", content: "Answers for India | bbusiness.online" },
+      { property: "og:title", content: "Answers for India | businessidea.io" },
     ],
     links: [{ rel: "canonical", href: absoluteUrl("/topics") }],
   }),

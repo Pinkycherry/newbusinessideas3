@@ -6,8 +6,8 @@ import { contactEmail } from "@/lib/site-config";
 export const Route = createFileRoute("/cookie-policy")({
   head: () =>
     metaFor(
-      "Cookie Policy | BBI – Bro Business Ideas",
-      "Which cookies and browser storage BBI uses today, and what changes if we show Google ads.",
+      "Cookie Policy | BusinessIdea.io",
+      "Which cookies and browser storage BusinessIdea.io uses today, and what changes if we show Google ads.",
     ),
   component: CookiePolicyPage,
 });

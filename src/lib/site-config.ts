@@ -6,7 +6,9 @@
  */
 export function siteUrl(): string {
   const fromEnv = typeof process !== "undefined" ? process.env?.["SITE_URL"] : undefined;
-  return (fromEnv?.trim() || "https://bbusiness.online").replace(/\/+$/, "");
+  // bbusiness.online is a separate WordPress site now; an old env value pointing there is ignored.
+  const v = fromEnv?.trim() && !/bbusiness/i.test(fromEnv) ? fromEnv.trim() : "https://businessidea.io";
+  return v.replace(/\/+$/, "");
 }
 
 /**
@@ -33,9 +35,9 @@ export function canonicalUrl(pathname: string): string {
  * SINGLE SOURCE OF TRUTH for the contact-address domain.
  *
  * Eight addresses were typed across `contact.tsx` and the policy pages, so
- * the trial deployment served `hello@bbusiness.online` on bbusiness.online — a
+ * the trial deployment served a `hello@` address on the old domain — a
  * domain the visitor was not on, naming a mailbox nobody reads. A domain is
- * infrastructure, not a brand name; the brand is BBI and Bro Business Ideas,
+ * infrastructure, not a brand name; the brand is BusinessIdea.io,
  * and the host follows the deployment.
  *
  * `import.meta.env`, NOT `process.env`. These addresses render in the browser,
@@ -47,7 +49,8 @@ export function canonicalUrl(pathname: string): string {
  */
 export function contactEmailDomain(): string {
   const fromEnv = import.meta.env["VITE_CONTACT_EMAIL_DOMAIN"] as string | undefined;
-  return (fromEnv?.trim() || "bbusiness.online").replace(/^@+/, "");
+  const v = fromEnv?.trim() && !/bbusiness/i.test(fromEnv) ? fromEnv.trim() : "businessidea.io";
+  return v.replace(/^@+/, "");
 }
 
 /**
@@ -197,12 +200,12 @@ export const TEAM: TeamMember[] = [
 
 /**
  * The brand is one name, everywhere: logo, titles, meta, footer and schema.
- * "BBI" alone reads as an abbreviation with nothing behind it, and "BBusiness"
+ * A short abbreviation alone reads as one with nothing behind it, and "BBusiness"
  * came from the domain rather than the brand — a reader seeing three variants
  * cannot form a stable idea of who this is, and neither can Google.
  */
-export const ORGANISATION_NAME = "BBI – Bro Business Ideas";
-export const ORGANISATION_LEGAL_NAME = "Bro Business Ideas";
+export const ORGANISATION_NAME = "BusinessIdea.io";
+export const ORGANISATION_LEGAL_NAME = "BusinessIdea.io";
 
 /** The official social profiles, given by the founder on 2026-10-02. */
 export const X_PROFILE_URL = "https://x.com/bbusinessidea";
@@ -254,7 +257,7 @@ export const FOUNDER_PROFILES: FounderProfile[] = [
     standfirst: "Founder. Every blueprint on this site carries his sign-off.",
     bio: [
       "Kartik Ramaswamy is an engineer. He is from Tamil Nadu, he works a corporate job in Delhi, and like a few million other people he spent years quietly wanting to start something of his own. He is the son of Veerabhadra Swami and Manikyamba. He studied computer science and then an MBA at Anna University Regional Campus, Madurai, passing out in 2012.",
-      "BBI exists because of what happened when he finally tried. He paid a platform twenty dollars plus tax to validate a business idea, wrote his prompts properly, and got a generic answer back. He assumed the platform was the problem rather than the pattern, so he tried a second at twenty euros plus tax, and a third at five to nine dollars with add-on credits. Four ideas, three platforms, the same shape of answer every time, and the credits spent the moment he pressed the button. One had no refund policy at all. Another, several emails in, offered half the money back.",
+      "BusinessIdea.io exists because of what happened when he finally tried. He paid a platform twenty dollars plus tax to validate a business idea, wrote his prompts properly, and got a generic answer back. He assumed the platform was the problem rather than the pattern, so he tried a second at twenty euros plus tax, and a third at five to nine dollars with add-on credits. Four ideas, three platforms, the same shape of answer every time, and the credits spent the moment he pressed the button. One had no refund policy at all. Another, several emails in, offered half the money back.",
       "He could absorb it. That was the part that stayed with him — if this is what it costs someone with a salary to find out an answer is useless, what happens to someone with nothing to spend in the first place? He and Chandini run two WhatsApp communities between them, and when they started asking, the same story came back from all directions.",
       "So the rule was set on day one and has not moved since: someone starting from zero gets the whole thing. Not a preview, not three free credits. He researches, checks and signs off every blueprint published here, which is why his name and not a company name sits in the byline. The library was built around the corporate job — evenings, weekends, and the hours nobody else wanted.",
     ],

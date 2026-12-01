@@ -32,7 +32,7 @@ export const Route = createFileRoute("/india/ideas/$setSlug")({
   head: ({ loaderData, match }) => {
     if (!loaderData) return {};
     const { set, source } = loaderData;
-    const title = `${set.title} | India idea sets | BBI – Bro Business Ideas`;
+    const title = `${set.title} | India idea sets | BusinessIdea.io`;
     const noindex = source === "fixture" || isFiltered(match.search);
     return {
       links: [{ rel: "stylesheet", href: atlasCss }],

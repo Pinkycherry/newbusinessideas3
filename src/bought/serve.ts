@@ -29,7 +29,7 @@ function withSharedFooter(html: string): string {
 }
 
 /**
- * AdSense approval (founder, 6 Nov 2026): these are hub and topic pages on bbusiness.online and are
+ * AdSense approval (founder, 6 Nov 2026): these are hub and topic pages on businessidea.io and are
  * indexed. The staging-only noindex was removed; any robots tag left in a snapshot is dropped.
  */
 function withNoindex(html: string): string {

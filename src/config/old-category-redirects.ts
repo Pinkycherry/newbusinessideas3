@@ -1,5 +1,5 @@
 /**
- * AdSense approval (founder, 5 Nov 2026): old bbusiness.online categories were replaced by the new idea set.
+ * AdSense approval (founder, 5 Nov 2026): old businessidea.io categories were replaced by the new idea set.
  * Every old category URL (and its subcategory and idea URLs) 301-redirects to the closest new category.
  */
 export const OLD_CATEGORY_REDIRECTS: Record<string, string> = {

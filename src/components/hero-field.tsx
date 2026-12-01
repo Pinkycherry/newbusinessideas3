@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
  * antigravity.google, using that file's own constants:
  *
  *   --particle-count: 80   --particle-rows: 25   -> a fine field, not a ring
- *   --particle-size: 2     --particle-color: navy (BBI's --primary here)
+ *   --particle-size: 2     --particle-color: navy (BusinessIdea.io's --primary here)
  *   --particle-min-alpha: .1 / max 1.0
  *   @keyframes ripple  --animation-tick 0 -> 1, 6s linear infinite
  *   --ring-x / --ring-y  follow the pointer

@@ -26,11 +26,11 @@ export const Route = createFileRoute("/blog/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [
-      { title: "Article not found | bbusiness.online" },
+      { title: "Article not found | businessidea.io" },
       { name: "robots", content: "noindex" },
     ] };
     const { post } = loaderData;
-    const title = `${post.title} | bbusiness.online`;
+    const title = `${post.title} | businessidea.io`;
     return { meta: [
       { title }, { name: "description", content: post.excerpt },
       { property: "og:title", content: title },

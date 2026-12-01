@@ -1,4 +1,4 @@
-// Live bbusiness.online data functions (copied from main, 6 Nov 2026). They read the live database through IDEAVAULT_DB_*.
+// Live businessidea.io data functions (copied from main, 6 Nov 2026). They read the live database through IDEAVAULT_DB_*.
 import { OLD_CATEGORY_REDIRECTS } from "@/config/old-category-redirects";
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
@@ -17,7 +17,7 @@ import {
 export function db() {
   const url = process.env["IDEAVAULT_DB_URL"];
   const key = process.env["IDEAVAULT_DB_ANON_KEY"];
-  if (!url || !key) throw new Error("BBI database credentials are not configured.");
+  if (!url || !key) throw new Error("BusinessIdea.io database credentials are not configured.");
   return createClient(url, key, {
     auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
     global: { fetch: cleanFetch },

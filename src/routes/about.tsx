@@ -20,8 +20,8 @@ import { COMMUNITY, communityMembers, contactEmail, TEAM } from "@/lib/site-conf
 export const Route = createFileRoute("/about")({
   head: () =>
     metaFor(
-      "About | bbusiness.online",
-      "BBI is a free library of researched business blueprints, built by four engineers from Madurai after paying three platforms to validate four ideas and getting templated answers back.",
+      "About | businessidea.io",
+      "BusinessIdea.io is a free library of researched business blueprints, built by four engineers from Madurai after paying three platforms to validate four ideas and getting templated answers back.",
     ),
   component: AboutPage,
 });
@@ -38,7 +38,7 @@ function AboutPage() {
         eyebrow="About"
         title="He could afford to lose the money."
         highlight="Most people can't."
-        intro="BBI exists because its founder paid three platforms to validate four business ideas, got templated answers back, and could not get a rupee of it returned. He had the money to waste. The people he built this for do not."
+        intro="BusinessIdea.io exists because its founder paid three platforms to validate four business ideas, got templated answers back, and could not get a rupee of it returned. He had the money to waste. The people he built this for do not."
       >
         <Section heading="The first twenty dollars">
           <p>
@@ -235,7 +235,7 @@ function AboutPage() {
         <Section heading="What we will never do">
           <Bullets
             items={[
-              "No AI chatbot. No AI voice agent. If you are talking to BBI, you are talking to one of the four people above.",
+              "No AI chatbot. No AI voice agent. If you are talking to BusinessIdea.io, you are talking to one of the four people above.",
               "No automated email. Nothing that reaches your inbox from us was generated and sent by a machine.",
               "No charging you for an answer that turned out to be wrong.",
               "No number we cannot source, on any page of this site.",

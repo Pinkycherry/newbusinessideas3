@@ -74,7 +74,7 @@ export const GENERATED_CALCULATORS: readonly Calculator[] = [
     mentorAnalysis: (values, readings) => {
       const cac = (values.marketingSpend + values.salesSpend) / values.newCustomers;
       return {
-        header: "BBI Growth Assessment",
+        header: "BusinessIdea.io Growth Assessment",
         tips: [
           `Your current blended CAC is ${formatRupees(cac)}. In isolation, this means nothing until compared with Lifetime Value (LTV).`,
           `If your customer pays less than ${formatRupees(cac)} in gross margin over their lifetime, you are losing money on every sale.`,

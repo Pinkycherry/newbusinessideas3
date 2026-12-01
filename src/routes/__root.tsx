@@ -44,8 +44,8 @@ function StatusScreen({
     <div className="bbi-instrument cm-page cm-status">
       <main className="cm-status-card">
         <p className="cm-status-brand">
-          <a href="/">BBI</a>
-          <span aria-hidden="true"> · </span>Bro Business Ideas
+          <a href="/">BusinessIdea.io</a>
+          <span aria-hidden="true"> · </span>BusinessIdea.io
         </p>
         {code && <p className="cm-status-code">{code}</p>}
         <h1 className="cm-status-title text-3xl">{title}</h1>
@@ -133,14 +133,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       // Content protection: text and data mining reserved (W3C TDMRep), 7 Nov 2026.
       { name: "tdm-reservation", content: "1" },
-      { title: "BBI — Bro Business Ideas | Researched Business Idea Blueprints" },
+      { title: "BusinessIdea.io | Researched Business Idea Blueprints" },
       {
         name: "description",
         content:
           "Researched business idea blueprints with market context, trend scores and honest founder-fit verdicts.",
       },
-      { name: "author", content: "BBI — Bro Business Ideas" },
-      { property: "og:title", content: "BBI — Bro Business Ideas" },
+      { name: "author", content: "BusinessIdea.io" },
+      { property: "og:title", content: "BusinessIdea.io" },
       {
         property: "og:description",
         content: "Researched business idea blueprints with market context and trend scores.",

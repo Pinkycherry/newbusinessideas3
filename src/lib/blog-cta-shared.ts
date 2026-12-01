@@ -2,7 +2,7 @@ import type { AuthState } from "@/hooks/use-auth";
 
 /** Pure helpers behind blog-cta.tsx, kept apart so that file only exports components. */
 
-// AdSense review (founder, 6 Nov 2026): bbusiness.online has no sign-up; every reader gets the
+// AdSense review (founder, 6 Nov 2026): businessidea.io has no sign-up; every reader gets the
 // direct Validate path, never a "Sign up free" prompt.
 export function isSignedIn(_auth: AuthState): boolean {
   return true;

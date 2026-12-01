@@ -34,7 +34,7 @@ export type PublishedBlogRow = {
   created_at: string | null;
 };
 
-/** Exact published-row snapshot from the BBI source on 22 October 2026.
+/** Exact published-row snapshot from the BusinessIdea.io source on 22 October 2026.
  * The demo's own database has no blog_posts table. Keep these records and
  * their images in Git until a deliberate read-only data binding is connected.
  */

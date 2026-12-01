@@ -1,5 +1,5 @@
 /**
- * BBI India Idea Atlas: types and pure helpers shared by the server
+ * BusinessIdea.io India Idea Atlas: types and pure helpers shared by the server
  * functions and the components. See BBI_EXPANSION.md.
  *
  * Nothing here imports or reads the existing idea library. The India

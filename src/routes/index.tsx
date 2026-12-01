@@ -17,8 +17,8 @@ import { OrbitRing, ProcessBento, Quad, SearchDemand, StoryRail, useTypedPlaceho
 import { Deck, Depth } from "@/components/home/deck";
 
 /**
- * Home page for bbusiness.online (6 Nov 2026). Free for every reader in India: no prices, no
- * sign-up. Compact sections in the light layout; the words come from the original bbusiness.online
+ * Home page for businessidea.io (6 Nov 2026). Free for every reader in India: no prices, no
+ * sign-up. Compact sections in the light layout; the words come from the original businessidea.io
  * home (founder's promise, who it is for, why it stays free) and every section links into the library.
  */
 export const Route = createFileRoute("/")({
@@ -32,13 +32,13 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Free business ideas for India, researched not guessed | bbusiness.online" },
+      { title: "Free business ideas for India, researched not guessed | businessidea.io" },
       {
         name: "description",
         content:
           "A free library of researched business ideas for India: who pays you, how the money works, what hurts in year one and a straight verdict. No sign-up, nothing to pay.",
       },
-      { property: "og:title", content: "Free business ideas for India, researched not guessed | bbusiness.online" },
+      { property: "og:title", content: "Free business ideas for India, researched not guessed | businessidea.io" },
       { property: "og:type", content: "website" },
     ],
   }),
@@ -379,7 +379,7 @@ function HomePage() {
                 <a key={featured.slug} onMouseEnter={() => setHeroHold(true)} onMouseLeave={() => setHeroHold(false)} onFocus={() => setHeroHold(true)} onBlur={() => setHeroHold(false)} href={`/idea/${featured.slug}`} className="eh-preview group relative block rounded-[1.75rem] bg-white p-2 shadow-[0_30px_60px_-30px_rgba(70,67,186,0.55)] ring-1 ring-[#4643ba]/10 transition duration-300 hover:-translate-y-1 motion-reduce:transform-none lg:mr-32">
                   <div className="flex items-center gap-1.5 px-3 py-2">
                     <span className="h-2.5 w-2.5 rounded-full bg-[#ff8f8f]" /><span className="h-2.5 w-2.5 rounded-full bg-[#ffd36b]" /><span className="h-2.5 w-2.5 rounded-full bg-[#7ddc9a]" />
-                    <span className="ml-2 truncate rounded-full bg-slate-100 px-3 py-0.5 text-[11px] text-slate-500">bbusiness.online/idea/{featured.slug}</span>
+                    <span className="ml-2 truncate rounded-full bg-slate-100 px-3 py-0.5 text-[11px] text-slate-500">businessidea.io/idea/{featured.slug}</span>
                   </div>
                   <div className="rounded-[1.35rem] bg-gradient-to-b from-[#f6f5ff] to-white p-5">
                     <div className="flex items-center justify-between gap-2">
@@ -569,7 +569,7 @@ function HomePage() {
                 We paid for those “validation” platforms too. We got a few generic lines back, spent our money, and got nothing real in return. When we asked for help, no one answered. That hurt. So we built the thing we needed back then: a free, honest library of small business ideas and side hustles, with real research, not empty hype.
               </p>
               <p className="mt-3 text-base leading-relaxed text-slate-600">
-                Some of us have been jobless. Some of us have started over with no savings. BBI is for the person Googling “business ideas” from a phone, at 1am, hoping something makes sense for their actual life.
+                Some of us have been jobless. Some of us have started over with no savings. BusinessIdea.io is for the person Googling “business ideas” from a phone, at 1am, hoping something makes sense for their actual life.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link to="/about" className={btn3d}>Read the full story <ArrowRight size={16} /></Link>
@@ -601,9 +601,9 @@ function HomePage() {
           <StoryRail steps={STORY} />
 
           <div className="mt-12 rounded-2xl border border-[#4643ba]/15 bg-[#f7f6ff] p-5 sm:p-6">
-            <h3 className="font-display text-lg font-semibold text-slate-900">What is bbusiness.online?</h3>
+            <h3 className="font-display text-lg font-semibold text-slate-900">What is businessidea.io?</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
-              bbusiness.online is {ORGANISATION_NAME}: a free library of researched business blueprints for India. It was built by four engineers who studied at Anna University Regional Campus, Madurai, after the founder paid three platforms to validate four business ideas and got templated answers back. Every blueprint answers the same four questions: who will pay you, how the money works, what will hurt in year one, and whether you should build it at all. There is no sign-up and nothing to pay. Readers can also check their own idea for free with an AI tool they already use, and work out the numbers with free calculators.
+              businessidea.io is {ORGANISATION_NAME}: a free library of researched business blueprints for India. It was built by four engineers who studied at Anna University Regional Campus, Madurai, after the founder paid three platforms to validate four business ideas and got templated answers back. Every blueprint answers the same four questions: who will pay you, how the money works, what will hurt in year one, and whether you should build it at all. There is no sign-up and nothing to pay. Readers can also check their own idea for free with an AI tool they already use, and work out the numbers with free calculators.
             </p>
           </div>
         </div>
@@ -627,7 +627,7 @@ function HomePage() {
                   <ul className="mt-2 space-y-1.5">{THEM.map((x) => <li key={x} className="text-[13px] leading-relaxed text-white/85">✕ {x}</li>)}</ul>
                 </div>
                 <div className="rounded-2xl bg-white p-4 text-slate-700 shadow-xl sm:-rotate-1">
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-[#4643ba]">What BBI does instead</h3>
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-[#4643ba]">What BusinessIdea.io does instead</h3>
                   <ul className="mt-2 space-y-1.5">{US.map((x) => <li key={x} className="flex gap-2 text-[13px] leading-relaxed"><Check aria-hidden size={15} className="mt-0.5 shrink-0 text-[#4643ba]" />{x}</li>)}</ul>
                 </div>
               </div>
@@ -649,12 +649,12 @@ function HomePage() {
       <section className={"relative overflow-hidden bg-[radial-gradient(ellipse_at_center,#efedff_0%,#faf9ff_55%,#ffffff_100%)] " + sec} data-reveal data-ember="hub">
         <div className={wrap}>
           <div className="text-center">
-            <p className={eyebrow}>The bbusiness.online ecosystem</p>
+            <p className={eyebrow}>The businessidea.io ecosystem</p>
             <h2 className={h2}>One free home. Eight ways to make up your mind.</h2>
           </div>
           <OrbitRing items={HUB} centre={
             <div>
-              <p className="font-display text-lg font-bold tracking-tight sm:text-2xl"><span className="text-white">bbusiness</span><span className="text-[#e01b1f]">.online</span></p>
+              <p className="font-display text-lg font-bold tracking-tight sm:text-2xl"><span className="text-white">businessidea</span><span className="text-[#e01b1f]">.io</span></p>
               <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70 sm:text-[11px]">Free business research</p>
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70 sm:text-[11px]">for India</p>
             </div>

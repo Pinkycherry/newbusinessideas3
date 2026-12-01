@@ -322,7 +322,7 @@ function DemandSignal({ score, scoredOn }: { score: number | null; scoredOn: str
         <span className="cm-gauge-fill" style={{ "--v": pct / 100 } as CSSProperties} />
       </div>
       <p className="cm-signal-note">
-        <strong>{band}.</strong> An internal editorial score from BBI&apos;s research pipeline
+        <strong>{band}.</strong> An internal editorial score from BusinessIdea.io&apos;s research pipeline
         {scoredOn ? `, set when this blueprint was published on ${scoredOn}` : ""}. It is a
         judgement of demand, not measured search volume, sales data or a growth trend.{" "}
         <Link to="/disclaimer" className="cm-inline">

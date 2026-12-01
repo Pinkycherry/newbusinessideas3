@@ -6,8 +6,8 @@ import { contactEmail } from "@/lib/site-config";
 export const Route = createFileRoute("/refund-policy")({
   head: () =>
     metaFor(
-      "Refund Policy | BBI – Bro Business Ideas",
-      "BBI does not charge for anything right now, so there is nothing to refund.",
+      "Refund Policy | BusinessIdea.io",
+      "BusinessIdea.io does not charge for anything right now, so there is nothing to refund.",
     ),
   component: RefundPage,
 });

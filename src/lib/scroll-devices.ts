@@ -2,7 +2,7 @@
  * Shared scroll-device primitives — the one engine every page-type build in
  * this pass consumes, so no page reaches for its own bespoke scroll code.
  *
- * These are BBI's own React/GSAP translation of the device vocabulary in the
+ * These are BusinessIdea.io's own React/GSAP translation of the device vocabulary in the
  * scrollcraft skill's references/devices.md (pin, pan/rail, reveal, kinetic
  * type, tilt, magnet). Nothing here is the skill's actual engine file —
  * that engine drives standalone `data-sc-*` HTML and needs its own asset

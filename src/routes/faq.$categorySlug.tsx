@@ -40,17 +40,17 @@ export const Route = createFileRoute("/faq/$categorySlug")({
     const n = loaderData?.faqs.length ?? 0;
     return {
       meta: [
-        { title: `${name} — Questions and Answers | BBI – Bro Business Ideas` },
+        { title: `${name} — Questions and Answers | BusinessIdea.io` },
         {
           name: "description",
           content:
             n > 0
               ? `Straight answers to the questions people ask before starting a ${name.toLowerCase()} business in India.`
-              : `Questions and answers for ${name.toLowerCase()} on BBI.`,
+              : `Questions and answers for ${name.toLowerCase()} on BusinessIdea.io.`,
         },
         {
           property: "og:title",
-          content: `${name} — Questions and Answers | BBI – Bro Business Ideas`,
+          content: `${name} — Questions and Answers | BusinessIdea.io`,
         },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },

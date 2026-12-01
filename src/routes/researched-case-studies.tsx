@@ -8,14 +8,14 @@ import { absoluteUrl } from "@/lib/schema";
 /**
  * /researched-case-studies (7 Nov 2026). Replaces the purchased /case-studies snapshot, which carried the
  * seller's brand, sign-up offers and dead ./pages links. Same case material, told as pivot lessons:
- * no seller quotes, no seller metrics, every link points to a bbusiness.online page.
+ * no seller quotes, no seller metrics, every link points to a businessidea.io page.
  */
 export const Route = createFileRoute("/researched-case-studies")({
   head: () => ({
     meta: [
-      { title: "Startup case studies: 12 pivots and 6 famous failures to learn from | bbusiness.online" },
+      { title: "Startup case studies: 12 pivots and 6 famous failures to learn from | businessidea.io" },
       { name: "description", content: "Twelve startup pivot case studies across six industries and six well-known company failures, with the lesson each one teaches before you build. Free to read." },
-      { property: "og:title", content: "Startup case studies: pivots and failures | bbusiness.online" },
+      { property: "og:title", content: "Startup case studies: pivots and failures | businessidea.io" },
     ],
     links: [{ rel: "canonical", href: absoluteUrl("/researched-case-studies") }],
   }),
@@ -71,7 +71,7 @@ const FAQ = [
   { q: "What is the most common pattern?", a: "Moving from a broad idea to one specific customer or industry. Almost every pivot here follows that path." },
   { q: "How do I apply these lessons to my own idea?", a: "Write your riskiest assumption, ask what would kill the idea, and test a price before you build. The Validate button on any idea page turns your town, budget and time into a ready question for the AI tool you already use." },
   { q: "Are there Indian examples?", a: "One pivot here is from India (Tier-2 cold-chain). For more, read the India startup failure library and the business ideas written for Indian towns and cities." },
-  { q: "Is this free?", a: "Yes. Every page on bbusiness.online is free to read with no sign-up." },
+  { q: "Is this free?", a: "Yes. Every page on businessidea.io is free to read with no sign-up." },
 ];
 
 const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6";

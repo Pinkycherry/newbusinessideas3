@@ -28,7 +28,7 @@ export const Route = createFileRoute("/lists/$slug")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData ? `${loaderData.name} | bbusiness.online` : "Business idea list | bbusiness.online" },
+      { title: loaderData ? `${loaderData.name} | businessidea.io` : "Business idea list | businessidea.io" },
       { name: "robots", content: "noindex,nofollow,noarchive,noimageindex" },
     ],
   }),
@@ -87,7 +87,7 @@ function Tldr({ p, title, month }: { p: ListPage; title: string; month: string }
       </div>
       <p className="text-base lg:text-lg leading-relaxed text-foreground/90">
         As of {month}, this page presents published entries for {title}. Each entry lists the opportunity, who it is for, the money
-        needed to start and the main risk, using the live bbusiness.online library.
+        needed to start and the main risk, using the live businessidea.io library.
       </p>
     </div>
   );

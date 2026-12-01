@@ -13,7 +13,7 @@ import { useDepthScene, useStaggerReveal, useTextReveal } from "@/motion";
  * Vertical validation pages — /validate/[industry].
  *
  * The highest-intent page family the reference architecture in
- * PROJECT_BRIEF.md §4.2 lists that BBI did not have. Someone searching "how to
+ * PROJECT_BRIEF.md §4.2 lists that BusinessIdea.io did not have. Someone searching "how to
  * validate a fintech idea" is much further down the funnel than someone
  * browsing a category, and until now the site had nothing to meet them with.
  *
@@ -57,11 +57,11 @@ export const Route = createFileRoute("/validate/$industrySlug")({
     // No loaderData means the route 404'd; titling that page "How to validate
     // a Business business idea" is worse than saying nothing useful.
     if (!loaderData?.categoryName) {
-      return { meta: [{ title: "Validate a business idea | BBI – Bro Business Ideas" }] };
+      return { meta: [{ title: "Validate a business idea | BusinessIdea.io" }] };
     }
     const name = subject(loaderData.categoryName);
     const n = loaderData.ideas.length;
-    const title = `How to validate a ${name} business idea | BBI – Bro Business Ideas`;
+    const title = `How to validate a ${name} business idea | BusinessIdea.io`;
     const desc = `Validate a ${name} idea before you spend on it. Work through ${n} researched ${name} blueprints — who pays, how the money moves, what hurts in year one — free.`;
     return {
       meta: [
@@ -113,7 +113,7 @@ function subject(categoryName: string) {
   );
 }
 
-/** The four questions BBI answers about every idea, as validation steps. */
+/** The four questions BusinessIdea.io answers about every idea, as validation steps. */
 const STEPS = [
   {
     n: "01",

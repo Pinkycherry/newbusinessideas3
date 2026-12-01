@@ -6,8 +6,8 @@ import { contactEmail } from "@/lib/site-config";
 export const Route = createFileRoute("/terms")({
   head: () =>
     metaFor(
-      "Terms of Service | BBI – Bro Business Ideas",
-      "The terms that govern your use of the BBI idea library, in plain language.",
+      "Terms of Service | BusinessIdea.io",
+      "The terms that govern your use of the BusinessIdea.io idea library, in plain language.",
     ),
   component: TermsPage,
 });
@@ -19,12 +19,12 @@ function TermsPage() {
       eyebrow="Terms of service"
       title="Terms of"
       highlight="service"
-      intro="These terms cover how you use BBI. Using the site means you accept them. If any of it does not sit right with you, please do not use the service."
+      intro="These terms cover how you use BusinessIdea.io. Using the site means you accept them. If any of it does not sit right with you, please do not use the service."
     >
       {/* EDITABLE SECTION START — safe to add, remove, or reorder sections below without breaking routing or data fetching. */}
       <Section heading="What this service is">
         <p>
-          BBI publishes researched business idea blueprints, with search and browsing tools and an
+          BusinessIdea.io publishes researched business idea blueprints, with search and browsing tools and an
           editorial blog. It is information. It is not investment, legal, tax or professional
           advice, and reading it does not put us in a professional relationship with you.
         </p>
@@ -48,13 +48,13 @@ function TermsPage() {
       </Section>
       <Section heading="Who owns what">
         <p>
-          The blueprints, the writing, the scoring, the brand and the interface belong to BBI or to
+          The blueprints, the writing, the scoring, the brand and the interface belong to BusinessIdea.io or to
           the people who licensed them to us. You get a personal, non-transferable licence to read
           them and use them for your own planning. The business ideas themselves are not ours to own
           — go and build one.
         </p>
       </Section>
-      <Section heading="Research produced outside BBI">
+      <Section heading="Research produced outside BusinessIdea.io">
         <p>
           Some of the research you can pull up from an idea page is produced by a third party, not
           by us. We do not write it, store it or check it, and it is governed by that third
@@ -74,7 +74,7 @@ function TermsPage() {
       </Section>
       <Section heading="Limits on our liability">
         <p>
-          As far as the law allows, BBI is not liable for lost profits, lost business, lost data, or
+          As far as the law allows, BusinessIdea.io is not liable for lost profits, lost business, lost data, or
           any indirect or knock-on loss that follows from using this site or from decisions you make
           based on what you read here. Nothing in these terms limits liability that cannot lawfully
           be limited.

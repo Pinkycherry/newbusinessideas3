@@ -7,7 +7,7 @@ import { useElementPointerGroup, useStaggerReveal } from "@/motion";
 export const Route = createFileRoute("/services")({
   head: () =>
     metaFor(
-      "Services | bbusiness.online",
+      "Services | businessidea.io",
       "Idea library access, free idea validation, custom blueprint research and validation sprints. Everything in the library is free for everyone — honest research for people who cannot afford to lose money on an idea that was never going to work.",
     ),
   component: ServicesPage,
@@ -42,7 +42,7 @@ const services = [
   {
     name: "Custom blueprint research",
     body: [
-      "You bring a market, sector or thesis. We produce a BBI-grade blueprint on it, in the same structure as the library. Scoped to your market. Delivered as a full blueprint. Includes an honest kill-verdict.",
+      "You bring a market, sector or thesis. We produce a BusinessIdea.io blueprint on it, in the same structure as the library. Scoped to your market. Delivered as a full blueprint. Includes an honest kill-verdict.",
       "This is handled by the same people named on the About page. Write to us the same way you would write to a person — because a person will read it. No chatbot. No ticket number.",
     ],
     points: [
@@ -85,7 +85,7 @@ function ServicesPage() {
       title="Research you can"
       highlight="actually act on"
       intro={
-        "Four ways to work with BBI — from the free library to bespoke research on a market you already care about.\n" +
+        "Four ways to work with BusinessIdea.io — from the free library to bespoke research on a market you already care about.\n" +
         "Everything in the library is free for everyone. The same four people named on the About page stand behind every piece of work."
       }
       wide

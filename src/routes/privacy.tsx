@@ -6,8 +6,8 @@ import { contactEmail } from "@/lib/site-config";
 export const Route = createFileRoute("/privacy")({
   head: () =>
     metaFor(
-      "Privacy Policy | BBI – Bro Business Ideas",
-      "What data BBI collects, why we collect it, who else touches it and how you exercise your privacy rights.",
+      "Privacy Policy | BusinessIdea.io",
+      "What data BusinessIdea.io collects, why we collect it, who else touches it and how you exercise your privacy rights.",
     ),
   component: PrivacyPage,
 });
@@ -19,7 +19,7 @@ function PrivacyPage() {
       eyebrow="Privacy policy"
       title="Privacy"
       highlight="policy"
-      intro="This page is written and kept up to date by BBI. It says what personal data we handle, why we handle it, and what you can do about it. When our practice changes, this page changes with it."
+      intro="This page is written and kept up to date by BusinessIdea.io. It says what personal data we handle, why we handle it, and what you can do about it. When our practice changes, this page changes with it."
     >
       {/* EDITABLE SECTION START — safe to add, remove, or reorder sections below without breaking routing or data fetching. */}
       <Section heading="What we collect">

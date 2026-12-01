@@ -8,7 +8,7 @@ status: "completed"
 data_level: "ACTUAL"
 published_date: "2026-09-14"
 last_updated: "2026-09-14"
-author: "BBI Research Team"
+author: "BusinessIdea.io Research Team"
 ---
 
 # B2B SaaS Churn Reduction: High-Retention Strategies
@@ -18,7 +18,7 @@ author: "BBI Research Team"
 
 ### The True Cost of Churn: Beyond GRR
 
-Most operators track Gross Revenue Retention (GRR), a foundational metric. However, the BBI perspective demands a deeper dive into [Net Revenue Retention](/calculator/net-revenue-retention) (NRR). NRR accounts for expansion revenue (upsells, cross-sells) and contractions, painting a holistic picture of your customer base's health. A GRR below 90% signals critical product-market fit issues or severe value leakage. An NRR above 100% is the gold standard, indicating that your existing customers are growing faster than you're losing them. Our focus is on achieving this, not just stemming the bleeding.
+Most operators track Gross Revenue Retention (GRR), a foundational metric. However, the BusinessIdea.io perspective demands a deeper dive into [Net Revenue Retention](/calculator/net-revenue-retention) (NRR). NRR accounts for expansion revenue (upsells, cross-sells) and contractions, painting a holistic picture of your customer base's health. A GRR below 90% signals critical product-market fit issues or severe value leakage. An NRR above 100% is the gold standard, indicating that your existing customers are growing faster than you're losing them. Our focus is on achieving this, not just stemming the bleeding.
 
 **Formula for NRR:** `(Starting MRR + Expansion MRR - Downgrade MRR - Churn MRR) / Starting MRR`
 

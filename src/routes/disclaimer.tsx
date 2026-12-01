@@ -5,8 +5,8 @@ import { Bullets, ContentPage, Section, metaFor } from "@/components/glass-edito
 export const Route = createFileRoute("/disclaimer")({
   head: () =>
     metaFor(
-      "Disclaimer | BBI – Bro Business Ideas",
-      "BBI blueprints and trend scores are research and opinion — not financial, legal or professional advice.",
+      "Disclaimer | BusinessIdea.io",
+      "BusinessIdea.io blueprints and trend scores are research and opinion — not financial, legal or professional advice.",
     ),
   component: DisclaimerPage,
 });
@@ -36,10 +36,10 @@ function DisclaimerPage() {
           means momentum looked strong when we researched it. It is not a forecast of your revenue.
         </p>
       </Section>
-      <Section heading="Research that comes from outside BBI">
+      <Section heading="Research that comes from outside BusinessIdea.io">
         <Bullets
           items={[
-            "Research you pull up from an idea page is produced outside BBI. It is not our work, and it can contain mistakes.",
+            "Research you pull up from an idea page is produced outside BusinessIdea.io. It is not our work, and it can contain mistakes.",
             "It reflects one moment in time, so treat it as possibly out of date the day you read it.",
             "Check the numbers, the rules and the claims about competitors yourself before you act on any of them.",
           ]}

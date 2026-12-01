@@ -15,7 +15,7 @@ import { contactEmail, TEAM } from "@/lib/site-config";
 export const Route = createFileRoute("/contact")({
   head: () =>
     metaFor(
-      "Contact | bbusiness.online",
+      "Contact | businessidea.io",
       "One address, answered by people. No chatbot, no automated replies. Free personalised help for students, people with disabilities, widows, single mothers and zero-investment founders.",
     ),
   component: ContactPage,
@@ -65,7 +65,7 @@ function ContactPage() {
 
       <Section heading="Why there is no chatbot on this page">
         <p>
-          BBI started because its founder paid three platforms to validate four business ideas and
+          BusinessIdea.io started because its founder paid three platforms to validate four business ideas and
           got templated answers back from a model nobody would name. Answering you with a bot would
           make us the thing we built this to get away from.
         </p>
@@ -93,7 +93,7 @@ function ContactPage() {
         </p>
       </Section>
 
-      <Section heading="Find BBI elsewhere">
+      <Section heading="Find BusinessIdea.io elsewhere">
         <p>Our official profiles. Email is still the way to reach a person.</p>
         <SocialLinks />
       </Section>

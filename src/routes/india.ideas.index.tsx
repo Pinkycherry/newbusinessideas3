@@ -21,7 +21,7 @@ import {
 import { JsonLd, breadcrumbSchema, collectionPageSchema } from "@/lib/schema";
 import { siteUrl } from "@/lib/site-config";
 
-const TITLE = "India Business Idea Sets | BBI – Bro Business Ideas";
+const TITLE = "India Business Idea Sets | BusinessIdea.io";
 const DESCRIPTION =
   "Short, curated sets of business ideas for people starting in India: who pays, the offer, a first test and the main risk for each.";
 

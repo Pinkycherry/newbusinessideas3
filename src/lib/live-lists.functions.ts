@@ -1,4 +1,4 @@
-// Live bbusiness.online data functions (copied from main, 6 Nov 2026). They read the live database through IDEAVAULT_DB_*.
+// Live businessidea.io data functions (copied from main, 6 Nov 2026). They read the live database through IDEAVAULT_DB_*.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 

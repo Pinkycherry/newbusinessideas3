@@ -1,6 +1,6 @@
 /**
  * Content protection (founder, 7 Nov 2026): AI crawlers and site downloaders may not read or copy
- * bbusiness.online. Googlebot, AdsBot-Google, Mediapartners-Google (AdSense) and Bingbot stay allowed.
+ * businessidea.io. Googlebot, AdsBot-Google, Mediapartners-Google (AdSense) and Bingbot stay allowed.
  * Used by robots.txt (rules) and src/server.ts (a 403 for any of these user agents, so the block
  * travels with the code, not only with Cloudflare settings).
  */

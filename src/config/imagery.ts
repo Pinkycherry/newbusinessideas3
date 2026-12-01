@@ -1,5 +1,5 @@
 /**
- * Every photograph on this site comes from ethicalfounder.in, BBI's parent
+ * Every photograph on this site comes from ethicalfounder.in, BusinessIdea.io's parent
  * site. Nothing here is invented, stock, or generated — the list below holds
  * only URLs that are known to resolve.
  *

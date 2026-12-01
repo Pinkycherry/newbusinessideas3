@@ -78,8 +78,8 @@ export const Route = createFileRoute("/sitemap")({
   // Founder, 7 Nov 2026: redesigned in the glass layout and indexable again.
   head: () =>
     metaFor(
-      "Site Map | bbusiness.online",
-      "Every page on bbusiness.online in one place: business idea categories, answers for India, calculators, startup guides, blog posts and reference pages.",
+      "Site Map | businessidea.io",
+      "Every page on businessidea.io in one place: business idea categories, answers for India, calculators, startup guides, blog posts and reference pages.",
     ),
   loader: () => getSitemapData(),
   component: SitemapPage,
@@ -223,7 +223,7 @@ function SitemapPage() {
       <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f1efff,#faf9ff_60%,#fff)] pt-28 pb-8 sm:pt-32">
         <div className={wrap + " text-center"}>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4643ba]">Site map</p>
-          <h1 className="mx-auto mt-3 max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl">Every page on bbusiness.online</h1>
+          <h1 className="mx-auto mt-3 max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl">Every page on businessidea.io</h1>
           <p className="mx-auto mt-4 max-w-2xl text-slate-600">Categories, answers for India, calculators, startup guides and blog posts, all in one place.</p>
           <ul className="mt-6 flex flex-wrap justify-center gap-2">
             {jump.map(([id, t]) => <li key={id}><a href={`#${id}`} className="g-chip">{t}</a></li>)}

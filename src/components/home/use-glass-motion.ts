@@ -154,7 +154,7 @@ export function useGlassMotion() {
     const onCopy = (ev: ClipboardEvent) => {
       const text = window.getSelection()?.toString() ?? "";
       if (text.length < 200 || !ev.clipboardData) return;
-      ev.clipboardData.setData("text/plain", `${text.slice(0, 600)}…\n\nRead the full page at ${location.href} (bbusiness.online). Copying the content is not allowed.`);
+      ev.clipboardData.setData("text/plain", `${text.slice(0, 600)}…\n\nRead the full page at ${location.href} (businessidea.io). Copying the content is not allowed.`);
       ev.preventDefault();
     };
     const onMenu = (ev: MouseEvent) => { if ((ev.target as HTMLElement | null)?.closest("img")) ev.preventDefault(); };

@@ -34,9 +34,9 @@ export const Route = createFileRoute("/list/")({
       : "Ranked business idea lists, one per category, ordered by trend score.";
     return {
       meta: [
-        { title: "Business Idea Lists | BBI – Bro Business Ideas" },
+        { title: "Business Idea Lists | BusinessIdea.io" },
         { name: "description", content: description },
-        { property: "og:title", content: "Business Idea Lists | BBI – Bro Business Ideas" },
+        { property: "og:title", content: "Business Idea Lists | BusinessIdea.io" },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },

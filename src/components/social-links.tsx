@@ -15,11 +15,11 @@ const PROFILES = [
     href: PINTEREST_PROFILE_URL,
     Icon: SiPinterest,
   },
-  { label: "Facebook", handle: "BBI on Facebook", href: FACEBOOK_PROFILE_URL, Icon: SiFacebook },
-  { label: "Discord", handle: "BBI on Discord", href: DISCORD_PROFILE_URL, Icon: SiDiscord },
+  { label: "Facebook", handle: "BusinessIdea.io on Facebook", href: FACEBOOK_PROFILE_URL, Icon: SiFacebook },
+  { label: "Discord", handle: "BusinessIdea.io on Discord", href: DISCORD_PROFILE_URL, Icon: SiDiscord },
 ];
 
-/** BBI's official profiles, for pages that say who is behind the site. */
+/** BusinessIdea.io's official profiles, for pages that say who is behind the site. */
 export function SocialLinks() {
   return (
     <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-[1.05rem]">
@@ -29,7 +29,7 @@ export function SocialLinks() {
             href={href}
             target="_blank"
             rel="noopener noreferrer me"
-            aria-label={`BBI on ${label}`}
+            aria-label={`BusinessIdea.io on ${label}`}
             className="mo-link inline-flex items-center gap-2 font-semibold text-accent"
           >
             <Icon aria-hidden className="h-4 w-4" />

@@ -42,7 +42,7 @@ let client: SupabaseClient | null = null;
 function indiaDb(): SupabaseClient {
   const url = process.env["IDEAVAULT_DB_URL"];
   const key = process.env["IDEAVAULT_DB_ANON_KEY"];
-  if (!url || !key) throw new Error("BBI database credentials are not configured.");
+  if (!url || !key) throw new Error("BusinessIdea.io database credentials are not configured.");
   client ??= createClient(url, key, {
     auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
   });

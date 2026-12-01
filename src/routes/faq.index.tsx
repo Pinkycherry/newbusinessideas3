@@ -5,7 +5,7 @@ import { getFaqDirectory } from "@/lib/faq.functions";
 export const Route = createFileRoute("/faq/")({
   loader: () => getFaqDirectory(),
   head: () => ({ meta: [
-    { title: "Business Idea Questions | bbusiness.online" },
+    { title: "Business Idea Questions | businessidea.io" },
     { name: "description", content: "Answers from published business idea lists and ideas, organized by category." },
   ] }),
   component: () => <FaqDirectory groups={Route.useLoaderData()} />,

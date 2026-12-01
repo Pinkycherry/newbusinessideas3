@@ -45,8 +45,8 @@ export const Route = createFileRoute("/list/$slug")({
     return data;
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Business Idea List | BBI – Bro Business Ideas" }] };
-    const title = `${loaderData.title} | BBI – Bro Business Ideas`;
+    if (!loaderData) return { meta: [{ title: "Business Idea List | BusinessIdea.io" }] };
+    const title = `${loaderData.title} | BusinessIdea.io`;
     const description = `All ${loaderData.totalIdeas} ${loaderData.categoryName} blueprints, ordered by trend score — the top ${loaderData.entries.length} covered in detail, every one linked to its full page.`;
     return {
       meta: [

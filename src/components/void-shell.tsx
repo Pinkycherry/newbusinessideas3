@@ -143,9 +143,9 @@ export function VoidHeader({ categories }: { categories: CategoryNode[] }) {
   return (
     <header className="vs-header">
       <div className="vs-bar">
-        <Link to="/" className="vs-logo" aria-label="BBI home">
+        <Link to="/" className="vs-logo" aria-label="BusinessIdea.io home">
           <Mark />
-          <span>BBI</span>
+          <span>BusinessIdea.io</span>
         </Link>
 
         <nav className="vs-nav" aria-label="Primary">
@@ -301,7 +301,7 @@ export function VoidFooter({
 
       <div className="vs-footer-base">
         <p>
-          © {year} Bro Business Ideas · {totalIdeas} researched blueprints, free
+          © {year} BusinessIdea.io · {totalIdeas} researched blueprints, free
         </p>
         <p className="vs-footer-note">
           Made in India, for everyone starting from zero. We were there too.

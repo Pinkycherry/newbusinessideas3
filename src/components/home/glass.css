@@ -1,4 +1,4 @@
-/* bbusiness.online glass and 3D system (6 Nov 2026). Loaded once by the shared frame, used on every page. */
+/* businessidea.io glass and 3D system (6 Nov 2026). Loaded once by the shared frame, used on every page. */
 .g-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.5rem;padding:0 1.15rem;border-radius:12px;font-weight:600;font-size:.84rem;line-height:1.2;letter-spacing:.01em;color:#fff;
 background:linear-gradient(180deg,#8079f4 0%,#5a54da 48%,#4643ba 100%);
 box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(24,20,100,.3),0 2px 0 #302d91,0 8px 16px -8px rgba(70,67,186,.6);
@@ -160,7 +160,7 @@ main a:is([class*="rounded-xl"],[class*="rounded-2xl"],[class*="rounded-3xl"]):i
 
 /* Content protection (7 Nov 2026): no printing, no dragging images out of the page. */
 main img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
-@media print{body *{visibility:hidden!important}body::before{visibility:visible;content:"Printing is turned off for bbusiness.online. Read this page online at bbusiness.online.";display:block;padding:40px;font:16px/1.5 sans-serif;color:#000}}
+@media print{body *{visibility:hidden!important}body::before{visibility:visible;content:"Printing is turned off for businessidea.io. Read this page online at businessidea.io.";display:block;padding:40px;font:16px/1.5 sans-serif;color:#000}}
 
 /* Subcategory icon tile (7 Nov 2026): a dark ember stage behind the fire-red glass icons hides the cut edges and makes them read at any size. */
 .icon-tile{display:grid;place-items:center;overflow:hidden;border-radius:28px;padding:.75rem;background:radial-gradient(circle at 50% 38%,#3d0d14 0%,#1a0709 62%,#0d0405 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,80,60,.18),0 18px 40px -18px rgba(200,20,20,.55)}

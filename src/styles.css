@@ -2700,7 +2700,7 @@ html.light .idea-shell::before {
 }
 
 /* ============================================================
-   CINEMATIC LAYER — BBI homepage
+   CINEMATIC LAYER — BusinessIdea.io homepage
    Camera-move reveals, ambient float, magnetic/luminous hover.
    transform + opacity + filter only. No lift, no tilt, no scale-up hover.
    ============================================================ */
@@ -3313,7 +3313,7 @@ html.bbi-motion [data-wave].revealed:not(:has(.rv)) {
 /* ============================================================
    THE INSTRUMENT
    ------------------------------------------------------------
-   BBI's one committed idea: the library is a measuring
+   BusinessIdea.io's one committed idea: the library is a measuring
    instrument, not a brochure about one. Scoped to `.bbi-instrument`
    so a template that has not been redesigned yet keeps the light
    treatment rather than half-inheriting this one.

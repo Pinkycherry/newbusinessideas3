@@ -126,7 +126,7 @@ export const MODE_LABEL: Record<string, string> = {
   mixed: "Mixed",
 };
 
-// Live bbusiness.online functions kept for the FAQ, list and validate pages (6 Nov 2026).
+// Live businessidea.io functions kept for the FAQ, list and validate pages (6 Nov 2026).
 export {
   db,
   getCatalog,

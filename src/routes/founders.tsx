@@ -26,8 +26,8 @@ import { FOUNDER_PROFILES, contactEmail } from "@/lib/site-config";
 export const Route = createFileRoute("/founders")({
   head: () =>
     metaFor(
-      "Founders | BBI – Bro Business Ideas",
-      "Kartik Ramaswamy and Chandini — who researches the blueprints on BBI, who reviews them, and why the whole library is free.",
+      "Founders | BusinessIdea.io",
+      "Kartik Ramaswamy and Chandini — who researches the blueprints on BusinessIdea.io, who reviews them, and why the whole library is free.",
     ),
   component: FoundersPage,
 });
@@ -67,7 +67,7 @@ function FoundersPage() {
 
         <Section heading="Who else is behind this">
           <p className="text-[1.05rem] leading-[1.75]">
-            Two more people work on BBI — Muthuraj Iyer, who does research and verification and has
+            Two more people work on BusinessIdea.io — Muthuraj Iyer, who does research and verification and has
             never taken a rupee for it, and Prathap Purohit, who answers roughly half the email that
             reaches us. They are on the{" "}
             <Link
@@ -88,8 +88,8 @@ function FoundersPage() {
           </p>
         </Section>
 
-        <Section heading="Find BBI elsewhere">
-          <p className="text-[1.05rem] leading-[1.75]">BBI's official profiles.</p>
+        <Section heading="Find BusinessIdea.io elsewhere">
+          <p className="text-[1.05rem] leading-[1.75]">BusinessIdea.io's official profiles.</p>
           <SocialLinks />
         </Section>
       </ContentPage>

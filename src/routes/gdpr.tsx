@@ -6,8 +6,8 @@ import { contactEmail } from "@/lib/site-config";
 export const Route = createFileRoute("/gdpr")({
   head: () =>
     metaFor(
-      "GDPR & Your Data Rights | BBI – Bro Business Ideas",
-      "How to use your GDPR rights with BBI: access, correction, deletion, portability, restriction and objection.",
+      "GDPR & Your Data Rights | BusinessIdea.io",
+      "How to use your GDPR rights with BusinessIdea.io: access, correction, deletion, portability, restriction and objection.",
     ),
   component: GdprPage,
 });

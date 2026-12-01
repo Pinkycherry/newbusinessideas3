@@ -1,7 +1,7 @@
 /**
  * Featured images for the category surfaces.
  *
- * These are BBI's own files, committed to `public/images/categories/` and
+ * These are BusinessIdea.io's own files, committed to `public/images/categories/` and
  * served from this domain — not hotlinked from anywhere. Every field below is
  * written to the standard in `IMAGE_SEO.md`, which is the contract for every
  * image added to this site from here on:
@@ -41,7 +41,7 @@ export const GENERIC: CategoryImage = {
     "where to find researched startup ideas without paying",
   ],
   description:
-    "The BBI library: researched business ideas written as blueprints, with the buyer, the money and the year-one risk spelled out, free to browse.",
+    "The BusinessIdea.io library: researched business ideas written as blueprints, with the buyer, the money and the year-one risk spelled out, free to browse.",
 };
 
 /**

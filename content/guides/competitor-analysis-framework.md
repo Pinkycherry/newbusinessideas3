@@ -8,7 +8,7 @@ status: "completed"
 data_level: "ACTUAL"
 published_date: "2026-09-14"
 last_updated: "2026-09-14"
-author: "BBI Research Team"
+author: "BusinessIdea.io Research Team"
 ---
 
 # Competitor Analysis Framework for Founders

@@ -11,7 +11,7 @@ import { useFounderWorkspace, removeShortlistIdea, clearShortlist, MAX_SHORTLIST
 
 /**
  * Header and footer of the purchased page architecture, converted to React.
- * Purchased layout with approved bbusiness.online routes and taxonomy.
+ * Purchased layout with approved businessidea.io routes and taxonomy.
  * Also rendered to static markup for the purchased HTML pages.
  */
 
@@ -60,7 +60,7 @@ const MENUS: MMenu[] = [
     { h: "Real stories", links: [["Researched case studies", "/researched-case-studies"], ["Failed startups in India", "/failed-startups/india"], ["Founder stories", "/founder-stories"], ["Blog", "/blog"]], all: ["See all", "/blog"] },
     { h: "Idea guides by type", links: [["Business ideas in India", "/business-ideas-india"], ["Side business ideas", "/side-business-ideas-india"], ["Local business ideas", "/local-business-ideas-india"], ["Online business ideas", "/online-business-ideas-india"], ["Service business ideas", "/service-business-ideas-india"], ["Product business ideas", "/product-business-ideas-india"]], all: ["See all", "/topics"] },
     { h: "Words and reading", links: [["Founder glossary", "/founder-glossary"], ["Startup terms", "/startup-terms-india"], ["Reading room", "/business-idea-reading-room"], ["Learning resources", "/learning-resources"]], all: ["See all", "/learning-resources"] },
-    { h: "About us", box: true, links: [["Our founders", "/founders"], ["About bbusiness.online", "/about"], ["Contact", "/contact"]], all: ["See all guides", "/startup-guides"] },
+    { h: "About us", box: true, links: [["Our founders", "/founders"], ["About businessidea.io", "/about"], ["Contact", "/contact"]], all: ["See all guides", "/startup-guides"] },
   ] },
 ];
 
@@ -87,8 +87,8 @@ const HUBS: Record<string, [string, string]> = { Ideas: ["All business ideas", "
 type Wire = { i: number; w: number; hub: number; xs: number[] };
 
 function Logo({ footer = false }: { footer?: boolean }) {
-  return <a className={footer ? "mm-brand mm-brand-footer" : "mm-brand"} href="/" aria-label="bbusiness.online home">
-    bbusiness<span>.online</span>
+  return <a className={footer ? "mm-brand mm-brand-footer" : "mm-brand"} href="/" aria-label="businessidea.io home">
+    businessidea<span>.io</span>
   </a>;
 }
 
@@ -305,7 +305,7 @@ export function Footer() {
           </div>
         </div>
         <div className="v2-footer-bottom">
-          <p>© {new Date().getFullYear()} bbusiness.online</p>
+          <p>© {new Date().getFullYear()} businessidea.io</p>
           <nav aria-label="Legal">
             {LEGAL.map((l) => (
               <a key={l.href} href={l.href}>
