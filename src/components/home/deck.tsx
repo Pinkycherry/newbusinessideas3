@@ -1,5 +1,5 @@
 import { Children, useEffect, useRef, type ReactNode } from "react";
-import { useStickyProgress } from "@/components/home/scroll-story";
+import { useStickyProgress, useWheelSteps } from "@/components/home/scroll-story";
 import "./deck.css";
 
 /**
@@ -153,6 +153,11 @@ export function Depth({ head, children, step = 62 }: { head?: ReactNode; childre
   const side = (i: number) => (i % 2 ? 1 : -1) * (i === n - 1 ? 0 : 1);
 
   const coarse = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+  // One wheel burst brings exactly one person on desktop, however fast or long the wheel is spun.
+  useWheelSteps(wrapRef, n, (p, down) => {
+    const f = stepped(clamp(p) * (n - 1), 0.4);
+    return down ? Math.floor(f + 0.02) + 1 : Math.ceil(f - 0.02) - 1;
+  }, (i) => (i >= n - 1 ? 1 : (i + 0.2) / (n - 1)));
   useStickyProgress(wrapRef, (p) => {
     const f = stepped(p * (n - 1), 0.4);
     const cam = f * GAP;

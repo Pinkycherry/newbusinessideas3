@@ -48,6 +48,67 @@ export function useStickyProgress(ref: RefObject<HTMLElement | null>, cb: (p: nu
   }, [ref]);
 }
 
+/**
+ * Mouse wheel on desktop: one wheel burst moves a stepped section exactly one step, however fast the wheel
+ * is spun or however long it is held (trackpad momentum included). A burst is a run of wheel ticks with no
+ * gap longer than WHEEL_GAP; once it has made its move, the rest of it is ignored until the wheel goes quiet
+ * and the glide has finished. Past the first or last step the page scrolls on as normal. Touch screens and
+ * the keyboard keep their own scrolling. `next(p, down)` gives the step to go to (may be out of range);
+ * `rest(i)` gives the scroll progress (0 to 1) where step i sits.
+ */
+type WheelSec = { el: HTMLElement; n: number; next: (p: number, down: boolean) => number; rest: (i: number) => number };
+const wheelSecs = new Set<WheelSec>();
+const WHEEL_GAP = 260;
+const wheelState = { last: 0, dir: 0, mode: "" as "" | "step" | "pass", lock: 0, leaving: null as WheelSec | null };
+const onWheelStep = (e: WheelEvent) => {
+  if (!isOn() || e.ctrlKey || e.deltaY === 0 || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+  const w = wheelState, now = performance.now(), down = e.deltaY > 0, dir = down ? 1 : -1;
+  if (now - w.last > WHEEL_GAP || dir !== w.dir) { w.mode = ""; w.leaving = null; w.dir = dir; }
+  w.last = now;
+  const vh = window.innerHeight;
+  let sec: WheelSec | null = null, r: DOMRect | null = null, entering = false;
+  for (const s of wheelSecs) {
+    if (s === w.leaving) continue;
+    const b = s.el.getBoundingClientRect();
+    if (b.height - vh <= 0) continue;
+    const pinned = b.top <= 1 && b.bottom >= vh - 1;
+    const enter = down ? b.top > 1 && b.top < vh * 0.35 : b.bottom < vh - 1 && b.bottom > vh * 0.65;
+    if (pinned || enter) { sec = s; r = b; entering = !pinned; break; }
+  }
+  if (w.mode === "step" || now < w.lock) {
+    // This burst already made its move, or the glide is still running: hold the page still.
+    if (sec || w.mode === "step") { e.preventDefault(); w.mode = "step"; }
+    return;
+  }
+  if (!sec || !r) { w.mode = "pass"; return; }
+  const span = r.height - vh, p = clamp(-r.top / span);
+  let target = entering ? (down ? 0 : sec.n - 1) : sec.next(p, down);
+  if (w.mode === "" && !entering && (target < 0 || target > sec.n - 1)) {
+    w.mode = "pass"; w.leaving = sec; return; // first or last step: let the page move on
+  }
+  if (w.mode === "pass" && !entering) target = clamp(target - dir, 0, sec.n - 1);
+  target = clamp(target, 0, sec.n - 1);
+  e.preventDefault();
+  w.mode = "step";
+  w.lock = now + 900;
+  const done = () => { w.lock = Math.min(w.lock, performance.now() + 60); };
+  window.addEventListener("scrollend", done, { once: true });
+  window.scrollTo({ top: r.top + window.scrollY + sec.rest(target) * span, behavior: "smooth" });
+};
+
+export function useWheelSteps(ref: RefObject<HTMLElement | null>, n: number, next: WheelSec["next"], rest: WheelSec["rest"]) {
+  const fns = useRef({ next, rest });
+  fns.current = { next, rest };
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || n < 2 || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const sec: WheelSec = { el, n, next: (p, d) => fns.current.next(p, d), rest: (i) => fns.current.rest(i) };
+    if (!wheelSecs.size) window.addEventListener("wheel", onWheelStep, { passive: false });
+    wheelSecs.add(sec);
+    return () => { wheelSecs.delete(sec); if (!wheelSecs.size) window.removeEventListener("wheel", onWheelStep); };
+  }, [ref, n]);
+}
+
 /* ------------------------------------------------------------------ Hero */
 
 export function HeroStreams() {

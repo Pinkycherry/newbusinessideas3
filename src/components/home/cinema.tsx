@@ -1,5 +1,5 @@
 import { Children, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { clamp, isOn, useStickyProgress } from "./scroll-story";
+import { clamp, isOn, useStickyProgress, useWheelSteps } from "./scroll-story";
 import "./cinema.css";
 
 /**
@@ -323,6 +323,10 @@ export function StoryRail({ steps }: { steps: { ic: string; t: string; d: string
     };
     tween.current = requestAnimationFrame(run);
   });
+  // One wheel burst moves the light exactly one circle on desktop, however fast or long the wheel is spun.
+  useWheelSteps(wrapRef, steps.length,
+    (p, down) => Math.min(steps.length - 1, Math.floor(clamp(p) * steps.length)) + (down ? 1 : -1),
+    (i) => (i + 0.5) / steps.length);
   const cur = steps[at] ?? steps[0];
   return (
     <div ref={wrapRef} className="cn cn-rail" style={{ ["--n" as string]: String(steps.length) }}>
