@@ -259,10 +259,10 @@ html.ss-on .dk-post .cn-postcard span{font-size:12.5px}
   #how-it-works .fm-row{flex-basis:100%;margin:0}
   #how-it-works .fm-people{padding:0 3vw;gap:.6vw;align-items:flex-end}
   #how-it-works .fm-people li{flex:0 1 16vw}
-  #how-it-works .fm-people li>img{height:min(64svh,34vw)}
+  #how-it-works .fm-people li>img{height:min(64svh,34vw,calc(100svh - 360px))}
   /* one walker alone on the road: larger, and nearer the middle */
   #how-it-works:not([data-step="3"]) .fm-people{justify-content:center}
   #how-it-works:not([data-step="3"]) .fm-people li:not(.is-on){display:none}
-  #how-it-works:not([data-step="3"]) .fm-people li>img{height:min(72svh,40vw)}
+  #how-it-works:not([data-step="3"]) .fm-people li>img{height:min(72svh,40vw,calc(100svh - 300px))}
   #how-it-works:not([data-step="3"]) .fm-people li{margin-right:34vw}
 }

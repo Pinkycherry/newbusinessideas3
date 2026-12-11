@@ -258,6 +258,18 @@ export function StoryRail({ steps }: { steps: { ic: string; t: string; d: string
   const dot = useRef<HTMLSpanElement>(null);
   const [at, setAt] = useState(0);
   const marks = useRef<number[] | null>(null);
+  const shown = useRef(0); // where the light is drawn now, 0 to 1 along the line
+  const tween = useRef(0);
+  // Draws the line up to q and puts the dot there.
+  const draw = (q: number) => {
+    const el = path.current;
+    if (!el) return;
+    shown.current = q;
+    el.style.strokeDashoffset = String(1 - q);
+    const pt = el.getPointAtLength(el.getTotalLength() * q);
+    if (dot.current) { dot.current.style.left = `${pt.x / 10}%`; dot.current.style.top = `${pt.y / 2.1}%`; }
+  };
+  useEffect(() => () => cancelAnimationFrame(tween.current), []);
   useStickyProgress(wrapRef, (p) => {
     const el = path.current;
     if (!el) return;
@@ -271,21 +283,20 @@ export function StoryRail({ steps }: { steps: { ic: string; t: string; d: string
       });
     }
     const f = marks.current;
-    // The scroll is shared out evenly: a short rest on each circle, then an even run to the next one.
-    const rest = 0.4, units = f.length * rest + (f.length - 1);
-    let u = clamp(p) * units, q = 1, stop = f.length - 1;
-    for (let i = 0; i < f.length; i++) {
-      const a = f[i] ?? 1, b = f[i + 1] ?? 1;
-      if (u <= rest) { q = a; stop = i; break; }
-      u -= rest;
-      if (i < f.length - 1 && u <= 1) { q = a + (b - a) * u; stop = i; break; }
-      u -= 1;
-    }
-    // At the very start, push the dash fully off the path so no sliver shows at the far end.
-    el.style.strokeDashoffset = String(q > 0.0005 ? 1 - q : 1.5);
-    const pt = el.getPointAtLength(len * q);
-    if (dot.current) { dot.current.style.left = `${pt.x / 10}%`; dot.current.style.top = `${pt.y / 2.1}%`; }
-    setAt(Math.min(steps.length - 1, stop));
+    // Scrolling only picks the step. The light always rests on a circle and glides to the next one by
+    // itself in one smooth move, so it never stops halfway along the route.
+    const stop = Math.min(f.length - 1, steps.length - 1, Math.floor(clamp(p) * f.length));
+    const goal = stop === 0 ? 0 : f[stop] ?? 1;
+    setAt(stop);
+    if (Math.abs(goal - shown.current) < 0.0005) return;
+    cancelAnimationFrame(tween.current);
+    const from = shown.current, t0 = performance.now(), ms = 650;
+    const run = (now: number) => {
+      const t = clamp((now - t0) / ms);
+      draw(from + (goal - from) * (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2));
+      if (t < 1) tween.current = requestAnimationFrame(run);
+    };
+    tween.current = requestAnimationFrame(run);
   });
   const cur = steps[at] ?? steps[0];
   return (

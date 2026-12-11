@@ -1,4 +1,4 @@
-import { Children, useRef, type ReactNode } from "react";
+import { Children, useEffect, useRef, type ReactNode } from "react";
 import { useStickyProgress } from "@/components/home/scroll-story";
 import "./deck.css";
 
@@ -69,7 +69,8 @@ export function Deck({ head, children, skip, step = 18, size = "tall" }: { head?
         rot = -6 - 16 * e; x = -e * 140; y = -e * 30; s = 1 - 0.06 * e; dim = 0; o = 1 - e;
       }
       el.style.visibility = "visible";
-      el.style.zIndex = String(200 - i);
+      // A card being dealt away drops under the new front card, so its fading face never shows through it.
+      el.style.zIndex = String(d > 0 ? 100 - i : 200 - i);
       el.style.opacity = o.toFixed(3);
       el.style.transform = `translate3d(${(x * lean).toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(rot * lean).toFixed(2)}deg) scale(${s.toFixed(4)})`;
       el.style.setProperty("--dim", dim.toFixed(3));
@@ -78,6 +79,40 @@ export function Deck({ head, children, skip, step = 18, size = "tall" }: { head?
     });
     if (bar.current) bar.current.style.transform = `scaleX(${clamp(p).toFixed(4)})`;
   });
+
+  // Mouse wheel on desktop: one wheel move brings exactly one card, in order, however hard the wheel is spun.
+  // The page glides to that card's resting point and further wheel ticks are held until the wheel goes quiet.
+  // Past the first or last card the page scrolls on as normal. Touch screens keep their own scrolling.
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap || n < 2 || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let lockUntil = 0, quiet = 0;
+    const onWheel = (e: WheelEvent) => {
+      if (!isOn() || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || e.deltaY === 0) return;
+      const r = wrap.getBoundingClientRect(), vh = window.innerHeight, span = r.height - vh;
+      if (span <= 0) return;
+      const down = e.deltaY > 0;
+      const now = performance.now();
+      const held = now < lockUntil || now - quiet < 160;
+      const pinned = r.top <= 1 && r.bottom >= vh - 1;
+      const entering = down ? r.top > 1 && r.top < vh * 0.35 : r.bottom < vh - 1 && r.bottom > vh * 0.65;
+      if (!pinned && !entering) return;
+      const f = stepped(clamp(-r.top / span) * (n - 1), 0.5);
+      let target: number;
+      if (entering) target = down ? 0 : n - 1;
+      else target = down ? Math.floor(f + 0.02) + 1 : Math.ceil(f - 0.02) - 1;
+      if (!held && (target < 0 || target > n - 1)) return; // first or last card: let the page move on
+      e.preventDefault();
+      quiet = now;
+      if (held) return;
+      lockUntil = now + 620;
+      const rest = target === n - 1 ? 1 : Math.min(1, (target + 0.25) / (n - 1));
+      const top = r.top + window.scrollY + rest * span;
+      window.scrollTo({ top, behavior: "smooth" });
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    return () => window.removeEventListener("wheel", onWheel);
+  }, [n]);
 
   const jump = () => {
     const el = wrapRef.current;
