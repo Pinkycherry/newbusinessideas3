@@ -257,14 +257,34 @@ export function StoryRail({ steps }: { steps: { ic: string; t: string; d: string
   const path = useRef<SVGPathElement>(null);
   const dot = useRef<HTMLSpanElement>(null);
   const [at, setAt] = useState(0);
+  const marks = useRef<number[] | null>(null);
   useStickyProgress(wrapRef, (p) => {
     const el = path.current;
     if (!el) return;
-    const q = clamp(p * 1.08);
+    const len = el.getTotalLength();
+    // Where each circle sits along the line (0 to 1), measured once from the drawn path.
+    if (!marks.current) {
+      marks.current = STOPS.map(([x]) => {
+        let lo = 0, hi = 1;
+        for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; if (el.getPointAtLength(len * m).x < x) lo = m; else hi = m; }
+        return hi;
+      });
+    }
+    const f = marks.current;
+    // The scroll is shared out evenly: a short rest on each circle, then an even run to the next one.
+    const rest = 0.4, units = f.length * rest + (f.length - 1);
+    let u = clamp(p) * units, q = 1, stop = f.length - 1;
+    for (let i = 0; i < f.length; i++) {
+      const a = f[i] ?? 1, b = f[i + 1] ?? 1;
+      if (u <= rest) { q = a; stop = i; break; }
+      u -= rest;
+      if (i < f.length - 1 && u <= 1) { q = a + (b - a) * u; stop = i; break; }
+      u -= 1;
+    }
     el.style.strokeDashoffset = String(1 - q);
-    const pt = el.getPointAtLength(el.getTotalLength() * q);
+    const pt = el.getPointAtLength(len * q);
     if (dot.current) { dot.current.style.left = `${pt.x / 10}%`; dot.current.style.top = `${pt.y / 2.1}%`; }
-    setAt(Math.min(steps.length - 1, Math.floor(q * steps.length * 0.999)));
+    setAt(Math.min(steps.length - 1, stop));
   });
   const cur = steps[at] ?? steps[0];
   return (
