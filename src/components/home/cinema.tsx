@@ -261,11 +261,35 @@ export function StoryRail({ steps }: { steps: { ic: string; t: string; d: string
   const shown = useRef(0); // where the light is drawn now, 0 to 1 along the line
   const tween = useRef(0);
   // Draws the line up to q and puts the dot there.
+  // The line is stretched to the box and drawn with a screen-width stroke, so its dashes count in screen
+  // pixels. Measure the drawn length on screen (again when the box changes size) so the red ends exactly
+  // on the circle it is going to.
+  const geo = useRef<{ w: number; L: number; acc: number[] } | null>(null);
+  const measure = (el: SVGPathElement) => {
+    const m = el.getScreenCTM(), w = el.ownerSVGElement?.getBoundingClientRect().width ?? 0;
+    if (!m || !w) return null;
+    if (geo.current && geo.current.w === w) return geo.current;
+    el.removeAttribute("pathLength");
+    const len = el.getTotalLength(), N = 240, acc = [0];
+    let last = el.getPointAtLength(0);
+    for (let i = 1; i <= N; i++) {
+      const pt = el.getPointAtLength((len * i) / N);
+      acc.push((acc[i - 1] ?? 0) + Math.hypot((pt.x - last.x) * m.a + (pt.y - last.y) * m.c, (pt.x - last.x) * m.b + (pt.y - last.y) * m.d));
+      last = pt;
+    }
+    const L = acc[N] ?? 0;
+    el.style.strokeDasharray = `${L + 2} ${L * 2 + 4}`;
+    return (geo.current = { w, L, acc });
+  };
   const draw = (q: number) => {
     const el = path.current;
     if (!el) return;
     shown.current = q;
-    el.style.strokeDashoffset = String(1 - q);
+    const g = measure(el);
+    if (g) {
+      const i = Math.min(239, Math.floor(q * 240)), a = g.acc[i] ?? 0, b = g.acc[i + 1] ?? a;
+      el.style.strokeDashoffset = String(g.L + 2 - (a + (b - a) * (q * 240 - i)));
+    } else el.style.strokeDashoffset = String(1 - q);
     const pt = el.getPointAtLength(el.getTotalLength() * q);
     if (dot.current) { dot.current.style.left = `${pt.x / 10}%`; dot.current.style.top = `${pt.y / 2.1}%`; }
   };
@@ -288,6 +312,7 @@ export function StoryRail({ steps }: { steps: { ic: string; t: string; d: string
     const stop = Math.min(f.length - 1, steps.length - 1, Math.floor(clamp(p) * f.length));
     const goal = stop === 0 ? 0 : f[stop] ?? 1;
     setAt(stop);
+    if (geo.current && geo.current.w !== el.ownerSVGElement?.getBoundingClientRect().width) draw(shown.current);
     if (Math.abs(goal - shown.current) < 0.0005) return;
     cancelAnimationFrame(tween.current);
     const from = shown.current, t0 = performance.now(), ms = 650;
