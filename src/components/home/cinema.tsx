@@ -281,7 +281,8 @@ export function StoryRail({ steps }: { steps: { ic: string; t: string; d: string
       if (i < f.length - 1 && u <= 1) { q = a + (b - a) * u; stop = i; break; }
       u -= 1;
     }
-    el.style.strokeDashoffset = String(1 - q);
+    // At the very start, push the dash fully off the path so no sliver shows at the far end.
+    el.style.strokeDashoffset = String(q > 0.0005 ? 1 - q : 1.5);
     const pt = el.getPointAtLength(len * q);
     if (dot.current) { dot.current.style.left = `${pt.x / 10}%`; dot.current.style.top = `${pt.y / 2.1}%`; }
     setAt(Math.min(steps.length - 1, stop));
