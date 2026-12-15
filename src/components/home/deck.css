@@ -168,7 +168,7 @@ html.ss-on .dk-post .dk-card{height:auto;max-height:100%;--dk-w:440px}
   .cn-orbit-ring li{transform:rotate(var(--a)) translateX(calc(min(100vw - 32px,400px) * .4)) rotate(calc(var(--a) * -1))!important}
 }
 @media (max-width:820px){.fm .fm-people.fm-solo .fm-bub{margin-bottom:14svh}}
-@media (max-width:699px){.cn-orbit-core{width:38%!important}.cn-orbit-core :is(b,strong,span,p){font-size:.82em!important}}
+@media (max-width:699px){.cn-orbit-core{width:38%!important}.cn-orbit-core :is(b,strong,span,p){font-size:.82em!important}.cn-orbit-core p:first-child{font-size:15px!important}.cn-orbit-core p+p{font-size:9px!important;letter-spacing:.12em!important;line-height:1.5!important}}
 
 /* ================================================================ 11 Nov 2026 (night), founder review 2 */
 

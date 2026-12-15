@@ -369,6 +369,8 @@
 /* Wider reading canvas with staggered content and useful linked turns. */
 .glass-home .gl-page.gl-editorial { width:min(100% - 3rem,1240px); max-width:1240px; }
 .glass-home .gl-editorial-hero { padding:clamp(2.6rem,6vw,5.5rem); }
+/* 15 Dec 2026: the breadcrumb lines up with the hero text instead of touching the panel's edge */
+.glass-home .gl-page.gl-editorial > .gl-breadcrumb { padding-inline:clamp(2.6rem,6vw,5.5rem); }
 .glass-home .gl-editorial-hero h1 { max-width:23ch; }
 .glass-home .gl-editorial-stack { gap:1.25rem; margin-top:2rem; }
 .glass-home .gl-editorial-unit { min-width:0; }
@@ -387,7 +389,7 @@
 .glass-home .gl-editorial-next-links strong { font-size:.98rem; }
 .glass-home .gl-editorial-next-links span { color:#6654ba; font-size:.82rem; font-weight:650; }
 @media(max-width:760px) { .glass-home .gl-editorial-section,.glass-home .gl-editorial-next { grid-template-columns:1fr; gap:.7rem; }.glass-home .gl-editorial-section h2 { max-width:none; }.glass-home .gl-page.gl-editorial { width:min(100% - 1.25rem,680px); } }
-@media(max-width:480px) { .glass-home .gl-editorial-next-links { grid-template-columns:1fr; }.glass-home .gl-editorial-next-links a { min-height:75px; }.glass-home .gl-editorial-hero { padding:2.25rem 1.4rem; } }
+@media(max-width:480px) { .glass-home .gl-page.gl-editorial > .gl-breadcrumb { padding-inline:1.4rem; }.glass-home .gl-editorial-next-links { grid-template-columns:1fr; }.glass-home .gl-editorial-next-links a { min-height:75px; }.glass-home .gl-editorial-hero { padding:2.25rem 1.4rem; } }
 @media(prefers-reduced-motion:no-preference) {
   @supports(animation-timeline:view()) { .glass-home .gl-editorial-section,.glass-home .gl-editorial-next { animation:gl-editorial-rise linear both; animation-timeline:view(); animation-range:entry 0% entry 24%; } }
 }
@@ -478,3 +480,6 @@
 .glass-home .gl-idea-feature a{display:inline-flex;align-items:center;gap:.4rem;color:#fff}
 .glass-home .gl-idea-feature a:hover{text-decoration:underline}
 @media(max-width:680px){.glass-home .gl-idea-hero{grid-template-columns:1fr}.glass-home .gl-idea-hero h1{font-size:clamp(2.3rem,9vw,3rem)}.glass-home .gl-idea-feature{width:100%}.glass-home .gl-blueprint-index .gl-hero{grid-template-columns:1fr}}
+
+/* 15 Dec 2026: on phones the breadcrumb kept 10px from the screen edge; give it room */
+@media(max-width:680px){.glass-home :not(.gl-editorial) > .gl-breadcrumb.gl-breadcrumb{padding-left:.65rem;padding-right:.65rem}}

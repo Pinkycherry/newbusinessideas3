@@ -8,7 +8,7 @@
  * Prices are set on the three WooCommerce products only. The numbers below are the
  * fallback shown until the live prices load from PRICES_FEED.
  */
-export const CHECKOUT_PAGE = "https://ethicalfounder.in/businessidea-io/";
+export const CHECKOUT_PAGE = "https://ethicalfounder.in/business-ideas-database-subscription/";
 export const PRICES_FEED = "https://ethicalfounder.in/wp-json/ef-bi/v1/prices";
 export const SELLER_NAME = "Ethical Founder";
 export const SELLER_REFUND_POLICY = "https://ethicalfounder.in/refund-and-cancellation-policy/";
