@@ -4,6 +4,7 @@ import { ArrowRight, BadgeIndianRupee, BookOpen, ClipboardCheck, Compass, FileSe
 
 import { V2Frame } from "@/components/v2/frame";
 import { getListsHub } from "@/lib/lists.functions";
+import { shownIdeaTotal } from "@/lib/idea-count";
 import { getBlogPosts } from "@/lib/blog.functions";
 import { READY_CALCULATORS } from "@/lib/calculators";
 import { STARTUP_GUIDES } from "@/lib/guides-data";
@@ -268,7 +269,7 @@ function HomePage() {
   const tools = READY_CALCULATORS.slice(0, 8);
   const topics = TOPIC_PAGES.slice(0, 6);
   const guides = GUIDE_PICKS.map((t) => STARTUP_GUIDES.find((g) => g.title.startsWith(t))).filter((g): g is (typeof STARTUP_GUIDES)[number] => Boolean(g));
-  const total = hub.total > 0 ? hub.total.toLocaleString("en-IN") : "";
+  const total = hub.total > 0 ? shownIdeaTotal(hub.total).toLocaleString("en-IN") : "";
 
   const floats = [
     total ? { ic: "/icons/home/home-blueprints.webp", n: total, l: "Researched blueprints" } : null,
