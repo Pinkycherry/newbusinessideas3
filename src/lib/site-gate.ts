@@ -7,10 +7,10 @@
  * migration bi_site_gate_001) and hands back a 30-day session token, kept in an HttpOnly cookie
  * and checked with `bi_gate_check`. Wrong logins are throttled in the database.
  *
- * To open the site at launch, set SITE_GATE_ON to false (or replace this gate with the paid lock,
- * PENDING #45).
+ * Switched OFF on 15 Dec 2026 22:55 IST by the founder so footage of the site can be recorded for
+ * the videos (PENDING #45). Set it back to true to lock the site again; the Vault login still works.
  */
-export const SITE_GATE_ON = true;
+export const SITE_GATE_ON = false;
 
 export const GATE_COOKIE = "bi_gate";
 const GATE_ERR_COOKIE = "bi_gate_err";
