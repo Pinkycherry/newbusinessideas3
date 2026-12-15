@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as AllBusinessIdeasRouteImport } from './routes/all-business-ideas'
 import { Route as BrowseRouteImport } from './routes/browse'
 import { Route as BusinessDemandTestIndiaRouteImport } from './routes/business-demand-test-india'
@@ -60,6 +61,7 @@ import { Route as HowToValidateAFoodBusinessIdeaInIndiaRouteImport } from './rou
 import { Route as HowToValidateAnOnlineSellingBusinessIdeaInIndiaRouteImport } from './routes/how-to-validate-an-online-selling-business-idea-in-india'
 import { Route as HowToWriteABusinessPlanForABankLoanInIndiaRouteImport } from './routes/how-to-write-a-business-plan-for-a-bank-loan-in-india'
 import { Route as LocalBusinessIdeasIndiaRouteImport } from './routes/local-business-ideas-india'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as MarketResearchRouteImport } from './routes/market-research'
 import { Route as OnlineBusinessIdeasIndiaRouteImport } from './routes/online-business-ideas-india'
 import { Route as OpenSourceRouteImport } from './routes/open-source'
@@ -138,6 +140,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AllBusinessIdeasRoute = AllBusinessIdeasRouteImport.update({
@@ -409,6 +416,11 @@ const HowToWriteABusinessPlanForABankLoanInIndiaRoute =
 const LocalBusinessIdeasIndiaRoute = LocalBusinessIdeasIndiaRouteImport.update({
   id: '/local-business-ideas-india',
   path: '/local-business-ideas-india',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarketResearchRoute = MarketResearchRouteImport.update({
@@ -770,6 +782,7 @@ const IndiaIdeasSetSlugRoute = IndiaIdeasSetSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
   '/all-business-ideas': typeof AllBusinessIdeasRoute
   '/browse': typeof BrowseRoute
   '/business-demand-test-india': typeof BusinessDemandTestIndiaRoute
@@ -819,6 +832,7 @@ export interface FileRoutesByFullPath {
   '/how-to-validate-an-online-selling-business-idea-in-india': typeof HowToValidateAnOnlineSellingBusinessIdeaInIndiaRoute
   '/how-to-write-a-business-plan-for-a-bank-loan-in-india': typeof HowToWriteABusinessPlanForABankLoanInIndiaRoute
   '/local-business-ideas-india': typeof LocalBusinessIdeasIndiaRoute
+  '/login': typeof LoginRoute
   '/market-research': typeof MarketResearchRoute
   '/online-business-ideas-india': typeof OnlineBusinessIdeasIndiaRoute
   '/open-source': typeof OpenSourceRoute
@@ -892,6 +906,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
   '/all-business-ideas': typeof AllBusinessIdeasRoute
   '/browse': typeof BrowseRoute
   '/business-demand-test-india': typeof BusinessDemandTestIndiaRoute
@@ -940,6 +955,7 @@ export interface FileRoutesByTo {
   '/how-to-validate-an-online-selling-business-idea-in-india': typeof HowToValidateAnOnlineSellingBusinessIdeaInIndiaRoute
   '/how-to-write-a-business-plan-for-a-bank-loan-in-india': typeof HowToWriteABusinessPlanForABankLoanInIndiaRoute
   '/local-business-ideas-india': typeof LocalBusinessIdeasIndiaRoute
+  '/login': typeof LoginRoute
   '/market-research': typeof MarketResearchRoute
   '/online-business-ideas-india': typeof OnlineBusinessIdeasIndiaRoute
   '/open-source': typeof OpenSourceRoute
@@ -1012,6 +1028,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
   '/all-business-ideas': typeof AllBusinessIdeasRoute
   '/browse': typeof BrowseRoute
   '/business-demand-test-india': typeof BusinessDemandTestIndiaRoute
@@ -1061,6 +1078,7 @@ export interface FileRoutesById {
   '/how-to-validate-an-online-selling-business-idea-in-india': typeof HowToValidateAnOnlineSellingBusinessIdeaInIndiaRoute
   '/how-to-write-a-business-plan-for-a-bank-loan-in-india': typeof HowToWriteABusinessPlanForABankLoanInIndiaRoute
   '/local-business-ideas-india': typeof LocalBusinessIdeasIndiaRoute
+  '/login': typeof LoginRoute
   '/market-research': typeof MarketResearchRoute
   '/online-business-ideas-india': typeof OnlineBusinessIdeasIndiaRoute
   '/open-source': typeof OpenSourceRoute
@@ -1136,6 +1154,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/account'
     | '/all-business-ideas'
     | '/browse'
     | '/business-demand-test-india'
@@ -1185,6 +1204,7 @@ export interface FileRouteTypes {
     | '/how-to-validate-an-online-selling-business-idea-in-india'
     | '/how-to-write-a-business-plan-for-a-bank-loan-in-india'
     | '/local-business-ideas-india'
+    | '/login'
     | '/market-research'
     | '/online-business-ideas-india'
     | '/open-source'
@@ -1258,6 +1278,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/account'
     | '/all-business-ideas'
     | '/browse'
     | '/business-demand-test-india'
@@ -1306,6 +1327,7 @@ export interface FileRouteTypes {
     | '/how-to-validate-an-online-selling-business-idea-in-india'
     | '/how-to-write-a-business-plan-for-a-bank-loan-in-india'
     | '/local-business-ideas-india'
+    | '/login'
     | '/market-research'
     | '/online-business-ideas-india'
     | '/open-source'
@@ -1377,6 +1399,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/account'
     | '/all-business-ideas'
     | '/browse'
     | '/business-demand-test-india'
@@ -1426,6 +1449,7 @@ export interface FileRouteTypes {
     | '/how-to-validate-an-online-selling-business-idea-in-india'
     | '/how-to-write-a-business-plan-for-a-bank-loan-in-india'
     | '/local-business-ideas-india'
+    | '/login'
     | '/market-research'
     | '/online-business-ideas-india'
     | '/open-source'
@@ -1500,6 +1524,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AccountRoute: typeof AccountRoute
   AllBusinessIdeasRoute: typeof AllBusinessIdeasRoute
   BrowseRoute: typeof BrowseRoute
   BusinessDemandTestIndiaRoute: typeof BusinessDemandTestIndiaRoute
@@ -1549,6 +1574,7 @@ export interface RootRouteChildren {
   HowToValidateAnOnlineSellingBusinessIdeaInIndiaRoute: typeof HowToValidateAnOnlineSellingBusinessIdeaInIndiaRoute
   HowToWriteABusinessPlanForABankLoanInIndiaRoute: typeof HowToWriteABusinessPlanForABankLoanInIndiaRoute
   LocalBusinessIdeasIndiaRoute: typeof LocalBusinessIdeasIndiaRoute
+  LoginRoute: typeof LoginRoute
   MarketResearchRoute: typeof MarketResearchRoute
   OnlineBusinessIdeasIndiaRoute: typeof OnlineBusinessIdeasIndiaRoute
   OpenSourceRoute: typeof OpenSourceRoute
@@ -1626,6 +1652,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/all-business-ideas': {
@@ -1969,6 +2002,13 @@ declare module '@tanstack/react-router' {
       path: '/local-business-ideas-india'
       fullPath: '/local-business-ideas-india'
       preLoaderRoute: typeof LocalBusinessIdeasIndiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/market-research': {
@@ -2522,6 +2562,7 @@ const CategoryCategorySlugRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AccountRoute: AccountRoute,
   AllBusinessIdeasRoute: AllBusinessIdeasRoute,
   BrowseRoute: BrowseRoute,
   BusinessDemandTestIndiaRoute: BusinessDemandTestIndiaRoute,
@@ -2593,6 +2634,7 @@ const rootRouteChildren: RootRouteChildren = {
   HowToWriteABusinessPlanForABankLoanInIndiaRoute:
     HowToWriteABusinessPlanForABankLoanInIndiaRoute,
   LocalBusinessIdeasIndiaRoute: LocalBusinessIdeasIndiaRoute,
+  LoginRoute: LoginRoute,
   MarketResearchRoute: MarketResearchRoute,
   OnlineBusinessIdeasIndiaRoute: OnlineBusinessIdeasIndiaRoute,
   OpenSourceRoute: OpenSourceRoute,

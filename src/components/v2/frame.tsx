@@ -8,6 +8,7 @@ import "./v2.css";
 import { useGlassMotion } from "@/components/home/use-glass-motion";
 import { OrbitMenu, type OrbitLink } from "@/components/home/scroll-story";
 import { useFounderWorkspace, removeShortlistIdea, clearShortlist, MAX_SHORTLIST } from "@/lib/founder-workspace";
+import "@/components/bi-paid.css";
 
 /**
  * Header and footer of the purchased page architecture, converted to React.
@@ -191,6 +192,7 @@ export function Header({ active: _active }: { active?: string | undefined }) {
           <a className="mm-search" href="/search" aria-label="Search"><Search size={19} aria-hidden="true" /></a>
         </div>
         <div className="mm-actions">
+          <a className="mm-login" href="/login">Log in</a>
           <a className="mm-report mm-cta" href="/browse">Browse ideas</a>
           <a className="mm-mobile-search" href="/search" aria-label="Search"><Search size={20} aria-hidden="true" /></a>
           <button className="mm-mobile-toggle" type="button" aria-label={mobile ? "Close navigation menu" : "Open navigation menu"}
@@ -214,7 +216,7 @@ export function Header({ active: _active }: { active?: string | undefined }) {
         <Panel />
       </div>)}
       <nav id="mm-mobile" className="mm-mobile" aria-label="Mobile navigation" hidden={!mobile}>
-        <div className="mm-quick">{[["Browse ideas","/browse"],["Idea lists","/lists"],["Validate an idea","/product"],["Free tools","/tools"]].map(([label,href])=><a key={href} href={href}>{label}</a>)}</div>
+        <div className="mm-quick">{[["Browse ideas","/browse"],["Pricing","/pricing"],["Log in","/login"],["Idea lists","/lists"],["Free tools","/tools"]].map(([label,href])=><a key={href} href={href}>{label}</a>)}</div>
         {MEGA.map(({label, Panel}) => <details key={label}>
           <summary>{label}<ChevronDown size={18} aria-hidden="true" /></summary>
           <div className="mm-mobile-content"><Panel /></div>

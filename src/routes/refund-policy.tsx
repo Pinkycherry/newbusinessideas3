@@ -1,13 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { ContentPage, Section, metaFor } from "@/components/glass-editorial";
-import { contactEmail } from "@/lib/site-config";
+import { SELLER_NAME, SELLER_REFUND_POLICY, SUPPORT_EMAIL } from "@/lib/bi-plans";
 
+// Paid access (2026-12-15): passes are sold by Ethical Founder, whose refund policy applies.
 export const Route = createFileRoute("/refund-policy")({
   head: () =>
     metaFor(
       "Refund Policy | BusinessIdea.io",
-      "BusinessIdea.io does not charge for anything right now, so there is nothing to refund.",
+      "How refunds work for BusinessIdea.io passes, which are sold and billed by Ethical Founder.",
     ),
   component: RefundPage,
 });
@@ -17,25 +18,45 @@ function RefundPage() {
     <ContentPage
       tone="notice"
       eyebrow="Refund policy"
-      title="Nothing to"
-      highlight="refund — yet"
-      intro="Browsing the library is free, and validating an idea costs you nothing extra. We do not charge for anything right now, so there is nothing to refund."
+      title="Refund"
+      highlight="policy"
+      intro={`BusinessIdea.io passes are sold and billed by ${SELLER_NAME} through ethicalfounder.in. This page explains what that means for refunds.`}
     >
       {/* EDITABLE SECTION START — safe to add, remove, or reorder sections below without breaking routing or data fetching. */}
-      <Section heading="When that changes">
+      <Section heading="Who you pay">
         <p>
-          A small platform access fee is planned for later — priced low, and built for India first.
-          If it goes live, this page gets replaced with a real refund window and clear terms before
-          anyone is charged. Before, not after.
+          When you buy a Browse Pass, Full Access or Lifetime Access, you pay {SELLER_NAME} on
+          ethicalfounder.in through Cashfree. Your bank or UPI statement shows {SELLER_NAME}. The{" "}
+          <a href={SELLER_REFUND_POLICY} rel="noopener" className="mo-link font-semibold text-accent">
+            {SELLER_NAME} refund and cancellation policy
+          </a>{" "}
+          is the one that applies to your payment.
+        </p>
+      </Section>
+      <Section heading="When a refund is given">
+        <p>
+          A pass is a digital product. Your login is created and sent as soon as the payment goes
+          through, so payments are final. The exceptions are a duplicate payment for the same order
+          and a payment taken without an order being created: in both cases the extra amount is
+          refunded to the original payment method.
+        </p>
+      </Section>
+      <Section heading="If your login did not arrive">
+        <p>
+          That is not a reason to lose your money. Check your spam folder, then write to{" "}
+          <a href={`mailto:${SUPPORT_EMAIL}`} className="mo-link font-semibold text-accent">
+            {SUPPORT_EMAIL}
+          </a>{" "}
+          with your order number and we will send your login again.
         </p>
       </Section>
       <Section heading="Questions">
         <p>
           Write to{" "}
-          <a href={`mailto:${contactEmail()}`} className="mo-link font-semibold text-accent">
-            {contactEmail()}
-          </a>{" "}
-          and ask. Our{" "}
+          <a href={`mailto:${SUPPORT_EMAIL}`} className="mo-link font-semibold text-accent">
+            {SUPPORT_EMAIL}
+          </a>
+          . Our{" "}
           <Link to="/terms" className="mo-link font-semibold text-accent">
             terms of service
           </Link>{" "}

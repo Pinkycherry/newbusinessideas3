@@ -10,6 +10,10 @@ EDIT 2026-10-10 01:05 IST: Expanded the cohort audit to SEO/meta/keyword/timing/
 
 EDIT 2026-10-10 01:01 IST: The founder specified **more than 500 informative words** per idea page, normally 500–1,000 according to the business, without filler or a hard maximum. The separate business_description floor is 180 substantive words because the accordion displays its remainder. Field-by-field cohort census showed thin summaries, money/cost/income/edge fields and JSON bullets throughout all three writer tables, plus widespread operator “I”. An approximate database count (including JSON punctuation/keys, so it can overstate rendered words) found at or below 500: 99/200 live, 0/292 p1, 30/289 p2, 97/294 p3. This is an audit of all row/field lengths and voice candidates, not a completed human edit of all rows. Coordinator owns the old cohort repair. Corrected a third live+stage page PK3-C068-S02-0001 and a staged p2 page PK2-C040-S01-0001 across all existing visible fields; see OPS_LOG. Open PENDING #42/#43 remain.
 
+## Paid launch — 2026-12-15 (replaces the AdSense goal below)
+
+The founder made businessidea.io a paid site: Browse Pass ₹99 (30 days, no Validate button), Full Access ₹199 (2 months), Lifetime Access ₹299 (best value). Payments run only through the already-approved Cashfree account of **ethicalfounder.in** (WooCommerce products 19894–19896, Code Snippet 26, sales page /businessidea-io/), never on businessidea.io. Prices are set on those WooCommerce products only; businessidea.io reads them live. Plan settings and the one switch for a future own payment account: `src/lib/bi-plans.ts`. Accounts and purchases: Supabase `ubuavzcuwvvedojsrmux`, edge function `ef-order`. The founder fixed the order of work: PENDING #44 (live payment test), then #45 (page lock), then the parked rows #46–#53. Do not jump ahead. AdSense code was removed on 2026-11-30, so the section below is history.
+
 ## The one goal: AdSense approval (founder, 5 Nov 2026)
 
 bbusiness.online is under Google AdSense review. Every change is judged by one question: does it help Google approve the site?

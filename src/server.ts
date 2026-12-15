@@ -3,6 +3,7 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { isBlockedAgent } from "./lib/ai-bots";
+import { REF_COOKIE, REF_COOKIE_DAYS, checkoutUrl, cleanRef, isPlanCode } from "./lib/bi-plans";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -95,6 +96,51 @@ async function renderAndMaybeCache(request: Request, env: unknown, ctx: unknown)
   return response;
 }
 
+/**
+ * Paid access (2026-12-15), answered here before any page renders, so they cost almost no CPU:
+ * - /r/CODE        partner link: remembers CODE for 30 days, then shows /pricing.
+ * - /buy/<plan>    Buy button: sends the buyer to the sales page on ethicalfounder.in with the
+ *                  plan and the partner code (from ?ref= or the remembered one).
+ */
+function readCookie(request: Request, name: string): string {
+  const cookie = request.headers.get("cookie") ?? "";
+  for (const part of cookie.split(";")) {
+    const [key, ...rest] = part.trim().split("=");
+    if (key === name) return decodeURIComponent(rest.join("="));
+  }
+  return "";
+}
+
+function paidAccessRoute(request: Request): Response | null {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const url = new URL(request.url);
+  const partner = /^\/r\/([^/]+)\/?$/.exec(url.pathname);
+  if (partner) {
+    const ref = cleanRef(decodeURIComponent(partner[1]!));
+    const headers = new Headers({ location: "/pricing", "cache-control": "no-store" });
+    if (ref) {
+      headers.append(
+        "set-cookie",
+        `${REF_COOKIE}=${ref}; Max-Age=${REF_COOKIE_DAYS * 86400}; Path=/; SameSite=Lax; Secure`,
+      );
+    }
+    return new Response(null, { status: 302, headers });
+  }
+  const buy = /^\/buy\/([a-z]+)\/?$/.exec(url.pathname);
+  if (buy) {
+    const plan = buy[1]!;
+    if (!isPlanCode(plan)) {
+      return new Response(null, { status: 302, headers: { location: "/pricing", "cache-control": "no-store" } });
+    }
+    const ref = cleanRef(url.searchParams.get("ref")) || cleanRef(readCookie(request, REF_COOKIE));
+    return new Response(null, {
+      status: 302,
+      headers: { location: checkoutUrl(plan, ref), "cache-control": "no-store" },
+    });
+  }
+  return null;
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     // Content protection: AI crawlers and site downloaders get a 403 (robots.txt stays readable).
@@ -104,6 +150,8 @@ export default {
         headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
       });
     }
+    const paid = paidAccessRoute(request);
+    if (paid) return paid;
     try {
       if (isCacheablePage(request)) {
         const cache = edgeCache();

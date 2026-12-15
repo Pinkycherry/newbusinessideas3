@@ -7,12 +7,17 @@ import { createClient } from "@supabase/supabase-js";
  * actually run on. Uses the public anon key, which is safe to ship to the
  * browser: RLS on public.profiles is what actually enforces access.
  */
-/* A build without the two VITE_ variables must still render every page:
- * categories and subcategories are static. Sign-in simply fails until the
- * variables are set in the deployment's build environment. */
+/* Paid access (2026-12-15): accounts are created in the new database
+ * (ubuavzcuwvvedojsrmux) by the ef-order function when an order is paid on
+ * ethicalfounder.in, so sign-in must use that database, not the old
+ * VITE_IDEAVAULT_DB_* one. The URL and publishable key are public by design;
+ * RLS and the my_access() function decide what a signed-in user may see. */
+const AUTH_URL = "https://ubuavzcuwvvedojsrmux.supabase.co";
+const AUTH_PUBLISHABLE_KEY = "sb_publishable_jjA0oFdaqraLaCTY_AqUIw_hKOVV8mD";
+
 export const authClient = createClient(
-  (import.meta.env["VITE_IDEAVAULT_DB_URL"] as string | undefined) || "https://unconfigured.invalid",
-  (import.meta.env["VITE_IDEAVAULT_DB_ANON_KEY"] as string | undefined) || "unconfigured",
+  (import.meta.env["VITE_BI_AUTH_URL"] as string | undefined) || AUTH_URL,
+  (import.meta.env["VITE_BI_AUTH_KEY"] as string | undefined) || AUTH_PUBLISHABLE_KEY,
   {
     auth: {
       persistSession: true,

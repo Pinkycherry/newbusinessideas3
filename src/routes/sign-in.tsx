@@ -1,8 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// AdSense review (founder, 6 Nov 2026): businessidea.io is free with no sign-up. The URL moves home.
+// Paid access (2026-12-15): the login page is /login now.
 export const Route = createFileRoute("/sign-in")({
   beforeLoad: () => {
-    throw redirect({ href: "/", replace: true, statusCode: 301 });
+    throw redirect({ href: "/login", replace: true, statusCode: 301 });
   },
 });

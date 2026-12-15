@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Bullets, ContentPage, Section, metaFor } from "@/components/glass-editorial";
+import { SELLER_REFUND_POLICY } from "@/lib/bi-plans";
 import { contactEmail } from "@/lib/site-config";
 
 export const Route = createFileRoute("/terms")({
@@ -31,9 +32,26 @@ function TermsPage() {
       </Section>
       <Section heading="Your access">
         <p>
-          The library is free to browse. Where an account exists, it is yours alone — do not share
-          your login, resell access, or hand bulk access to anyone else. If we have good reason to
-          believe these terms are being broken, we can suspend access.
+          Idea pages open with a paid pass: Browse Pass (30 days), Full Access (2 months) or Lifetime
+          Access. Your login is yours alone — do not share it, resell access, or hand bulk access to
+          anyone else. If we have good reason to believe these terms are being broken, we can suspend
+          access.
+        </p>
+      </Section>
+      <Section heading="Payment, billing and refunds">
+        <p>
+          BusinessIdea.io passes are sold and billed by Ethical Founder through its website,
+          ethicalfounder.in, and paid through Cashfree. Your bank or UPI statement shows Ethical
+          Founder. Prices are in Indian rupees and no GST is added. Your login is emailed to you after
+          payment. Refunds follow the{" "}
+          <a href={SELLER_REFUND_POLICY} rel="noopener" className="mo-link font-semibold text-accent">
+            Ethical Founder refund and cancellation policy
+          </a>
+          ; see also our{" "}
+          <Link to="/refund-policy" className="mo-link font-semibold text-accent">
+            refund policy
+          </Link>
+          .
         </p>
       </Section>
       <Section heading="What you must not do">

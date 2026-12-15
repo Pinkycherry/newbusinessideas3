@@ -3,21 +3,34 @@ import type { Session } from "@supabase/supabase-js";
 
 import { authClient } from "@/lib/auth-client";
 
-export type PlanTier = "none" | "3month" | "lifetime";
+/** Paid plans sold through ethicalfounder.in (2026-12-15). "none" = no active plan. */
+export type PlanTier = "none" | "browse" | "full" | "lifetime";
 
 export type AuthState =
   | { status: "loading" }
   | { status: "anonymous" }
-  | { status: "authenticated"; session: Session; planTier: PlanTier; hasActivePlan: boolean };
+  | {
+      status: "authenticated";
+      session: Session;
+      planTier: PlanTier;
+      hasActivePlan: boolean;
+      /** The Validate button: Full and Lifetime only. */
+      canValidate: boolean;
+      /** ISO date the plan ends; null for lifetime or no plan. */
+      expiresAt: string | null;
+    };
+
+type Access = { tier: PlanTier; canValidate: boolean; expiresAt: string | null };
+const NO_ACCESS: Access = { tier: "none", canValidate: false, expiresAt: null };
 
 /**
- * PROJECT_BRIEF.md Section 3.2 — three access levels. Plan status is looked
- * up from public.profiles and fails closed to "none" on any error (no row
- * yet, network issue, RLS mismatch) rather than assuming access.
+ * The signed-in user and their best active plan. The plan comes from the
+ * my_access() database function (purchases written by the ef-order function)
+ * and fails closed to "none" on any error rather than assuming access.
  */
 export function useAuth(): AuthState {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
-  const [planTier, setPlanTier] = useState<PlanTier>("none");
+  const [access, setAccess] = useState<Access>(NO_ACCESS);
 
   useEffect(() => {
     authClient.auth
@@ -32,35 +45,29 @@ export function useAuth(): AuthState {
   useEffect(() => {
     const userId = session?.user.id;
     if (!userId) {
-      setPlanTier("none");
+      setAccess(NO_ACCESS);
       return;
     }
     let cancelled = false;
-    authClient
-      .from("profiles")
-      .select("plan_tier,plan_expires_at")
-      .eq("id", userId)
-      .maybeSingle()
-      .then(
-        ({ data }: { data: Record<string, unknown> | null }) => {
+    authClient.rpc("my_access").then(
+      ({ data }: { data: unknown }) => {
         if (cancelled) return;
-        const tier = data?.["plan_tier"] as PlanTier | undefined;
-        if (tier === "lifetime") {
-          setPlanTier("lifetime");
-        } else if (
-          tier === "3month" &&
-          data?.["plan_expires_at"] &&
-          new Date(data["plan_expires_at"] as string) > new Date()
-        ) {
-          setPlanTier("3month");
+        const row = (Array.isArray(data) ? data[0] : data) as Record<string, unknown> | undefined;
+        const tier = row?.["tier"];
+        if (tier === "browse" || tier === "full" || tier === "lifetime") {
+          setAccess({
+            tier,
+            canValidate: row?.["can_validate"] === true,
+            expiresAt: (row?.["expires_at"] as string | null | undefined) ?? null,
+          });
         } else {
-          setPlanTier("none");
+          setAccess(NO_ACCESS);
         }
-        },
-        () => {
-          if (!cancelled) setPlanTier("none");
-        },
-      );
+      },
+      () => {
+        if (!cancelled) setAccess(NO_ACCESS);
+      },
+    );
     return () => {
       cancelled = true;
     };
@@ -68,5 +75,12 @@ export function useAuth(): AuthState {
 
   if (session === undefined) return { status: "loading" };
   if (!session) return { status: "anonymous" };
-  return { status: "authenticated", session, planTier, hasActivePlan: planTier !== "none" };
+  return {
+    status: "authenticated",
+    session,
+    planTier: access.tier,
+    hasActivePlan: access.tier !== "none",
+    canValidate: access.canValidate,
+    expiresAt: access.expiresAt,
+  };
 }
