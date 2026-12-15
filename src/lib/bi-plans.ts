@@ -24,44 +24,65 @@ export type Plan = {
   code: PlanCode;
   name: string;
   term: string;
+  /** One line under the price: what the pass is for. */
+  pitch: string;
   price: number;
   features: { text: string; included: boolean }[];
   best?: boolean;
 };
 
+/*
+ * 15 Dec 2026, founder: each pass must show its full value. Browse is reading only, with no AI
+ * checks; Full Access adds instant Validate on the reader's own AI tool (no API key, no credits)
+ * and comparing up to four ideas (MAX_SHORTLIST in founder-workspace.ts); Lifetime is everything,
+ * for life. Every line here must stay true of the site. The sales page on ethicalfounder.in
+ * (page 19903) carries the same lists.
+ */
 export const PLANS: Plan[] = [
   {
     code: "browse",
     name: "Browse Pass",
     term: "30 days",
+    pitch: "Just the ideas: read and browse, no AI checks.",
     price: 99,
     features: [
-      { text: "Every business idea page", included: true },
-      { text: "Who pays, the money, the risks, the verdict", included: true },
-      { text: "Validate button", included: false },
+      { text: "Every business idea page in the library", included: true },
+      { text: "The four answers on each idea: who pays you, how the money works, what hurts in year one, the verdict", included: true },
+      { text: "Every category and topic, with search", included: true },
+      { text: "Startup calculators", included: true },
+      { text: "Guides, case studies and the failed-startups library", included: true },
+      { text: "Validate (AI checks on an idea)", included: false },
+      { text: "AI comparison of ideas", included: false },
     ],
   },
   {
     code: "full",
     name: "Full Access",
     term: "2 months",
+    pitch: "Read, check and compare: instant Validate on your own AI tool.",
     price: 199,
     features: [
-      { text: "Every business idea page", included: true },
-      { text: "Who pays, the money, the risks, the verdict", included: true },
-      { text: "Validate button: test any idea against your own situation", included: true },
+      { text: "Everything in Browse Pass", included: true },
+      { text: "Instant Validate on any idea: one tap sends the idea and its research to the AI tool you already use", included: true },
+      { text: "Runs on your own account: no API key, no credits, nothing extra to pay", included: true },
+      { text: "Checks fitted to your town, budget and time", included: true },
+      { text: "Compare up to four ideas side by side, then continue the comparison with AI", included: true },
+      { text: "Founder tools: customer persona, interview, lean canvas, one-page plan, competitor check", included: true },
+      { text: "Unlimited checks for 2 months", included: true },
     ],
   },
   {
     code: "lifetime",
     name: "Lifetime Access",
     term: "Pay once, yours for life",
+    pitch: "Everything in Full Access, for life. One payment.",
     price: 299,
     best: true,
     features: [
-      { text: "Every business idea page", included: true },
-      { text: "Every idea added later", included: true },
-      { text: "Validate button: test any idea against your own situation", included: true },
+      { text: "Everything in Full Access, for life", included: true },
+      { text: "Every idea and category added later", included: true },
+      { text: "Unlimited Validate and comparisons, for life", included: true },
+      { text: "One payment: no renewal, no auto-debit", included: true },
     ],
   },
 ];

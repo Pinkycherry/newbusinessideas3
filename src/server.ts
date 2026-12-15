@@ -4,6 +4,7 @@ import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { isBlockedAgent } from "./lib/ai-bots";
 import { REF_COOKIE, REF_COOKIE_DAYS, checkoutUrl, cleanRef, isPlanCode } from "./lib/bi-plans";
+import { CLEAR_GATE_ERROR, gateError, gateExempt, gateRoute, isUnlocked, lockHtml } from "./lib/site-gate";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -68,9 +69,10 @@ function isCacheablePage(request: Request): boolean {
 // deploy never serves pages rendered by the old code and nobody has to purge Cloudflare by hand.
 // Old entries are simply never asked for again and expire on their own.
 declare const __BBI_COMMIT__: string | undefined;
-function cacheKey(request: Request): Request {
+function cacheKey(request: Request, variant = ""): Request {
   const url = new URL(request.url);
   url.searchParams.set("__bbi", typeof __BBI_COMMIT__ === "string" ? __BBI_COMMIT__.slice(0, 12) : "dev");
+  if (variant) url.searchParams.set("__v", variant);
   return new Request(url.toString(), { method: "GET" });
 }
 
@@ -141,6 +143,34 @@ function paidAccessRoute(request: Request): Response | null {
   return null;
 }
 
+function isHtml(response: Response): boolean {
+  return (response.headers.get("content-type") ?? "").includes("text/html");
+}
+
+function servedFromCache(hit: Response): Response {
+  const served = new Response(hit.body, hit);
+  served.headers.set("cache-control", "public, max-age=0, must-revalidate");
+  served.headers.set("x-bbi-edge", "hit");
+  return served;
+}
+
+async function getPage(request: Request, env: unknown, ctx: unknown): Promise<Response> {
+  const handler = await getServerEntry();
+  return normalizeCatastrophicSsrResponse(await handler.fetch(request, env, ctx));
+}
+
+/** A locked visitor gets any HTML page blurred behind the login card (src/lib/site-gate.ts). */
+async function lockResponse(response: Response, url: URL, error: boolean): Promise<Response> {
+  if (!isHtml(response)) return response;
+  const html = lockHtml(await response.text(), url.pathname + url.search, error);
+  const headers = new Headers(response.headers);
+  headers.delete("content-length");
+  headers.set("cache-control", "no-store");
+  headers.set("x-bbi-gate", "locked");
+  if (error) headers.append("set-cookie", CLEAR_GATE_ERROR);
+  return new Response(html, { status: response.status, headers });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     // Content protection: AI crawlers and site downloaders get a 403 (robots.txt stays readable).
@@ -152,21 +182,36 @@ export default {
     }
     const paid = paidAccessRoute(request);
     if (paid) return paid;
+    const gate = await gateRoute(request);
+    if (gate) return gate;
+    const url = new URL(request.url);
+    // Pre-launch private mode (15 Dec 2026): src/lib/site-gate.ts.
+    const locked = !gateExempt(url.pathname) && !(await isUnlocked(request));
     try {
+      if (locked && gateError(request)) {
+        const response = await getPage(request, env, ctx);
+        return await lockResponse(response, url, true);
+      }
       if (isCacheablePage(request)) {
         const cache = edgeCache();
-        const hit = cache ? await cache.match(cacheKey(request)) : undefined;
-        if (hit) {
-          const served = new Response(hit.body, hit);
-          served.headers.set("cache-control", "public, max-age=0, must-revalidate");
-          served.headers.set("x-bbi-edge", "hit");
-          return served;
+        if (locked) {
+          const lockedKey = cacheKey(request, "locked");
+          const lockedHit = cache ? await cache.match(lockedKey) : undefined;
+          if (lockedHit) return servedFromCache(lockedHit);
         }
-        return await renderAndMaybeCache(request, env, ctx);
+        const hit = cache ? await cache.match(cacheKey(request)) : undefined;
+        const page = hit ? servedFromCache(hit) : await renderAndMaybeCache(request, env, ctx);
+        if (!locked) return page;
+        const lockedPage = await lockResponse(page, url, false);
+        if (cache && lockedPage.status === 200 && isHtml(lockedPage)) {
+          const copy = new Response(lockedPage.clone().body, lockedPage);
+          copy.headers.set("cache-control", `public, max-age=${EDGE_TTL_SECONDS}`);
+          await cache.put(cacheKey(request, "locked"), copy).catch((error: unknown) => console.error("edge cache put", error));
+        }
+        return lockedPage;
       }
-      const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const response = await getPage(request, env, ctx);
+      return locked ? await lockResponse(response, url, false) : response;
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

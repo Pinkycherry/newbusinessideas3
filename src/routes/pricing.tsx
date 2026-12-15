@@ -97,6 +97,7 @@ function PricingPage() {
                       {formatRupees(now)}
                     </p>
                     <p className="bi-term">{plan.term}</p>
+                    <p className="bi-pitch">{plan.pitch}</p>
                     {was && price?.sale_ends ? (
                       <p className="bi-sale">
                         Offer ends{" "}

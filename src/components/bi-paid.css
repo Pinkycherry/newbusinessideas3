@@ -27,7 +27,8 @@
 .bi-plan h2 { margin: 0 0 6px; font-size: 22px; line-height: 1.2; }
 .bi-price { margin: 4px 0 2px; font-size: 44px; font-weight: 800; line-height: 1.1; }
 .bi-price del { margin-right: 8px; font-size: 22px; font-weight: 500; color: var(--bi-dim); }
-.bi-term { margin: 0 0 16px; color: var(--bi-dim); }
+.bi-term { margin: 0 0 6px; color: var(--bi-dim); }
+.bi-pitch { margin: 0 0 16px; font-size: 14px; font-weight: 600; line-height: 1.45; }
 .bi-sale { margin: -8px 0 14px; color: var(--bi-accent); font-size: 14px; font-weight: 600; }
 .bi-plan ul { flex: 1; margin: 0 0 22px; padding: 0; list-style: none; }
 .bi-plan li { position: relative; margin: 0 0 9px; padding-left: 26px; line-height: 1.45; }
@@ -75,6 +76,7 @@
 /* The site's editorial styles recolour p, a and buttons inside .gl-editorial; these win. */
 .bi-paid .bi-plan .bi-price { color: #fff !important; font-weight: 800 !important; }
 .bi-paid .bi-plan .bi-term { color: var(--bi-dim) !important; }
+.bi-paid .bi-plan .bi-pitch { color: rgba(255, 255, 255, 0.9) !important; }
 /* Dark with a light outline: the site's palette script (use-glass-motion.ts) darkens light surfaces. */
 .bi-paid a.bi-btn, .bi-paid button.bi-btn {
   display: inline-block; background: #2b2525 !important; color: #fff !important; border: 1px solid rgba(255, 255, 255, 0.4) !important;
