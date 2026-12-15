@@ -197,7 +197,7 @@ export function VoidHeader({ categories }: { categories: CategoryNode[] }) {
             <span>Search ideas</span>
           </Link>
           <Link to="/browse" data-cta="primary" className="vs-cta">
-            Browse free
+            Browse ideas
           </Link>
           <button
             type="button"
@@ -252,7 +252,7 @@ export function VoidHeader({ categories }: { categories: CategoryNode[] }) {
           className="vs-cta vs-drawer-cta"
           onClick={() => setMobileOpen(false)}
         >
-          Browse free
+          Browse ideas
         </Link>
       </div>
     </header>
@@ -301,7 +301,7 @@ export function VoidFooter({
 
       <div className="vs-footer-base">
         <p>
-          © {year} BusinessIdea.io · {totalIdeas} researched blueprints, free
+          © {year} BusinessIdea.io · {totalIdeas} researched blueprints, by Ethical Founder
         </p>
         <p className="vs-footer-note">
           Made in India, for everyone starting from zero. We were there too.

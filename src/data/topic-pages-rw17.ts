@@ -68,7 +68,7 @@ export const adsTest: TopicPage = {
       heading: "What is a landing page test?",
       blocks: [
         { kind: "p", text: "A landing page test shows a real offer to real strangers and measures who takes the next step: an enquiry, a sign-up or a pre-order. You do not need the full business ready; you need the offer, the price and a way to take a booking. If people pay, you deliver the first orders by hand. If nobody does, you have learnt it for the cost of the ads." },
-        { kind: "p", text: "The page can be as simple as a [WhatsApp Business](https://business.whatsapp.com/) catalogue link, a Google Form with a UPI QR code, an Instagram profile with a clear first post, or a one-page website from a free builder. It works for products, services, classes and local businesses. See [how to build an MVP with low investment](/how-to-build-an-mvp-with-low-investment-in-india)." },
+        { kind: "p", text: "The page can be as simple as a [WhatsApp Business](https://business.whatsapp.com/) catalogue link, a Google Form with a UPI QR code, an Instagram profile with a clear first post, or a one-page website from a no-cost builder. It works for products, services, classes and local businesses. See [how to build an MVP with low investment](/how-to-build-an-mvp-with-low-investment-in-india)." },
         { kind: "h3", text: "When an ad test is the wrong tool" },
         { kind: "list", items: [
           "**Very local, trust-based services in small towns and villages**, where buyers decide through people they know. A stall, a shopkeeper tie-up or the SHG meeting tells you more.",
@@ -136,7 +136,7 @@ export const adsTest: TopicPage = {
           { title: "Limit the location", body: "Only the area you serve. Set it to people in the location, not people interested in it." },
           { title: "Write a short ad", body: "Name the service, the area and the price or offer, and add your call or WhatsApp button." },
           { title: "Set a daily budget and end date", body: "Pause the campaign when the test budget is spent." },
-          { title: "Claim your free Google Business Profile too", body: "For local services it often brings enquiries without paying for every click." },
+          { title: "Claim your no-cost Google Business Profile too", body: "For local services it often brings enquiries without paying for every click." },
         ] },
       ],
     },
@@ -234,7 +234,7 @@ export const adsTest: TopicPage = {
         { label: "Digital marketing business ideas", href: "/category/digital-marketing-business-ideas" },
       ],
     },
-    { ...CTA, heading: "Ready to test your idea with real buyers?", body: "Plan your offer, budget and pass mark in the free demand test planner, then run your first ad test this week.", button: { label: "Plan my demand test", href: "/business-demand-test-india" } },
+    { ...CTA, heading: "Ready to test your idea with real buyers?", body: "Plan your offer, budget and pass mark in the demand test planner, then run your first ad test this week.", button: { label: "Plan my demand test", href: "/business-demand-test-india" } },
     TOOLS,
     CALCS,
     {
@@ -259,6 +259,6 @@ export const adsTest: TopicPage = {
         "Ad bills from Meta and Google carry GST; if you are GST registered, ask your accountant about input tax credit.",
       ],
     },
-    { type: "sources", heading: "Sources", items: [{ label: "Meta Business Help Centre", href: "https://www.facebook.com/business/help" }, { label: "Google Ads Help", href: "https://support.google.com/google-ads/" }, ASCI, { label: "WhatsApp Business", href: "https://business.whatsapp.com/" }, SRC.npci, FSSAI, { label: "Google Business Profile", href: "https://www.google.com/business/", note: "Free local listing." }] },
+    { type: "sources", heading: "Sources", items: [{ label: "Meta Business Help Centre", href: "https://www.facebook.com/business/help" }, { label: "Google Ads Help", href: "https://support.google.com/google-ads/" }, ASCI, { label: "WhatsApp Business", href: "https://business.whatsapp.com/" }, SRC.npci, FSSAI, { label: "Google Business Profile", href: "https://www.google.com/business/", note: "No-cost local listing." }] },
   ],
 };

@@ -16,7 +16,7 @@
         {
           "month": "Phase",
           "milestone_title": "First Beta Client",
-          "key_action": "Manually pitched 60 DTC founders on professional networks with a free creative tear-down video showing why their existing TikTok ads were fatiguing."
+          "key_action": "Manually pitched 60 DTC founders on professional networks with a no-cost creative tear-down video showing why their existing TikTok ads were fatiguing."
         },
         {
           "month": "Phase",
@@ -66,8 +66,8 @@
       "execution_milestones": [
         {
           "month": "Phase",
-          "milestone_title": "Free Proof of Concept",
-          "key_action": "Transcribed 3 venture capitalists' podcast appearances for free, generated carousels, and sent them via direct message. Two immediately converted into paying revenue/month retainers."
+          "milestone_title": "No-cost Proof of Concept",
+          "key_action": "Transcribed 3 venture capitalists' podcast appearances at no cost, generated carousels, and sent them via direct message. Two immediately converted into paying revenue/month retainers."
         },
         {
           "month": "Phase",
@@ -93,7 +93,7 @@
       ],
       "customer_acquisition_tactics": [
         "Direct professional networks outreach to recently funded Series A and Series B CEOs whose social accounts were dormant",
-        "Delivering a finished 'sample week' of content completely free before asking for a contract",
+        "Delivering a finished 'sample week' of content completely without charge before asking for a contract",
         "Partnering with podcast production agencies that lacked in-house written editorial capability"
       ],
       "primary_bottleneck_and_fix": "AI hallucinations and generic advice made early drafts feel bland. Solved by requiring clients to send 3-minute voice notes answering specific prompt questions to inject proprietary founder anecdotes.",
@@ -144,8 +144,8 @@
       ],
       "customer_acquisition_tactics": [
         "Publishing 60-second video tutorials showing specific agency workflow fixes (e.g., 'How to track client retainer hours in Notion')",
-        "Offering a free 15-minute 'Workflow Diagnostic Call' with zero pitch, letting agency owners naturally request implementation",
-        "Building free mini-templates as lead magnets to capture prospective buyer emails"
+        "Offering a no-cost 15-minute 'Workflow Diagnostic Call' with zero pitch, letting agency owners naturally request implementation",
+        "Building no-cost mini-templates as lead magnets to capture prospective buyer emails"
       ],
       "primary_bottleneck_and_fix": "Agency clients asked for continuous minor tweaks post-launch. Fixed by including a strict 14-day warranty period, after which maintenance required a market rates/month support retainer.",
       "key_takeaways_for_founders": [
@@ -245,7 +245,7 @@
         "Payment Processor"
       ],
       "customer_acquisition_tactics": [
-        "Offering free 5-minute DNS and email deliverability health audits on professional networks",
+        "Offering no-cost 5-minute DNS and email deliverability health audits on professional networks",
         "Publishing technical guides on surviving major email provider algorithm deliverability changes",
         "Reciprocal commission referral deals with outbound copywriting and SDR placement agencies"
       ],

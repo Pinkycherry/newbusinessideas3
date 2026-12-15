@@ -14,7 +14,7 @@ export const IMG = {
 };
 
 export const SRC = {
-  udyam: { label: "Udyam Registration portal (Ministry of MSME)", href: "https://udyamregistration.gov.in/", note: "Free, online, Aadhaar-based registration for micro, small and medium enterprises." },
+  udyam: { label: "Udyam Registration portal (Ministry of MSME)", href: "https://udyamregistration.gov.in/", note: "No-fee, online, Aadhaar-based registration for micro, small and medium enterprises." },
   msmeLimits: { label: "Revised MSME classification (News On AIR)", href: "https://newsonair.gov.in/govt-notifies-revised-criteria-for-classifying-msmes", note: "Revised investment and turnover limits for micro, small and medium enterprises." },
   mudra: { label: "Pradhan Mantri MUDRA Yojana", href: "https://www.mudra.org.in/", note: "Shishu, Kishore, Tarun and Tarun Plus loans through banks, NBFCs and MFIs." },
   mudraPlus: { label: "PIB: MUDRA Tarun Plus category", href: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/oct/doc20241029426401.pdf" },
@@ -35,7 +35,7 @@ export const SRC = {
 
 export const TOOLS: Section = {
   type: "cards",
-  heading: "Free tools for your next step",
+  heading: "Tools for your next step",
   intro: "Each one asks you a few honest questions and gives you something to act on today.",
   items: [
     { title: "Business idea risk check", body: "Find the one assumption that could sink your idea before you spend.", href: "/business-idea-risk-check", cta: "Check my risks" },
@@ -49,7 +49,7 @@ export const TOOLS: Section = {
 
 export const CALCS: Section = {
   type: "cards",
-  heading: "Free calculators",
+  heading: "Calculators",
   items: [
     { title: "Startup cost calculator", body: "Add rent, deposit, stock, tools and licences in rupees.", href: "/calculator/startup-cost", cta: "Calculate" },
     { title: "Break-even calculator", body: "How many orders a month before you stop losing money.", href: "/calculator/break-even", cta: "Calculate" },
@@ -79,7 +79,7 @@ export const CTA: Extract<Section, { type: "cta" }> = {
   heading: "Don't build what nobody in your area will pay for.",
   body: "Pick one idea, check the risks, and test it with ten real buyers this week. It costs you a few evenings, not your savings.",
   button: { label: "Check my idea", href: "/business-idea-risk-check" },
-  note: "Free · No sign-up needed",
+  note: "Included with every pass",
 };
 
 type S<T extends Section["type"]> = Extract<Section, { type: T }>;

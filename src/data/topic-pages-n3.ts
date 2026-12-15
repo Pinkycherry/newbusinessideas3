@@ -112,8 +112,8 @@ export const retention: TopicPage = {
         { label: "Competitor analysis", href: "/how-to-do-competitor-analysis-for-a-small-business-in-india" },
       ],
     },
-    { type: "sources", heading: "Sources", items: [{ label: "WhatsApp Business", href: "https://business.whatsapp.com/", note: "Broadcast lists, labels and quick replies." }, { label: "Google Business Profile", href: "https://www.google.com/business/", note: "Free listing where regulars leave reviews." }, SRC.npci, { label: "Department of Consumer Affairs", href: "https://consumeraffairs.nic.in/", note: "Consumer rights and fair trade practices." }] },
-    { ...CTA, heading: "Keep the customers you already have.", body: "Call three customers who stopped buying this week. Then check the biggest risk in your business, free." },
+    { type: "sources", heading: "Sources", items: [{ label: "WhatsApp Business", href: "https://business.whatsapp.com/", note: "Broadcast lists, labels and quick replies." }, { label: "Google Business Profile", href: "https://www.google.com/business/", note: "No-cost listing where regulars leave reviews." }, SRC.npci, { label: "Department of Consumer Affairs", href: "https://consumeraffairs.nic.in/", note: "Consumer rights and fair trade practices." }] },
+    { ...CTA, heading: "Keep the customers you already have.", body: "Call three customers who stopped buying this week. Then check the biggest risk in your business." },
     CALCS,
   ],
 };

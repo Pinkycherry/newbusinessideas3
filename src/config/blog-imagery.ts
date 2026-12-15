@@ -256,10 +256,10 @@ const IMAGES: Record<string, BlogImage> = {
     keywords: ["verified professionals", "legal compliance", "trade guidelines"],
     longTail: [
       "five contradictory answers and real liability",
-      "how a paid community can replace conflicting free advice for tradespeople",
+      "how a paid community can replace conflicting forum advice for tradespeople",
     ],
     description:
-      "Five contradictory answers and real liability: why free forum advice on licences and methods is risky for trades, and how a paid community for trades with verified professionals fixes it.",
+      "Five contradictory answers and real liability: why unpaid forum advice on licences and methods is risky for trades, and how a paid community for trades with verified professionals fixes it.",
   },
   "flexible-business-ideas-for-women": {
     src: `${DIR}/flexible-business-ideas-for-women-balancing-work-and-life-home-based-india.webp`,

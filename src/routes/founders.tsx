@@ -8,8 +8,8 @@ import { FOUNDER_PROFILES, contactEmail } from "@/lib/site-config";
 /**
  * The byline's destination.
  *
- * Every blueprint on this site is signed "Researched and signed off by Kartik
- * Ramaswamy", and until now that name went nowhere — 409 pages carrying an
+ * Every blueprint on this site is signed "Researched and signed off by" the
+ * founder (Siva Charan V since 15 Dec 2026), and once that name went nowhere — 409 pages carrying an
  * author claim with no author page behind it, which is the weaker of the two
  * available signals. This is that page: `personUrl()` in schema.tsx resolves
  * both founders here, and the visible signature on every idea page links to
@@ -26,8 +26,8 @@ import { FOUNDER_PROFILES, contactEmail } from "@/lib/site-config";
 export const Route = createFileRoute("/founders")({
   head: () =>
     metaFor(
-      "Founders | BusinessIdea.io",
-      "Kartik Ramaswamy and Chandini — who researches the blueprints on BusinessIdea.io, who reviews them, and why the whole library is free.",
+      "Founder and team | BusinessIdea.io",
+      "Siva Charan V founded BusinessIdea.io and signs off every blueprint. His supporters Kartik Ramaswamy and Chandini research and review them.",
     ),
   component: FoundersPage,
 });
@@ -39,10 +39,10 @@ function FoundersPage() {
       <ContentPage
         tone="brief"
         wide
-        eyebrow="Founders"
-        title="Two people sign off on"
+        eyebrow="Founder and team"
+        title="One founder signs off on"
         highlight="every blueprint here."
-        intro="Not a company name, not a research team, not a model. One of the two names below is on every idea page on this site, and this is the page that backs it up."
+        intro="Not a company name, not a research team, not a model. The founder, Siva Charan V, signs every idea page on this site. His supporters research and review the work, and this is the page that backs it up."
       >
         {FOUNDER_PROFILES.map((profile) => (
           <Section key={profile.slug} heading={profile.name}>
@@ -67,7 +67,7 @@ function FoundersPage() {
 
         <Section heading="Who else is behind this">
           <p className="text-[1.05rem] leading-[1.75]">
-            Two more people work on BusinessIdea.io — Muthuraj Iyer, who does research and verification and has
+            Two more supporters work on BusinessIdea.io — Muthuraj Iyer, who does research and verification and has
             never taken a rupee for it, and Prathap Purohit, who answers roughly half the email that
             reaches us. They are on the{" "}
             <Link

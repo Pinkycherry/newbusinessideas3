@@ -144,7 +144,7 @@ export const cofounder: TopicPage = {
         { label: "Startup terms in plain words", href: "/startup-terms-india" },
       ],
     },
-    { ...CTA, heading: "Choose a partner the way you test an idea.", body: "Run a small trial project before you share savings or shares. Check your idea's biggest risk too, free." },
+    { ...CTA, heading: "Choose a partner the way you test an idea.", body: "Run a small trial project before you share savings or shares. Check your idea's biggest risk too." },
     CALCS,
     EXPLORE,
   ],

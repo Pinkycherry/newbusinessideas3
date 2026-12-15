@@ -5,7 +5,7 @@ import { SocialLinks } from "@/components/social-links";
 import { contactEmail, TEAM } from "@/lib/site-config";
 
 /**
- * One address, four people, and the promises that come with writing to them.
+ * One address, five people, and the promises that come with writing to them.
  *
  * This used to be four cards each showing a different address — hello@,
  * research@, privacy@, security@ — none of which was a mailbox anyone read.
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/contact")({
   head: () =>
     metaFor(
       "Contact | businessidea.io",
-      "One address, answered by people. No chatbot, no automated replies. Free personalised help for students, people with disabilities, widows, single mothers and zero-investment founders.",
+      "One address, answered by people. No chatbot, no automated replies. Personalised help at no charge for students, people with disabilities, widows, single mothers and zero-investment founders.",
     ),
   component: ContactPage,
 });
@@ -48,7 +48,7 @@ function ContactPage() {
       eyebrow="Contact"
       title="A person reads this."
       highlight="Every single time."
-      intro="One address. No chatbot, no ticket number, no automated reply written by a machine. Four people answer this inbox, and one of them built the site you are reading."
+      intro="One address. No chatbot, no ticket number, no automated reply written by a machine. Five people answer this inbox: the founder, Siva Charan V, and his four supporters."
     >
       <div className="glass rounded-2xl px-5 py-6 sm:px-7">
         <p className="t-eyebrow">Email us</p>
@@ -71,7 +71,7 @@ function ContactPage() {
         </p>
         <p>
           So there is no AI chatbot here, no AI voice agent, and no automated email. Whatever
-          arrives in your inbox from us was typed by one of four people. The whole story is on the{" "}
+          arrives in your inbox from us was typed by one of five people. The whole story is on the{" "}
           <Link to="/about" className="mo-link font-semibold text-accent">
             about page
           </Link>
@@ -109,7 +109,7 @@ function ContactPage() {
         </div>
       </Section>
 
-      <Section heading="If you are in one of these groups, everything is free">
+      <Section heading="If you are in one of these groups, you pay nothing">
         <p className="rounded-2xl border border-accent/40 bg-accent/5 px-5 py-4 text-base font-semibold leading-relaxed text-foreground">
           Students, people with disabilities, widows, single mothers and founders starting with zero
           investment pay nothing. Not a rupee, not a dollar — including personalised guides and workflows built for your situation. Email
@@ -120,18 +120,18 @@ function ContactPage() {
         </p>
       </Section>
 
-      <Section heading="What the free advice covers, and what it does not">
+      <Section heading="What the email advice covers, and what it does not">
         <p>
           Write with a real problem and you get a real answer. Where it touches trademarks, business
           registration, workspace questions or raising money, the founder brings in family and
           friends who work in finance and law.
         </p>
         <p>
-          <strong className="text-foreground">Not one rupee is charged for any of it.</strong> Advice over email is free and always will be.
+          <strong className="text-foreground">Not one rupee is charged for any of it.</strong> Advice over email costs nothing and always will.
         </p>
         <p>
           The honest half: nobody here can promise your business will work. You will get the best we
-          have, given freely, with no guarantee attached — because there isn&apos;t one, and anyone
+          have, given openly, with no guarantee attached — because there isn&apos;t one, and anyone
           who offers you one is selling something.
         </p>
       </Section>

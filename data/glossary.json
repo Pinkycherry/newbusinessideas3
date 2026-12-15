@@ -160,7 +160,7 @@
       "category": "Economics & Metrics",
       "definition": "The average dollar amount spent each time a customer places an order on a website or app.",
       "why_it_matters": "Vital for e-commerce. Increasing AOV directly scales revenue without increasing customer acquisition costs.",
-      "example_in_practice": "Bundling products or offering 'free shipping over $50' are tactics to increase AOV.",
+      "example_in_practice": "Bundling products or offering 'complimentary shipping over $50' are tactics to increase AOV.",
       "formula": "AOV = Total Revenue / Number of Orders"
     },
     {
@@ -641,9 +641,9 @@
       "term": "Freemium",
       "slug": "freemium",
       "category": "Product & Growth",
-      "definition": "A business model where the core product is free, but premium features, advanced tools, or removes limitations cost money.",
+      "definition": "A business model where the core product costs nothing, but premium features, advanced tools, or removes limitations cost money.",
       "why_it_matters": "Drives massive top-of-funnel user growth by removing friction, acting as its own marketing engine.",
-      "example_in_practice": "Spotify offering free ad-supported listening, but charging for offline, ad-free listening."
+      "example_in_practice": "Spotify offering ad-supported listening at no cost, but charging for offline listening without ads."
     },
     {
       "term": "General Data Protection Regulation (GDPR)",
@@ -779,7 +779,7 @@
       "category": "Marketing & Sales",
       "definition": "The process of attracting and converting strangers into prospects who have indicated interest in your company's product.",
       "why_it_matters": "The top of the sales funnel. Without leads, AEs have no one to talk to.",
-      "example_in_practice": "Running a LinkedIn ad offering a free ebook in exchange for an email address."
+      "example_in_practice": "Running a LinkedIn ad offering a no-cost ebook in exchange for an email address."
     },
     {
       "term": "Lead Investor",
@@ -1243,7 +1243,7 @@
       "slug": "seo",
       "category": "Marketing & Sales",
       "definition": "The practice of increasing the quantity and quality of traffic to your website through organic search engine results.",
-      "why_it_matters": "A critical inbound channel. High SEO ranking acts as a massive, free, perpetual lead generation engine.",
+      "why_it_matters": "A critical inbound channel. High SEO ranking acts as a massive, no-cost, perpetual lead generation engine.",
       "example_in_practice": "Optimizing a landing page for the keyword 'best CRM for small business'."
     },
     {
@@ -1555,7 +1555,7 @@
       "category": "Marketing & Sales",
       "definition": "A strategy that encourages individuals to pass on a marketing message to others, creating potential for exponential growth.",
       "why_it_matters": "Extremely difficult to engineer intentionally, but results in zero-CAC growth.",
-      "example_in_practice": "Dropbox offering extra free storage space for referring friends."
+      "example_in_practice": "Dropbox offering extra no-cost storage space for referring friends."
     },
     {
       "term": "Working Capital",

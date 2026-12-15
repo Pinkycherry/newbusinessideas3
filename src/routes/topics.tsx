@@ -13,7 +13,7 @@ export const Route = createFileRoute("/topics")({
   head: () => ({
     meta: [
       { title: "Answers for India: starting, checking and funding a small business | businessidea.io" },
-      { name: "description", content: "Plain answers for Indian founders: how to check an idea, how much money you need, where funding comes from and which numbers to track. Free to read." },
+      { name: "description", content: "Plain answers for Indian founders: how to check an idea, how much money you need, where funding comes from and which numbers to track." },
       { property: "og:title", content: "Answers for India | businessidea.io" },
     ],
     links: [{ rel: "canonical", href: absoluteUrl("/topics") }],
@@ -44,7 +44,7 @@ function TopicsPage() {
         <div className={wrap + " text-center"}>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4643ba]">Answers for India</p>
           <h1 className="mx-auto mt-3 max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl">The questions people ask before they start.</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-slate-600">{TOPIC_PAGES.length} plain answers on checking an idea, finding the money and reading your numbers. Written for Indian towns and cities, free to read, no sign-up.</p>
+          <p className="mx-auto mt-4 max-w-2xl text-slate-600">{TOPIC_PAGES.length} plain answers on checking an idea, finding the money and reading your numbers. Written for Indian towns and cities.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <a href="/startup-idea-validation" className="g-btn g-shine">Check your own idea <ArrowRight size={16} /></a>
             <Link to="/browse" className="g-btn-light">Browse business ideas</Link>
@@ -88,7 +88,7 @@ function TopicsPage() {
               <h2 className="font-display text-2xl font-semibold text-slate-900">Want the numbers for your own town?</h2>
               <p className="mt-2 text-slate-600">Every answer here points to the Validate button. It takes your town, budget and time into an AI tool you already use, so the figures fit your street, not an average.</p>
             </div>
-            <a href="/startup-idea-validation" className="g-btn">Validate an idea free <ArrowRight size={16} /></a>
+            <a href="/startup-idea-validation" className="g-btn">Validate an idea <ArrowRight size={16} /></a>
           </div>
         </div>
       </section>

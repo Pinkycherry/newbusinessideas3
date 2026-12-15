@@ -1,5 +1,4 @@
 import {
-  CO_FOUNDER,
   FOUNDER,
   FOUNDER_PROFILES,
   ORGANISATION_LEGAL_NAME,
@@ -34,7 +33,7 @@ export function organisationSchema() {
     legalName: ORGANISATION_LEGAL_NAME,
     url: siteUrl(),
     logo: `${siteUrl()}/images/brand/bro-b-business-ideas-logo-512.png`,
-    founder: [personRef(FOUNDER.name), personRef(CO_FOUNDER.name)],
+    founder: [personRef(FOUNDER.name)],
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 }
@@ -43,7 +42,7 @@ export function organisationSchema() {
  * The canonical URL for a named human on this site.
  *
  * A name with no page behind it is a weaker signal than no name at all. The
- * two founders now have profile pages of their own, so their references
+ * founder and supporters have profile pages of their own, so their references
  * resolve to `/founders#<slug>` — the paragraph that backs the byline up,
  * not the top of a page the reader then has to search. Anyone without a
  * profile still resolves to `/about`, which is where their credential sits.
@@ -145,7 +144,7 @@ export function articleSchema(input: {
     ...(input.image ? { image: absoluteUrl(input.image) } : {}),
     about: input.categoryName,
     mainEntityOfPage: `${siteUrl()}${input.path}`,
-    /* The founder researches and signs off every blueprint, so he is the
+    /* The founder signs off every blueprint, so he is the
        author of record. Publisher alone said a company stood behind the page
        without ever saying who wrote it. */
     author: personRef(FOUNDER.name),

@@ -25,7 +25,7 @@ export const competitors: TopicPage = {
     eyebrow: "Competitor analysis",
     h1: "How to Do Competitor Analysis for a Small Business in India",
     highlight: "Competitor Analysis",
-    intro: "Your biggest competitor might not be a brand at all. It might be the aunty two streets away who has cooked for the colony for years, the shop that gives credit to everyone, the cousin who does the accounts for free, or simply the buyer doing it themselves. Competitor analysis is not a fancy report. It is walking the market, buying from everyone your buyer uses today, listening to what annoys them, and finding the one thing you can do clearly better.",
+    intro: "Your biggest competitor might not be a brand at all. It might be the aunty two streets away who has cooked for the colony for years, the shop that gives credit to everyone, the cousin who does the accounts without pay, or simply the buyer doing it themselves. Competitor analysis is not a fancy report. It is walking the market, buying from everyone your buyer uses today, listening to what annoys them, and finding the one thing you can do clearly better.",
     sub: "This page gives you three steps, a comparison sheet you can fill on your phone, what to look for in a metro, a small town and a village, and the mistakes founders make when they copy competitors.",
     updated: UPDATED,
     primary: { label: "Start in 3 steps", href: "#three-simple-steps-to-study-your-competitors" },
@@ -139,7 +139,7 @@ export const competitors: TopicPage = {
           ["Day 4", "Buy from the other three; read their reviews"],
           ["Day 5", "Talk to a few of their customers about why they stay and what they would change"],
           ["Day 6", "Write your one-sentence gap; check costs with the [first-price workbench](/business-pricing-india)"],
-          ["Day 7", "Test the gap with buyers and run the [free risk check](/business-idea-risk-check)"],
+          ["Day 7", "Test the gap with buyers and run the [risk check](/business-idea-risk-check)"],
         ] },
         { kind: "list", items: [
           "**Talk to customers:** ask buyers why they use your competitors. [How to talk to customers](/how-to-talk-to-customers-before-starting-a-business-in-india)",
@@ -149,7 +149,7 @@ export const competitors: TopicPage = {
       ],
     },
     TOOLS,
-    { ...CTA, heading: "Ready to study your competition?", body: "Pick five competitors, buy from each this week, and note every complaint you hear. Then run the free risk check." },
+    { ...CTA, heading: "Ready to study your competition?", body: "Pick five competitors, buy from each this week, and note every complaint you hear. Then run the risk check." },
     {
       type: "chips",
       heading: "Deeper answers founders ask for",

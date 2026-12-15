@@ -8,7 +8,7 @@ export const Route = createFileRoute("/services")({
   head: () =>
     metaFor(
       "Services | businessidea.io",
-      "Idea library access, free idea validation, custom blueprint research and validation sprints. Everything in the library is free for everyone — honest research for people who cannot afford to lose money on an idea that was never going to work.",
+      "Idea library access, idea validation, custom blueprint research and validation sprints. One payment opens the library, at the lowest price — honest research for people who cannot afford to lose money on an idea that was never going to work.",
     ),
   component: ServicesPage,
 });
@@ -17,7 +17,7 @@ const services = [
   {
     name: "Idea library access",
     body: [
-      "The full researched catalogue, organised category → subcategory → idea, with trend scoring, pros, cons and founder-fit verdicts. Every entry is free to browse, in full.",
+      "The full researched catalogue, organised category → subcategory → idea, with trend scoring, pros, cons and founder-fit verdicts. One pass opens every entry, in full.",
       "This is the same library the founder wished existed when he was paying other platforms and receiving templated answers. No credits that run out. No blurred pages. The whole thing is open.",
     ],
     points: [
@@ -27,16 +27,16 @@ const services = [
     ],
   },
   {
-    name: "Free idea validation",
+    name: "Idea validation",
     body: [
-      "On every idea page, one tap turns a blueprint into a full validation report — what the market looks like, who buys, and what could kill it. Free, every time, on any idea. No add-on. No extra charge.",
-      "Most tools make validation the paid part. We made it the free part because that is the exact moment people lose money they cannot afford to lose. The Validate button stays free forever.",
+      "On every idea page, one tap turns a blueprint into a full validation report — what the market looks like, who buys, and what could kill it. Included with Full and Lifetime Access, every time, on any idea. No add-on. No extra charge.",
+      "Most tools charge per validation. We include it with the pass because that is the exact moment people lose money they cannot afford to lose. No credits, no per-check charge.",
     ],
     points: [
       "Market analysis and target buyer",
       "Revenue model and key risks",
       "A concrete launch roadmap",
-      "Free every time, on any idea",
+      "Unlimited, on any idea",
     ],
   },
   {
@@ -55,7 +55,7 @@ const services = [
     name: "Validation sprint",
     body: [
       "A short engagement that takes one idea from blueprint to evidence: customer conversations, pricing pressure-tests and a go / no-go recommendation.",
-      "Again, real humans. The same standard of honesty you see on every free blueprint. Contact us if this is what you need.",
+      "Again, real humans. The same standard of honesty you see on every blueprint. Contact us if this is what you need.",
     ],
     points: [
       "Demand-signal testing",
@@ -85,8 +85,8 @@ function ServicesPage() {
       title="Research you can"
       highlight="actually act on"
       intro={
-        "Four ways to work with BusinessIdea.io — from the free library to bespoke research on a market you already care about.\n" +
-        "Everything in the library is free for everyone. The same four people named on the About page stand behind every piece of work."
+        "Four ways to work with BusinessIdea.io — from the library to bespoke research on a market you already care about.\n" +
+        "One payment opens the library, at the lowest price. The founder, Siva Charan V, and the supporters named on the About page stand behind every piece of work."
       }
       wide
     >
@@ -124,8 +124,8 @@ function ServicesPage() {
           <Link to="/contact" className="mo-link text-accent underline underline-offset-4">
             write to us
           </Link>
-          . The inbox is read by the same four people named on the About and Contact pages. One of
-          them built the site you are reading. There is no chatbot between you and them.
+          . The inbox is read by the same five people named on the About and Contact pages. One of
+          them is the founder, Siva Charan V. There is no chatbot between you and them.
         </p>
       </Section>
       {/* EDITABLE SECTION END */}

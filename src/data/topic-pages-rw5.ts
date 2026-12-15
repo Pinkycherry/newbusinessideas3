@@ -56,7 +56,7 @@ export const tam: TopicPage = {
         { kind: "h3", text: "Step 1: Write one buyer and one purchase" },
         { kind: "p", text: "Be exact. Not \"working people\", but \"a working couple in a gated society in Whitefield who buy a weekday lunch tiffin\". Not \"students\", but \"parents of Class 9 and 10 students in CBSE schools in Ludhiana who pay for maths tuition\". The narrower the line, the easier it is to count. If your business has two different buyers (for example, shops that stock your snacks and families who buy them), size each one separately." },
         { kind: "h3", text: "Step 2: Count the buyers in your area" },
-        { kind: "p", text: "Use the source that fits your buyer. These are free and Indian:" },
+        { kind: "p", text: "Use the source that fits your buyer. These cost nothing and Indian:" },
         { kind: "list", items: [
           "**Households and population:** [Census of India](https://censusindia.gov.in/) tables for your district and town. Census data ages, so cross-check with your own count of new societies and colonies.",
           "**Schools and students:** [UDISE+](https://udiseplus.gov.in/) lists schools and enrolment down to block level.",
@@ -187,7 +187,7 @@ export const tam: TopicPage = {
         { label: "What is customer acquisition cost?", href: "/what-is-customer-acquisition-cost-for-a-small-business-in-india" },
       ],
     },
-    { ...CTA, heading: "Count real buyers, not India's population.", body: "Walk one market road or call one society office this week, and write down a number you can defend. Then check the biggest risk in your idea for free." },
+    { ...CTA, heading: "Count real buyers, not India's population.", body: "Walk one market road or call one society office this week, and write down a number you can defend. Then check the biggest risk in your idea." },
     {
       type: "rich",
       heading: "What to do this week",

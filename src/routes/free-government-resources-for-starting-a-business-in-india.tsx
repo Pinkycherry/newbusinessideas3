@@ -1,12 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { renderTopicPage } from "@/bought/topic-page";
-import { topicPage } from "@/data/topic-pages";
 
-// India topic page on the purchased topics layout. Content: src/data/topic-pages.
+// 15 Dec 2026: the site no longer uses the word "free"; this page moved to /government-resources-for-starting-a-business-in-india.
 export const Route = createFileRoute("/free-government-resources-for-starting-a-business-in-india")({
   server: {
     handlers: {
-      GET: async () => renderTopicPage(topicPage("free-government-resources-for-starting-a-business-in-india")),
+      GET: async () => new Response(null, { status: 301, headers: { Location: "/government-resources-for-starting-a-business-in-india" } }),
     },
   },
 });

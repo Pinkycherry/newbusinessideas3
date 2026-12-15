@@ -129,7 +129,7 @@ const PAGE_GROUPS: { heading: string; icon: typeof BookOpen; links: { to: string
     icon: ShieldCheck,
     links: [
       { to: "/about", label: "About" },
-      { to: "/founders", label: "Founders" },
+      { to: "/founders", label: "Founder and team" },
       { to: "/contact", label: "Contact" },
       { to: "/terms", label: "Terms of use" },
       { to: "/privacy", label: "Privacy policy" },

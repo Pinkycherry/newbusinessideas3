@@ -33,7 +33,7 @@ const GROUPS: Group[] = [
   {
     kind: "calculators",
     label: "Every number. A clearer decision.",
-    eyebrow: "Free startup calculators",
+    eyebrow: "Startup calculators",
     description:
       "Your inputs. Clear working. Find the costs, margins and milestones behind your next move.",
     action: "All calculators",
@@ -237,17 +237,17 @@ export function ResourceHub({
   const groups = GROUPS.filter(({ kind }) => resources[kind].length > 0);
   if (groups.length === 0) return null;
   return (
-    <div id="resources" className="rh-hub" data-anchor="resources" data-anchor-label="Free tools">
+    <div id="resources" className="rh-hub" data-anchor="resources" data-anchor-label="Founder tools">
       <div className="rh-intro">
         <div className="rh-intro-copy">
-          <span className="rh-eyebrow">The founder's toolkit · Always free</span>
+          <span className="rh-eyebrow">The founder's toolkit · Included with every pass</span>
           <h2>
             An idea is a start.{" "}
             <span className="rh-intro-emphasis">Make your next move count.</span>
           </h2>
           <p>
-            Run the numbers. Find your starting point. Everything here is free, with no sign-in or
-            credits.
+            Run the numbers. Find your starting point. Everything here comes with your pass, with no
+            credits to buy.
           </p>
         </div>
         <span
@@ -260,7 +260,7 @@ export function ResourceHub({
           <span>TEST</span>
           <span>BUILD</span>
         </span>
-        <nav className="rh-shortcuts" aria-label="Explore the free toolkit">
+        <nav className="rh-shortcuts" aria-label="Explore the toolkit">
           {groups.map(({ kind, eyebrow, Icon }, index) => (
             <a
               key={kind}

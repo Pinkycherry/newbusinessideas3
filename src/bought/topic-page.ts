@@ -12,7 +12,7 @@ import { menuPanels, keywordScript } from "./shared-chrome";
 import menuBindings from "./menus.html?raw";
 import sharedHeaderStyles from "@/components/v2/v2.css?raw";
 import sellerShell from "./topics.html?raw";
-import { canonicalUrl, CO_FOUNDER, TEAM } from "@/lib/site-config";
+import { canonicalUrl, EDITOR, TEAM } from "@/lib/site-config";
 import { dbOrNull } from "@/lib/db";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -180,7 +180,7 @@ function hero(p: TopicPage) {
 const REVIEWER = TEAM.find((m) => /verification/i.test(m.role)) ?? TEAM[0]!;
 const longDate = (iso: string) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 function byline(p: TopicPage) {
-  return `<p class="mt-5 text-[13px] text-muted-foreground leading-relaxed animate-fade-up" style="animation-delay: 0.25s;">Written by <a class="font-medium text-foreground hover:text-primary" href="/about">${esc(CO_FOUNDER.name)}</a>, editorial lead · Reviewed by <a class="font-medium text-foreground hover:text-primary" href="/about">${esc(REVIEWER.name)}</a>, research and verification · Last updated <time datetime="${esc(p.updated)}">${esc(longDate(p.updated))}</time></p>`;
+  return `<p class="mt-5 text-[13px] text-muted-foreground leading-relaxed animate-fade-up" style="animation-delay: 0.25s;">Written by <a class="font-medium text-foreground hover:text-primary" href="/about">${esc(EDITOR.name)}</a>, editorial lead · Reviewed by <a class="font-medium text-foreground hover:text-primary" href="/about">${esc(REVIEWER.name)}</a>, research and verification · Last updated <time datetime="${esc(p.updated)}">${esc(longDate(p.updated))}</time></p>`;
 }
 
 function crumbs(p: TopicPage) {
@@ -191,7 +191,7 @@ function schema(p: TopicPage) {
   const url = canonicalUrl(`/${p.slug}`);
   const faq = p.sections.find((s) => s.type === "faq") as Extract<Section, { type: "faq" }> | undefined;
   const graph: unknown[] = [
-    { "@type": "Article", headline: p.hero.h1, description: p.seo.description, inLanguage: "en-IN", mainEntityOfPage: url, dateModified: p.updated, author: { "@type": "Person", name: CO_FOUNDER.name, url: canonicalUrl("/about") }, reviewedBy: { "@type": "Person", name: REVIEWER.name, url: canonicalUrl("/about") }, publisher: { "@type": "Organization", name: "businessidea.io" } },
+    { "@type": "Article", headline: p.hero.h1, description: p.seo.description, inLanguage: "en-IN", mainEntityOfPage: url, dateModified: p.updated, author: { "@type": "Person", name: EDITOR.name, url: canonicalUrl("/about") }, reviewedBy: { "@type": "Person", name: REVIEWER.name, url: canonicalUrl("/about") }, publisher: { "@type": "Organization", name: "businessidea.io" } },
     { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: canonicalUrl("/") }, { "@type": "ListItem", position: 2, name: p.parent.label, item: canonicalUrl(p.parent.href) }, { "@type": "ListItem", position: 3, name: p.hero.eyebrow, item: url }] },
   ];
   if (faq) graph.push({ "@type": "FAQPage", mainEntity: faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1") } })) });
@@ -287,15 +287,15 @@ async function exploreBands(p: TopicPage): Promise<string[]> {
     ["/calculator/startup-cost", "Calculator", "Startup cost", "Every rupee you need before the first sale."],
     ["/calculator/funding-needed", "Calculator", "Funding needed", "How much to raise or borrow, and for how long."],
     ["/calculator/roi", "Calculator", "Return on investment", "Is your money and time coming back?"],
-    ["/business-idea-risk-check", "Free tool", "Idea risk check", "The one guess that could sink your idea."],
-    ["/business-demand-test-india", "Free tool", "Demand test", "A small paid test with real buyers."],
-    ["/business-pricing-india", "Free tool", "First-price workbench", "A price that covers cost, GST and your time."],
-    ["/startup-cash-flow-india", "Free tool", "Cash-flow calendar", "See the month money runs short."],
+    ["/business-idea-risk-check", "Tool", "Idea risk check", "The one guess that could sink your idea."],
+    ["/business-demand-test-india", "Tool", "Demand test", "A small paid test with real buyers."],
+    ["/business-pricing-india", "Tool", "First-price workbench", "A price that covers cost, GST and your time."],
+    ["/startup-cash-flow-india", "Tool", "Cash-flow calendar", "See the month money runs short."],
     ["/templates", "Templates", "Founder templates", "Plans and worksheets to fill in."],
     ["/founder-glossary", "Glossary", "Founder glossary", "Money and startup words in plain English."],
     ["/failed-startups/india", "Research", "Indian startup failures", "What went wrong, so you avoid it."],
   ];
-  const toolRail = (dir: "left" | "right") => band(`${bandHead("Calculators and free tools", { label: "All calculators", href: "/calculator" })}${marquee(tools.map(([h, k, t, b]) => textCard(h, k, t, b)), dir, 50)}`);
+  const toolRail = (dir: "left" | "right") => band(`${bandHead("Calculators and tools", { label: "All calculators", href: "/calculator" })}${marquee(tools.map(([h, k, t, b]) => textCard(h, k, t, b)), dir, 50)}`);
   const all = [guideRail, blogRail, toolRail, ideas];
   const count = 2 + (seed % 3);
   const start = seed % all.length;

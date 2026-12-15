@@ -9,7 +9,7 @@ import { ReaderCompanion } from "@/components/reader-companion";
 import { JsonLd, articleSchema, breadcrumbSchema } from "@/lib/schema";
 import { getBlogPost } from "@/lib/blog.functions";
 import { formatDate } from "@/lib/blog-shared";
-import { canonicalUrl, CO_FOUNDER, FOUNDER, founderProfile } from "@/lib/site-config";
+import { canonicalUrl, EDITOR, FOUNDER, founderProfile } from "@/lib/site-config";
 import { hideImgIfBroken } from "@/lib/utils";
 import "@/components/glass-library.css";
 
@@ -83,7 +83,7 @@ function BlogArticle() {
         <V2PageHero className="gl-article-hero">
           <p className="gh-eyebrow">{formatDate(post.date)} · <Clock size={15} aria-hidden="true" /> {post.readingMinutes} min read{post.categories[0] ? ` · ${post.categories[0]}` : ""}</p>
           <h1>{post.title}</h1><p>{post.excerpt}</p>
-          <div className="gl-article-byline">Written by <Link to="/founders" hash={founderProfile(FOUNDER.name).slug}>{FOUNDER.name}</Link> · Reviewed by <Link to="/founders" hash={founderProfile(CO_FOUNDER.name).slug}>{CO_FOUNDER.name}</Link></div>
+          <div className="gl-article-byline">Written by <Link to="/founders" hash={founderProfile(FOUNDER.name).slug}>{FOUNDER.name}</Link> · Reviewed by <Link to="/founders" hash={founderProfile(EDITOR.name).slug}>{EDITOR.name}</Link></div>
         </V2PageHero>
         {post.image && <figure className="gl-featured-figure">
           <img src={post.image} alt={post.imageAlt ?? post.title} width={post.imageWidth ?? 1672} height={post.imageHeight ?? 941} loading="eager" fetchPriority="high" decoding="async" ref={hideImgIfBroken} />

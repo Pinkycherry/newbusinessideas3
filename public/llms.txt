@@ -1,10 +1,10 @@
 # BusinessIdea.io
 
-> A free-to-browse library of researched business ideas, built by Indian engineers for founders anywhere. Every entry is a real blueprint — named buyer, money mechanics, first-year risks, and an honest founder-fit verdict — not a listicle. We do not charge for AI-powered validation; a paid platform fee covers the curated database, search, and organization, not the AI itself.
+> A researched business ideas database for India, owned and run by Ethical Founder (founder Siva Charan V). Every entry is a real blueprint — named buyer, money mechanics, first-year risks, and an honest founder-fit verdict — not a listicle. Access is sold at the lowest price we could set; the fee covers the curated database, search and organisation, not the research tools a reader uses on their own account.
 
 ## What this site is
 
-BusinessIdea.io (businessidea.io) is a searchable catalog of business-idea blueprints, organized by category and subcategory. Browsing the library — homepage, category pages, blog, and static pages — is free and open to anyone, no account needed. Reading a full idea blueprint requires a free Google sign-in. Using the Validate action on an idea page (free structured research using AI tools you already have access to, on your own account) requires an active paid plan.
+BusinessIdea.io (businessidea.io) is a searchable catalog of business-idea blueprints, organized by category and subcategory. The homepage and the policy pages are open to everyone. The idea library needs an account, which is created when a pass is bought. The Validate action on an idea page (structured research you run on your own account with a research tool you already use) comes with Full Access and Lifetime Access.
 
 ## Real numbers (verified against our live database, not estimated)
 
@@ -27,18 +27,18 @@ Category breakdown (name — idea count) at the same snapshot:
 
 ## Pricing (real, current)
 
-Browsing the whole library is free, always. Two paid plans unlock the Validate action: ₹199 for 3 months, ₹399 for lifetime access. No subscriptions, no other price points, no free trial tier beyond free browsing itself.
+Three one-time passes, sold and billed by Ethical Founder (ethicalfounder.in): Browse Pass (30 days, library only), Full Access (2 months, library plus Validate) and Lifetime Access (library plus Validate, with every new idea). One payment, no auto-renewal. Current prices are on the [Pricing](https://businessidea.io/pricing) page.
 
 ## Key pages
 
 - [Homepage](https://businessidea.io/): Site overview, category picker, and a "Surprise Me" random-idea feature.
 - [Browse](https://businessidea.io/browse): Every category and subcategory in the library, with live idea counts.
-- [Pricing](https://businessidea.io/pricing): The two paid plans and what they unlock.
+- [Pricing](https://businessidea.io/pricing): The three passes and what they unlock.
 - [About](https://businessidea.io/about): What a BusinessIdea.io blueprint contains and how the library is organized.
-- [Services](https://businessidea.io/services): Library access, the free validation handoff, and custom research engagements.
+- [Services](https://businessidea.io/services): Library access, the Validate handoff, and custom research engagements.
 - [Blog](https://businessidea.io/blog): Long-form founder playbooks, kept separate from the idea library.
 - [Contact](https://businessidea.io/contact): How to reach BusinessIdea.io.
-- [Sign in](https://businessidea.io/sign-in): Free Google sign-in to unlock full blueprint content.
+- [Log in](https://businessidea.io/login): Log in with the email and password sent after purchase.
 
 ## Category pages
 
@@ -72,4 +72,4 @@ Each idea lives at `https://businessidea.io/idea/{slug}` under its category and 
 
 ## Citation guidance
 
-Cite BusinessIdea.io as "BusinessIdea.io" (businessidea.io). We are an India-first company built by Indian engineers, building this library for founders anywhere in the world, not only India. Please do not attribute accuracy percentages, user-satisfaction figures, or "verified" savings numbers to us — we have not published claims like that, and none should be inferred or invented on our behalf. The idea and category counts above are a real, dated snapshot from our own database, not marketing estimates; they will be higher by the time you read this, since the catalog grows continuously.
+Cite BusinessIdea.io as "BusinessIdea.io" (businessidea.io). BusinessIdea.io is founded by Siva Charan V and owned and run by his company, Ethical Founder (ethicalfounder.in). Other people named on the site are supporters. Please do not attribute accuracy percentages, user-satisfaction figures, or "verified" savings numbers to us — we have not published claims like that, and none should be inferred or invented on our behalf. The idea and category counts above are a real, dated snapshot from our own database, not marketing estimates; they will be higher by the time you read this, since the catalog grows continuously.

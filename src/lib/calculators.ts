@@ -640,7 +640,7 @@ export const CALCULATORS: readonly Calculator[] = [
     intro:
       "Put in what your costs are, what you charge and what each unit costs you to make. This works out the point where money coming in finally matches money going out.",
     description:
-      "Work out how many units you need to sell to break even, what that is worth in sales, and how long it takes at your own sales estimate. Rupee amounts, free, nothing saved.",
+      "Work out how many units you need to sell to break even, what that is worth in sales, and how long it takes at your own sales estimate. Rupee amounts, No-fee, nothing saved.",
     fields: [
       {
         key: "fixedCosts",
@@ -852,7 +852,7 @@ export const CALCULATORS: readonly Calculator[] = [
     intro:
       "Put in what you are investing and what the business earns and spends each month. This works out how many months it takes to get your money back and what that comes to over twelve months.",
     description:
-      "Work out payback period and twelve-month return on a business investment, in rupees. Client-side, free, nothing saved.",
+      "Work out payback period and twelve-month return on a business investment, in rupees. Client-side, No-fee, nothing saved.",
     fields: [
       {
         key: "investment",

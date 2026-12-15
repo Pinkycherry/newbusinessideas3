@@ -99,7 +99,7 @@ export const validateOnline: TopicPage = {
           { title: "Run a small ad test", body: "See [how to test demand with Facebook and Google ads](/how-to-test-demand-with-facebook-and-google-ads-in-india)." },
           { title: "Track returns and repeat orders for a month", body: "Both tell you more than total orders." },
           { title: "Then try one marketplace or ONDC", body: "Register as a seller with PAN, bank account and GST where required; list your best few products; compare profit per order with your direct orders. [ONDC](https://ondc.org/) is one more route, through a seller app." },
-          { title: "Register properly before you scale", body: "Udyam (free), GST as required for online selling, and labels that meet legal metrology rules." },
+          { title: "Register properly before you scale", body: "Udyam (no fee), GST as required for online selling, and labels that meet legal metrology rules." },
         ] },
         { kind: "h3", text: "Worked rupee example: profit per order for a kurti sold online" },
         { kind: "table", columns: ["Line", "How to work it out", "Your figure"], rows: [
@@ -181,7 +181,7 @@ export const validateOnline: TopicPage = {
         { label: "Competitor analysis", href: "/how-to-do-competitor-analysis-for-a-small-business-in-india" },
       ],
     },
-    { ...CTA, heading: "Sell ten products before you buy a hundred.", body: "Run the free risk check for your online idea, then take your first prepaid orders this week.", button: { label: "Check my online idea", href: "/business-idea-risk-check" } },
+    { ...CTA, heading: "Sell ten products before you buy a hundred.", body: "Run the risk check for your online idea, then take your first prepaid orders this week.", button: { label: "Check my online idea", href: "/business-idea-risk-check" } },
     {
       type: "takeaways",
       heading: "Rules worth knowing",

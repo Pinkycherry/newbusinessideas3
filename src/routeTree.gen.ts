@@ -41,6 +41,7 @@ import { Route as FrameworksComparisonRouteImport } from './routes/frameworks-co
 import { Route as FreeGovernmentResourcesForStartingABusinessInIndiaRouteImport } from './routes/free-government-resources-for-starting-a-business-in-india'
 import { Route as GdprRouteImport } from './routes/gdpr'
 import { Route as GlossaryRouteImport } from './routes/glossary'
+import { Route as GovernmentResourcesForStartingABusinessInIndiaRouteImport } from './routes/government-resources-for-starting-a-business-in-india'
 import { Route as HowMuchMoneyIsNeededToStartABusinessInIndiaRouteImport } from './routes/how-much-money-is-needed-to-start-a-business-in-india'
 import { Route as HowToBuildAnMvpWithLowInvestmentInIndiaRouteImport } from './routes/how-to-build-an-mvp-with-low-investment-in-india'
 import { Route as HowToCalculateCashRunwayForASmallBusinessInIndiaRouteImport } from './routes/how-to-calculate-cash-runway-for-a-small-business-in-india'
@@ -297,6 +298,12 @@ const GlossaryRoute = GlossaryRouteImport.update({
   path: '/glossary',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GovernmentResourcesForStartingABusinessInIndiaRoute =
+  GovernmentResourcesForStartingABusinessInIndiaRouteImport.update({
+    id: '/government-resources-for-starting-a-business-in-india',
+    path: '/government-resources-for-starting-a-business-in-india',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const HowMuchMoneyIsNeededToStartABusinessInIndiaRoute =
   HowMuchMoneyIsNeededToStartABusinessInIndiaRouteImport.update({
     id: '/how-much-money-is-needed-to-start-a-business-in-india',
@@ -812,6 +819,7 @@ export interface FileRoutesByFullPath {
   '/free-government-resources-for-starting-a-business-in-india': typeof FreeGovernmentResourcesForStartingABusinessInIndiaRoute
   '/gdpr': typeof GdprRoute
   '/glossary': typeof GlossaryRoute
+  '/government-resources-for-starting-a-business-in-india': typeof GovernmentResourcesForStartingABusinessInIndiaRoute
   '/how-much-money-is-needed-to-start-a-business-in-india': typeof HowMuchMoneyIsNeededToStartABusinessInIndiaRoute
   '/how-to-build-an-mvp-with-low-investment-in-india': typeof HowToBuildAnMvpWithLowInvestmentInIndiaRoute
   '/how-to-calculate-cash-runway-for-a-small-business-in-india': typeof HowToCalculateCashRunwayForASmallBusinessInIndiaRoute
@@ -935,6 +943,7 @@ export interface FileRoutesByTo {
   '/free-government-resources-for-starting-a-business-in-india': typeof FreeGovernmentResourcesForStartingABusinessInIndiaRoute
   '/gdpr': typeof GdprRoute
   '/glossary': typeof GlossaryRoute
+  '/government-resources-for-starting-a-business-in-india': typeof GovernmentResourcesForStartingABusinessInIndiaRoute
   '/how-much-money-is-needed-to-start-a-business-in-india': typeof HowMuchMoneyIsNeededToStartABusinessInIndiaRoute
   '/how-to-build-an-mvp-with-low-investment-in-india': typeof HowToBuildAnMvpWithLowInvestmentInIndiaRoute
   '/how-to-calculate-cash-runway-for-a-small-business-in-india': typeof HowToCalculateCashRunwayForASmallBusinessInIndiaRoute
@@ -1058,6 +1067,7 @@ export interface FileRoutesById {
   '/free-government-resources-for-starting-a-business-in-india': typeof FreeGovernmentResourcesForStartingABusinessInIndiaRoute
   '/gdpr': typeof GdprRoute
   '/glossary': typeof GlossaryRoute
+  '/government-resources-for-starting-a-business-in-india': typeof GovernmentResourcesForStartingABusinessInIndiaRoute
   '/how-much-money-is-needed-to-start-a-business-in-india': typeof HowMuchMoneyIsNeededToStartABusinessInIndiaRoute
   '/how-to-build-an-mvp-with-low-investment-in-india': typeof HowToBuildAnMvpWithLowInvestmentInIndiaRoute
   '/how-to-calculate-cash-runway-for-a-small-business-in-india': typeof HowToCalculateCashRunwayForASmallBusinessInIndiaRoute
@@ -1184,6 +1194,7 @@ export interface FileRouteTypes {
     | '/free-government-resources-for-starting-a-business-in-india'
     | '/gdpr'
     | '/glossary'
+    | '/government-resources-for-starting-a-business-in-india'
     | '/how-much-money-is-needed-to-start-a-business-in-india'
     | '/how-to-build-an-mvp-with-low-investment-in-india'
     | '/how-to-calculate-cash-runway-for-a-small-business-in-india'
@@ -1307,6 +1318,7 @@ export interface FileRouteTypes {
     | '/free-government-resources-for-starting-a-business-in-india'
     | '/gdpr'
     | '/glossary'
+    | '/government-resources-for-starting-a-business-in-india'
     | '/how-much-money-is-needed-to-start-a-business-in-india'
     | '/how-to-build-an-mvp-with-low-investment-in-india'
     | '/how-to-calculate-cash-runway-for-a-small-business-in-india'
@@ -1429,6 +1441,7 @@ export interface FileRouteTypes {
     | '/free-government-resources-for-starting-a-business-in-india'
     | '/gdpr'
     | '/glossary'
+    | '/government-resources-for-starting-a-business-in-india'
     | '/how-much-money-is-needed-to-start-a-business-in-india'
     | '/how-to-build-an-mvp-with-low-investment-in-india'
     | '/how-to-calculate-cash-runway-for-a-small-business-in-india'
@@ -1554,6 +1567,7 @@ export interface RootRouteChildren {
   FreeGovernmentResourcesForStartingABusinessInIndiaRoute: typeof FreeGovernmentResourcesForStartingABusinessInIndiaRoute
   GdprRoute: typeof GdprRoute
   GlossaryRoute: typeof GlossaryRoute
+  GovernmentResourcesForStartingABusinessInIndiaRoute: typeof GovernmentResourcesForStartingABusinessInIndiaRoute
   HowMuchMoneyIsNeededToStartABusinessInIndiaRoute: typeof HowMuchMoneyIsNeededToStartABusinessInIndiaRoute
   HowToBuildAnMvpWithLowInvestmentInIndiaRoute: typeof HowToBuildAnMvpWithLowInvestmentInIndiaRoute
   HowToCalculateCashRunwayForASmallBusinessInIndiaRoute: typeof HowToCalculateCashRunwayForASmallBusinessInIndiaRoute
@@ -1862,6 +1876,13 @@ declare module '@tanstack/react-router' {
       path: '/glossary'
       fullPath: '/glossary'
       preLoaderRoute: typeof GlossaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/government-resources-for-starting-a-business-in-india': {
+      id: '/government-resources-for-starting-a-business-in-india'
+      path: '/government-resources-for-starting-a-business-in-india'
+      fullPath: '/government-resources-for-starting-a-business-in-india'
+      preLoaderRoute: typeof GovernmentResourcesForStartingABusinessInIndiaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/how-much-money-is-needed-to-start-a-business-in-india': {
@@ -2595,6 +2616,8 @@ const rootRouteChildren: RootRouteChildren = {
     FreeGovernmentResourcesForStartingABusinessInIndiaRoute,
   GdprRoute: GdprRoute,
   GlossaryRoute: GlossaryRoute,
+  GovernmentResourcesForStartingABusinessInIndiaRoute:
+    GovernmentResourcesForStartingABusinessInIndiaRoute,
   HowMuchMoneyIsNeededToStartABusinessInIndiaRoute:
     HowMuchMoneyIsNeededToStartABusinessInIndiaRoute,
   HowToBuildAnMvpWithLowInvestmentInIndiaRoute:

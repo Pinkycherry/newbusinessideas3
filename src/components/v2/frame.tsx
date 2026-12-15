@@ -47,13 +47,13 @@ const MENUS: MMenu[] = [
     { h: "Test with buyers", links: [["Test demand", "/business-demand-test-india"], ["Find your first customer", "/first-customer-india"], ["Research desk", "/business-idea-research-india"], ["Time fit check", "/business-idea-time-fit"]], all: ["See all", "/startup-guides"] },
     { h: "Compare and decide", links: [["Compare two ideas", "/startup-idea-comparison"], ["Business models", "/business-models-india"], ["Decision journal", "/founder-decision-journal"], ["Launch plan", "/startup-launch-plan-india"]], all: ["See all", "/startup-guides"] },
     { h: "Money check", links: [["Startup costs", "/startup-costs-india"], ["Price your first sale", "/business-pricing-india"], ["Unit economics", "/unit-economics-india"], ["Cash flow", "/startup-cash-flow-india"]], all: ["See all calculators", "/calculator"] },
-    { h: "Start here", box: true, links: [["Validate an idea free", "/product"], ["Read a blueprint first", "/blueprints"], ["Researched case studies", "/researched-case-studies"], ["Failed startups in India", "/failed-startups/india"]], all: ["See all guides", "/startup-guides"] },
+    { h: "Start here", box: true, links: [["Validate an idea", "/product"], ["Read a blueprint first", "/blueprints"], ["Researched case studies", "/researched-case-studies"], ["Failed startups in India", "/failed-startups/india"]], all: ["See all guides", "/startup-guides"] },
   ] },
   { label: "Tools", cols: [
     { h: "Calculators", links: [["Startup cost", "/calculator/startup-cost"], ["Break-even", "/calculator/break-even"], ["Return on investment", "/calculator/roi"], ["Funding needed", "/calculator/funding-needed"]], all: ["See all calculators", "/calculator"] },
     { h: "Money planners", links: [["Unit economics", "/unit-economics-india"], ["Cash flow", "/startup-cash-flow-india"], ["Pricing", "/business-pricing-india"], ["Launch plan", "/startup-launch-plan-india"]], all: ["See all", "/tools"] },
     { h: "Worksheets", links: [["Templates", "/templates"], ["Demand test", "/business-demand-test-india"], ["Compare two ideas", "/startup-idea-comparison"], ["Decision journal", "/founder-decision-journal"], ["Weekend stall profit check", "/weekend-market-stall-profit-check"], ["Coaching batch check", "/coaching-batch-business-idea-india"]], all: ["See all templates", "/templates"] },
-    { h: "Directories", links: [["Founder toolkit", "/business-idea-toolkit"], ["Free tools", "/tools"], ["Learning resources", "/learning-resources"], ["Reading room", "/business-idea-reading-room"]], all: ["See all tools", "/tools"] },
+    { h: "Directories", links: [["Founder toolkit", "/business-idea-toolkit"], ["Founder tools", "/tools"], ["Learning resources", "/learning-resources"], ["Reading room", "/business-idea-reading-room"]], all: ["See all tools", "/tools"] },
     { h: "Start here", box: true, links: [["All calculators", "/calculator"], ["Founder toolkit", "/business-idea-toolkit"], ["Validation workbench", "/product"]], all: ["See all tools", "/tools"] },
   ] },
   { label: "Learn", cols: [
@@ -61,7 +61,7 @@ const MENUS: MMenu[] = [
     { h: "Real stories", links: [["Researched case studies", "/researched-case-studies"], ["Failed startups in India", "/failed-startups/india"], ["Founder stories", "/founder-stories"], ["Blog", "/blog"]], all: ["See all", "/blog"] },
     { h: "Idea guides by type", links: [["Business ideas in India", "/business-ideas-india"], ["Side business ideas", "/side-business-ideas-india"], ["Local business ideas", "/local-business-ideas-india"], ["Online business ideas", "/online-business-ideas-india"], ["Service business ideas", "/service-business-ideas-india"], ["Product business ideas", "/product-business-ideas-india"]], all: ["See all", "/topics"] },
     { h: "Words and reading", links: [["Founder glossary", "/founder-glossary"], ["Startup terms", "/startup-terms-india"], ["Reading room", "/business-idea-reading-room"], ["Learning resources", "/learning-resources"]], all: ["See all", "/learning-resources"] },
-    { h: "About us", box: true, links: [["Our founders", "/founders"], ["About businessidea.io", "/about"], ["Contact", "/contact"]], all: ["See all guides", "/startup-guides"] },
+    { h: "About us", box: true, links: [["Founder and team", "/founders"], ["About businessidea.io", "/about"], ["Contact", "/contact"]], all: ["See all guides", "/startup-guides"] },
   ] },
 ];
 
@@ -216,7 +216,7 @@ export function Header({ active: _active }: { active?: string | undefined }) {
         <Panel />
       </div>)}
       <nav id="mm-mobile" className="mm-mobile" aria-label="Mobile navigation" hidden={!mobile}>
-        <div className="mm-quick">{[["Browse ideas","/browse"],["Pricing","/pricing"],["Log in","/login"],["Idea lists","/lists"],["Free tools","/tools"]].map(([label,href])=><a key={href} href={href}>{label}</a>)}</div>
+        <div className="mm-quick">{[["Browse ideas","/browse"],["Pricing","/pricing"],["Log in","/login"],["Idea lists","/lists"],["Founder tools","/tools"]].map(([label,href])=><a key={href} href={href}>{label}</a>)}</div>
         {MEGA.map(({label, Panel}) => <details key={label}>
           <summary>{label}<ChevronDown size={18} aria-hidden="true" /></summary>
           <div className="mm-mobile-content"><Panel /></div>
@@ -242,7 +242,7 @@ const FOOTER_COLS: { title: string; links: L[] }[] = [
     { label: "Validate an idea", href: "/product" },
     { label: "Compare ideas", href: "/startup-idea-comparison" },
     { label: "Startup cost calculators", href: "/calculator" },
-    { label: "Free founder tools", href: "/tools" },
+    { label: "Founder tools", href: "/tools" },
   ] },
   { title: "Learn", links: [
     { label: "How to validate an idea", href: "/how-to-validate-a-business-idea-in-india" },
@@ -273,7 +273,7 @@ export function Footer() {
         <div className="v2-footer-top">
           <div className="v2-footer-brand">
             <Logo footer />
-            <p>A free library of researched business ideas for India: who pays you, how the money works and what hurts in year one.</p>
+            <p>A researched business ideas database for India at the lowest price: who pays you, how the money works and what hurts in year one. Built by Ethical Founder, founded by Siva Charan V.</p>
             <div className="v2-footer-actions">
               <a href="/browse">Browse ideas</a>
               <a href="/product">Validate an idea</a>

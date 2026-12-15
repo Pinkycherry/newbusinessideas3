@@ -32,16 +32,16 @@ const DIR = "/images/categories";
 
 /** The fallback. Used for any category the rules below do not recognise. */
 export const GENERIC: CategoryImage = {
-  src: `${DIR}/researched-business-ideas-library-startup-opportunity-blueprints-free.webp`,
-  alt: "Free researched business ideas library showing startup opportunity blueprints",
+  src: `${DIR}/researched-business-ideas-library-startup-opportunity-blueprints.webp`,
+  alt: "Researched business ideas library showing startup opportunity blueprints",
   focus: "researched business ideas",
-  keywords: ["business idea blueprints", "startup opportunity", "free business ideas library"],
+  keywords: ["business idea blueprints", "startup opportunity", "business ideas database India"],
   longTail: [
-    "free library of researched business ideas for beginners",
+    "library of researched business ideas for beginners",
     "where to find researched startup ideas without paying",
   ],
   description:
-    "The BusinessIdea.io library: researched business ideas written as blueprints, with the buyer, the money and the year-one risk spelled out, free to browse.",
+    "The BusinessIdea.io library: researched business ideas written as blueprints, with the buyer, the money and the year-one risk spelled out, at the lowest price.",
 };
 
 /**
@@ -58,10 +58,10 @@ const RULES: { match: string[]; image: CategoryImage }[] = [
   {
     match: ["zero-investment", "no-investment", "no-money"],
     image: {
-      src: `${DIR}/zero-investment-business-ideas-no-money-free-to-start-online-beginners.webp`,
+      src: `${DIR}/zero-investment-business-ideas-no-money-to-start-online-beginners.webp`,
       alt: "Zero investment business ideas you can start online with no money as a beginner",
       focus: "zero investment business ideas",
-      keywords: ["business ideas with no money", "free to start business", "online business ideas"],
+      keywords: ["business ideas with no money", "start a business with no money", "online business ideas"],
       longTail: [
         "zero investment business ideas from home for students",
         "how to start a business with no money online in India",

@@ -27,7 +27,7 @@ export const isIdeaGood: TopicPage = {
     intro: "You have an idea that keeps you awake at night. Your family asks, \"Will it really work?\", and you are not sure what to say. A good idea is not one that sounds clever; it is one that real buyers near you will pay for, at a price that leaves you money, without putting your family's savings at risk. This page helps you answer that question with evidence, before a single rupee goes in.",
     sub: "Works for every kind of idea: a **home kitchen**, a **shop in your town**, an **online store**, a **farm or village enterprise** or a **service you sell with your skill**.",
     updated: UPDATED,
-    primary: { label: "Run the free risk check", href: "/business-idea-risk-check" },
+    primary: { label: "Run the risk check", href: "/business-idea-risk-check" },
     secondary: { label: "Take the worth-it test", href: "#check" },
     image: IMG.validation,
     imageAlt: "A first-time founder checking a business idea on a phone",
@@ -49,7 +49,7 @@ export const isIdeaGood: TopicPage = {
         { kind: "h3", text: "5. What do you risk?" },
         { kind: "p", text: "Savings, an FD, gold, a loan with a family guarantor, your job, your study time, your family's trust. List each item in the [startup cost ledger](/startup-costs-india) so nobody is surprised later." },
         { kind: "h3", text: "6. Which rules apply?" },
-        { kind: "p", text: "Free [Udyam registration](https://udyamregistration.gov.in/), GST if your turnover or way of selling needs it, FSSAI for any food, a shop and establishment registration and a trade licence from your municipality or panchayat. Some sectors need more (drug licence, pollution consent, fire NOC). See [startup terms in plain words](/startup-terms-india)." },
+        { kind: "p", text: "No-fee [Udyam registration](https://udyamregistration.gov.in/), GST if your turnover or way of selling needs it, FSSAI for any food, a shop and establishment registration and a trade licence from your municipality or panchayat. Some sectors need more (drug licence, pollution consent, fire NOC). See [startup terms in plain words](/startup-terms-india)." },
       ],
     },
     {
@@ -150,7 +150,7 @@ export const isIdeaGood: TopicPage = {
     },
     {
       type: "cards",
-      heading: "Everything you can check here, free",
+      heading: "Everything you can check here",
       items: [
         { title: "Business idea risk check", body: "Finds the guess most likely to sink your idea.", href: "/business-idea-risk-check", cta: "Check risks" },
         { title: "Demand test for India", body: "Plan a small paid test with real buyers.", href: "/business-demand-test-india", cta: "Plan a test" },
@@ -183,7 +183,7 @@ export const isIdeaGood: TopicPage = {
     },
     {
       type: "rich",
-      heading: "How to use our free risk check, and your plan for this week",
+      heading: "How to use our risk check, and your plan for this week",
       blocks: [
         { kind: "steps", items: [
           { title: "Write your idea in one line", body: "Who pays, for what, where." },
@@ -193,7 +193,7 @@ export const isIdeaGood: TopicPage = {
         ] },
         { kind: "table", columns: ["Day", "Task"], rows: [
           ["Day 1", "Answer the six questions at the top of this page on paper"],
-          ["Day 2", "Run the [free risk check](/business-idea-risk-check) and note your biggest risk"],
+          ["Day 2", "Run the [risk check](/business-idea-risk-check) and note your biggest risk"],
           ["Day 3", "Talk to five buyers who fit your buyer line"],
           ["Day 4", "Talk to five more and ask each for a small advance or trial order"],
           ["Day 5", "Work out profit on one order with every cost"],
@@ -203,13 +203,13 @@ export const isIdeaGood: TopicPage = {
       ],
     },
     TOOLS,
-    { ...CTA, heading: "Stop wondering. Find out this week.", body: "Run the free risk check, test your biggest guess with ten real buyers, and decide with your family on evidence." },
+    { ...CTA, heading: "Stop wondering. Find out this week.", body: "Run the risk check, test your biggest guess with ten real buyers, and decide with your family on evidence." },
     {
       type: "takeaways",
       heading: "Rules worth knowing",
       intro: "Limits change from time to time. Confirm the current rule on the official page in the sources above.",
       items: [
-        "**Udyam registration** is free and online with Aadhaar. Avoid any site that charges for it.",
+        "**Udyam registration** costs nothing and is online with Aadhaar. Avoid any site that charges for it.",
         "**MSME limits** were raised, so more growing businesses still count as micro or small. [Validate: current MSME investment and turnover limits]",
         "**GST registration** depends on your turnover, what you sell and how you sell it; online and inter-state sellers may need it earlier. [Validate: current GST registration thresholds]",
         "**FSSAI** registration or licence is needed for every food business, including home kitchens.",

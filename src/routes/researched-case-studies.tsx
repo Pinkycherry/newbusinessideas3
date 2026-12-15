@@ -14,7 +14,7 @@ export const Route = createFileRoute("/researched-case-studies")({
   head: () => ({
     meta: [
       { title: "Startup case studies: 12 pivots and 6 famous failures to learn from | businessidea.io" },
-      { name: "description", content: "Twelve startup pivot case studies across six industries and six well-known company failures, with the lesson each one teaches before you build. Free to read." },
+      { name: "description", content: "Twelve startup pivot case studies across six industries and six well-known company failures, with the lesson each one teaches before you build." },
       { property: "og:title", content: "Startup case studies: pivots and failures | businessidea.io" },
     ],
     links: [{ rel: "canonical", href: absoluteUrl("/researched-case-studies") }],
@@ -71,7 +71,7 @@ const FAQ = [
   { q: "What is the most common pattern?", a: "Moving from a broad idea to one specific customer or industry. Almost every pivot here follows that path." },
   { q: "How do I apply these lessons to my own idea?", a: "Write your riskiest assumption, ask what would kill the idea, and test a price before you build. The Validate button on any idea page turns your town, budget and time into a ready question for the AI tool you already use." },
   { q: "Are there Indian examples?", a: "One pivot here is from India (Tier-2 cold-chain). For more, read the India startup failure library and the business ideas written for Indian towns and cities." },
-  { q: "Is this free?", a: "Yes. Every page on businessidea.io is free to read with no sign-up." },
+  { q: "How do I get access?", a: "Pick a pass on the pricing page. One payment opens every page on businessidea.io, at the lowest price for a researched business ideas database." },
 ];
 
 const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6";
@@ -184,7 +184,7 @@ function CaseStudiesPage() {
 
       <section className="py-10 sm:py-14" aria-labelledby="tools">
         <div className={wrap}>
-          <h2 id="tools" className="font-display text-3xl font-bold text-slate-900">Free tools to check your own idea</h2>
+          <h2 id="tools" className="font-display text-3xl font-bold text-slate-900">Tools to check your own idea</h2>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <a href="/calculator" className="g-link"><span><span className="block font-semibold">Startup calculators</span><span className="block text-xs font-normal text-slate-500">Startup cost, break-even, runway and more</span></span><span className="g-arrow"><ArrowRight aria-hidden size={15} /></span></a>
             <a href="/topics" className="g-link"><span><span className="block font-semibold">Answers for India</span><span className="block text-xs font-normal text-slate-500">Plain answers on checking, funding and numbers</span></span><span className="g-arrow"><ArrowRight aria-hidden size={15} /></span></a>
@@ -205,7 +205,7 @@ function CaseStudiesPage() {
               <h2 className="font-display text-2xl font-semibold text-slate-900">Ready to check your own idea?</h2>
               <p className="mt-2 text-slate-600">Start the same way every founder on this page did: find the assumption that could kill it, then test it for your town.</p>
             </div>
-            <a href="/startup-idea-validation" className="g-btn">Start validating free <ArrowRight size={16} /></a>
+            <a href="/startup-idea-validation" className="g-btn">Start validating <ArrowRight size={16} /></a>
           </div>
         </div>
       </section>

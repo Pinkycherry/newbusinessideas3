@@ -9,7 +9,9 @@ export function isSignedIn(_auth: AuthState): boolean {
 }
 
 export function signInHref(redirect: string): string {
-  return `/sign-in?redirect=${encodeURIComponent(redirect)}`;
+  // Paid access (15 Dec 2026): a reader without a pass goes to the pricing page.
+  void redirect;
+  return "/pricing";
 }
 
 export function validateHref(slug: string, signedIn: boolean): string {
@@ -28,8 +30,8 @@ export function headingIdeaSlugs(html: string): string[] {
 
 function ideaCtaHtml(slug: string, signedIn: boolean): string {
   const href = validateHref(slug, signedIn);
-  const label = signedIn ? "Validate this idea" : "Validate this idea free";
-  const note = signedIn ? "Free, as many times as you want" : "Free Google sign-in, then one tap";
+  const label = signedIn ? "Validate this idea" : "Validate this idea";
+  const note = signedIn ? "As many times as you want" : "Get a pass, then one tap";
   return (
     `<p class="blog-cta-row">` +
     `<a class="ac-cta blog-cta-btn" href="${href}" data-cta="${signedIn ? "validate" : "signup"}">${label}<span aria-hidden="true">&rarr;</span></a>` +
@@ -72,7 +74,7 @@ function checkpointHtml(
   const eyebrow = `You've read ${done} of ${total} ideas`;
   const title = signedIn
     ? `Which of these ${recent.length} caught your eye? Validate it now, before you scroll on.`
-    : `Don't lose the ones you liked. Sign up free and validate any of them in one tap.`;
+    : `Don't lose the ones you liked. Get a pass and validate any of them in one tap.`;
   const chips = recent
     .map(
       (idea) =>
@@ -81,7 +83,7 @@ function checkpointHtml(
     .join("");
   const action = signedIn
     ? ""
-    : `<div class="blog-cta-actions"><a class="ac-cta blog-cta-btn" href="${signInHref(`/blog/${postSlug}`)}" data-cta="signup-checkpoint">Sign up free<span aria-hidden="true">&rarr;</span></a><span class="blog-cta-note">Google sign-in. No card, no fee.</span></div>`;
+    : `<div class="blog-cta-actions"><a class="ac-cta blog-cta-btn" href="${signInHref(`/blog/${postSlug}`)}" data-cta="signup-checkpoint">See the passes<span aria-hidden="true">&rarr;</span></a><span class="blog-cta-note">One payment. The lowest price.</span></div>`;
   // Divs and spans only: the article is split into cards on every </p>, so a
   // <p> inside this block would cut it in half.
   return (

@@ -113,7 +113,7 @@ export const mistakes: TopicPage = {
       intro: "Everyday situations, not famous stories.",
       items: [
         { title: "The cake order that did not cover the cost", body: "A home baker in Indore noticed every order earned less than the cream, box and delivery cost. She raised the price and lost a few buyers but started earning." },
-        { title: "The coaching batch that never filled", body: "A teacher in Patna planned rent for a classroom, ran a free demo first, and found parents wanted evening online batches instead. No rent needed." },
+        { title: "The coaching batch that never filled", body: "A teacher in Patna planned rent for a classroom, ran a no-charge demo first, and found parents wanted evening online batches instead. No rent needed." },
         { title: "The reseller who checked fees", body: "A Surat saree reseller counted marketplace commission and returns on ten orders before ordering bulk stock, and moved to WhatsApp orders for repeat buyers." },
       ],
     },

@@ -145,11 +145,11 @@ export function HomeResourceShowcase({ resources }: { resources: PageResources |
       data-anchor="toolkit"
       data-anchor-label="The toolkit"
       className="hf-toolkit ins-module py-16"
-      aria-label="Free calculators, guides, glossary and writing."
+      aria-label="Calculators, guides, glossary and writing."
     >
       <div className="mx-auto max-w-6xl px-6">
         <p className="ins-legend">The toolkit</p>
-        <h2 className="mt-3 max-w-3xl">Everything else here, and all of it free.</h2>
+        <h2 className="mt-3 max-w-3xl">Everything else here, in one place.</h2>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
           No sign-in, no credits, nothing to pay. The guides, the glossary and the writing change
           every time this page loads.

@@ -9,36 +9,36 @@ import { PARENT, UPDATED, UPDATED_ON, IMG, TOOLS, CALCS, CTA } from "./topic-pag
  * The portal sections now carry real step-by-step use of each official portal. No researched figures.
  */
 export const govResources: TopicPage = {
-  slug: "free-government-resources-for-starting-a-business-in-india",
+  slug: "government-resources-for-starting-a-business-in-india",
   updated: UPDATED_ON,
   sellerRef: "https://ideaproof.io/resources",
   parent: PARENT,
   explore: { guideCategory: "Launch & Ops", categories: ["home-based-business-ideas", "village-and-small-town-business-ideas", "women-friendly-business-ideas", "small-manufacturing-business-ideas", "food-processing-business-ideas", "student-business-ideas", "senior-citizen-business-ideas", "accounting-and-compliance-service-business-ideas"] },
   seo: {
-    title: "Free Government Resources for Starting a Business in India: Portals, Schemes and Step-by-Step Use",
-    description: "Every free official portal a new founder in India needs, with how to use each one: Udyam, GST, MCA SPICe+, FSSAI FoSCoS, Startup India DPIIT, MUDRA, PMEGP, Stand-Up India, CGTMSE, Jan Samarth, GeM, ONDC, MSME Samadhaan, Skill India Digital and data portals, plus our free tools.",
+    title: "Government Resources for Starting a Business in India: Portals, Schemes and Step-by-Step Use",
+    description: "Every no-fee official portal a new founder in India needs, with how to use each one: Udyam, GST, MCA SPICe+, FSSAI FoSCoS, Startup India DPIIT, MUDRA, PMEGP, Stand-Up India, CGTMSE, Jan Samarth, GeM, ONDC, MSME Samadhaan, Skill India Digital and data portals, plus our tools.",
   },
   hero: {
-    eyebrow: "Free government resources",
-    h1: "Free Government Resources for Starting a Business in India",
-    highlight: "Free Government Resources",
-    intro: "Registration, loans, selling to the government, getting paid on time, training and market data: most of what a new founder in India needs is available free on official portals. The hard part is knowing which one to open, in what order, and what to keep ready. Agents charge first-time founders for things that take twenty minutes online. This page shows you each portal, what it is for and how to use it, step by step.",
-    sub: "Only **official government portals** and our own **free tools**. Never pay an agent for something the portal gives free.",
+    eyebrow: "Government resources",
+    h1: "Government Resources for Starting a Business in India",
+    highlight: "Government Resources",
+    intro: "Registration, loans, selling to the government, getting paid on time, training and market data: most of what a new founder in India needs is available at no cost on official portals. The hard part is knowing which one to open, in what order, and what to keep ready. Agents charge first-time founders for things that take twenty minutes online. This page shows you each portal, what it is for and how to use it, step by step.",
+    sub: "Only **official government portals** and our own **tools**. Never pay an agent for something the portal gives at no cost.",
     updated: UPDATED,
     primary: { label: "Start with registration", href: "#register" },
-    secondary: { label: "Free tools", href: "/tools" },
+    secondary: { label: "Founder tools", href: "/tools" },
     image: IMG.hub,
     imageAlt: "Government portals for starting a business in India",
   },
   sections: [
     {
       type: "rich",
-      heading: "Your free founder resource library",
+      heading: "Your founder resource library",
       blocks: [
         { kind: "list", items: [
           "**Official portals for registration, tax, loans, selling, payments and training**, grouped by what you need to do, with the steps for each.",
-          "**Our free calculators, templates and guides** for the work the portals do not do for you: costing, pricing, testing demand and planning.",
-          "**Each link opens the official site.** Check the address bar ends in .gov.in, .nic.in or the scheme's own official domain. If any site asks for a fee to do what the portal does free, stop.",
+          "**Our calculators, templates and guides** for the work the portals do not do for you: costing, pricing, testing demand and planning.",
+          "**Each link opens the official site.** Check the address bar ends in .gov.in, .nic.in or the scheme's own official domain. If any site asks for a fee to do what the portal does at no cost, stop.",
         ] },
         { kind: "h3", text: "The usual order for a new small business" },
         { kind: "list", ordered: true, items: [
@@ -59,7 +59,7 @@ export const govResources: TopicPage = {
       heading: "Register your business",
       blocks: [
         { kind: "h3", text: "Udyam (MSME) registration" },
-        { kind: "p", text: "Free, Aadhaar-based registration for micro, small and medium enterprises on the [Udyam portal](https://udyamregistration.gov.in/). Choose the option for new entrepreneurs, enter the proprietor's or authorised person's Aadhaar and OTP, then PAN, business name, address, bank details, activity (manufacturing or services) and NIC codes for what you do. Submit and download the certificate. Banks, schemes and buyers ask for it, and it gives you delayed-payment protection." },
+        { kind: "p", text: "No-fee, Aadhaar-based registration for micro, small and medium enterprises on the [Udyam portal](https://udyamregistration.gov.in/). Choose the option for new entrepreneurs, enter the proprietor's or authorised person's Aadhaar and OTP, then PAN, business name, address, bank details, activity (manufacturing or services) and NIC codes for what you do. Submit and download the certificate. Banks, schemes and buyers ask for it, and it gives you delayed-payment protection." },
         { kind: "h3", text: "GST registration" },
         { kind: "p", text: "On the [GST portal](https://www.gst.gov.in/), choose Services, Registration, New Registration. Fill Part A (PAN, mobile, email), verify OTPs, then Part B with business details, address proof, bank details and authorised signatory. Aadhaar authentication speeds it up. Check whether you must register (turnover threshold, inter-state sales, e-commerce selling) and whether the composition scheme suits you. [Validate: current GST registration thresholds and composition scheme limits]" },
         { kind: "h3", text: "Company or LLP on MCA" },
@@ -77,14 +77,14 @@ export const govResources: TopicPage = {
     {
       type: "rich",
       heading: "Get funding",
-      intro: "Free portals for loans and schemes. Applying is free; beware of anyone charging to \"get your loan sanctioned\".",
+      intro: "No-fee portals for loans and schemes. Applying costs nothing; beware of anyone charging to \"get your loan sanctioned\".",
       blocks: [
         { kind: "table", columns: ["Portal", "What it is for", "How you use it"], rows: [
-          ["[MUDRA](https://www.mudra.org.in/)", "Collateral-free loans for non-farm micro businesses in four bands", "Read eligibility, then apply at your bank, NBFC or MFI, or through Jan Samarth"],
+          ["[MUDRA](https://www.mudra.org.in/)", "No-collateral loans for non-farm micro businesses in four bands", "Read eligibility, then apply at your bank, NBFC or MFI, or through Jan Samarth"],
           ["[Jan Samarth](https://www.jansamarth.in/)", "One portal for several credit-linked government schemes", "Check eligibility, choose a scheme and bank, apply online and track status"],
           ["[PMEGP](https://www.kviconline.gov.in/pmegpeportal/pmegphome/index.jsp)", "Margin-money subsidy on bank loans for new micro enterprises", "Apply online with project details; complete the EDP training; the bank processes the loan"],
           ["[Stand-Up India](https://www.standupmitra.in/)", "Bank loans for SC/ST and women entrepreneurs starting a new enterprise", "Register, answer the eligibility questions, and get linked to banks and handholding support"],
-          ["[CGTMSE](https://www.cgtmse.in/)", "Credit guarantee for collateral-free loans to micro and small units", "Ask your bank to cover your loan under CGTMSE; you do not apply directly"],
+          ["[CGTMSE](https://www.cgtmse.in/)", "Credit guarantee for no-collateral loans to micro and small units", "Ask your bank to cover your loan under CGTMSE; you do not apply directly"],
           ["[Startup India Seed Fund](https://seedfund.startupindia.gov.in/)", "Grants and debt for DPIIT-recognised startups", "Apply through the portal to selected incubators"],
           ["[SIDBI](https://www.sidbi.in/)", "Small industries bank, refinance and the Fund of Funds for Startups", "Read schemes and find SIDBI-supported lenders and funds"],
         ] },
@@ -110,10 +110,10 @@ export const govResources: TopicPage = {
       heading: "Learn skills",
       blocks: [
         { kind: "list", items: [
-          "**[Skill India Digital](https://www.skillindiadigital.gov.in/):** free courses and certificates for many trades and skills, from tailoring and beauty to digital marketing and electrical work.",
+          "**[Skill India Digital](https://www.skillindiadigital.gov.in/):** no-cost courses and certificates for many trades and skills, from tailoring and beauty to digital marketing and electrical work.",
           "**[Ministry of MSME](https://msme.gov.in/):** entrepreneurship development programmes, MSME technology centres and training through MSME Development and Facilitation Offices in each state.",
           "**[RBI financial education](https://rbi.org.in/FinancialEducation/):** plain guides on money, credit, safe digital banking and avoiding fraud.",
-          "**Rural Self Employment Training Institutes (RSETIs):** free residential training for rural youth in many trades, run with banks in most districts. Ask your lead bank branch.",
+          "**Rural Self Employment Training Institutes (RSETIs):** no-cost residential training for rural youth in many trades, run with banks in most districts. Ask your lead bank branch.",
         ] },
       ],
     },
@@ -130,7 +130,7 @@ export const govResources: TopicPage = {
         { kind: "p", text: "Then use the data to count your buyers with [TAM, SAM and SOM](/how-to-calculate-tam-sam-som-for-a-business-in-india)." },
         { kind: "h3", text: "Mistakes founders make with government portals" },
         { kind: "list", items: [
-          "**Paying agents or look-alike websites** for free registrations such as Udyam.",
+          "**Paying agents or look-alike websites** for no-fee registrations such as Udyam.",
           "**Using a mobile number not linked to Aadhaar**, so OTPs never arrive.",
           "**Picking the wrong NIC code or GST category**, which causes trouble with loans and returns later.",
           "**Registering for GST too early or too late** without checking the rules for your way of selling.",
@@ -144,7 +144,7 @@ export const govResources: TopicPage = {
           ["Day 4", "Check FSSAI, shop registration and trade licence needs for your business and town"],
           ["Day 5", "Check whether you need GST now; register if you do"],
           ["Day 6", "Read the funding portals that fit your stage; check eligibility on Jan Samarth"],
-          ["Day 7", "Pick one free Skill India course or MSME programme for a skill you lack"],
+          ["Day 7", "Pick one no-cost Skill India course or MSME programme for a skill you lack"],
         ] },
       ],
     },
@@ -254,7 +254,7 @@ export const govResources: TopicPage = {
       ],
     },
     { type: "dbfaq", heading: "Registration and licence questions", intro: "Real questions from our published idea guides about registration, licences and rules. More on our [founder FAQ page](/faq).", categories: ["home-based-business-ideas", "village-and-small-town-business-ideas", "women-friendly-business-ideas", "food-business-ideas", "small-manufacturing-business-ideas", "freelance-business-ideas", "retail-shop-business-ideas", "home-kitchen-food-business-ideas"], match: "(register|registration|licen|gst|udyam|fssai|permit|legal|scheme|government)", limit: 10 },
-    { ...CTA, heading: "Start with the free portals, not an agent.", body: "Register on Udyam today, then check your idea with our free risk check before you spend." },
+    { ...CTA, heading: "Start with the no-fee portals, not an agent.", body: "Register on Udyam today, then check your idea with our risk check before you spend." },
     { type: "sources", heading: "Sources", items: [
       { label: "Udyam Registration portal", href: "https://udyamregistration.gov.in/" },
       { label: "GST portal", href: "https://www.gst.gov.in/" },

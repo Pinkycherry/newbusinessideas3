@@ -49,7 +49,7 @@ function FooterCta() {
     <HoverBorderGradient asChild containerClassName="mt-5">
       <Link to="/browse" className="text-xs font-extrabold uppercase tracking-[0.18em]">
         <span aria-hidden>&#8981;</span>
-        <span>Browse the library free</span>
+        <span>Browse the library</span>
       </Link>
     </HoverBorderGradient>
   );
@@ -176,7 +176,7 @@ const EXPLORE_ITEMS = [
  */
 const COMPANY_ITEMS = [
   { to: "/about", label: "About" },
-  { to: "/founders", label: "Founders" },
+  { to: "/founders", label: "Founder and team" },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -353,7 +353,7 @@ function AuthButtons({
           onClick={onNavigate}
           className={`whitespace-nowrap px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] ${full ? "w-full justify-center" : ""}`}
         >
-          Browse free
+          Browse ideas
         </Link>
       </HoverBorderGradient>
     </>
@@ -753,7 +753,7 @@ const footerColumns: { title: string; links: { to: string; label: string }[] }[]
     title: "Company",
     links: [
       { to: "/about", label: "About" },
-      { to: "/founders", label: "Founders" },
+      { to: "/founders", label: "Founder and team" },
       { to: "/contact", label: "Contact" },
     ],
   },

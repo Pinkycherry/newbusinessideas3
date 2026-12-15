@@ -77,7 +77,7 @@ export const TOPIC_INPUTS: Record<string, InputGroup[]> = {
     { label: "Platform", options: ["Instagram and Facebook", "Google search", "Not sure"] },
     { label: "Test budget", options: ["Under ₹1,000", "₹1,000–5,000", "Above ₹5,000"] },
   ],
-  "free-government-resources-for-starting-a-business-in-india": [
+  "government-resources-for-starting-a-business-in-india": [
     { label: "I need help with", options: ["Registration", "Loan or subsidy", "Selling to government", "Training"] },
     { label: "Registered so far", options: ["Nothing", "Udyam", "GST", "Company or LLP"] },
   ],

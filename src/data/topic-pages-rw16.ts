@@ -39,7 +39,7 @@ export const fundingQuestions: TopicPage = {
         "**MUDRA** loans cover non-farm micro businesses in four bands (Shishu, Kishore, Tarun and Tarun Plus); you apply at a bank, NBFC or MFI. [Validate: current MUDRA loan limits for each band]",
         "**DPIIT recognition** opens the Startup India Seed Fund, which is given through selected incubators, not directly.",
         "**Investors take ownership; loans need repayment.** Choose by your stage and your business type, not by excitement or what you read about funded startups.",
-        "**Udyam registration is free** and is the first paper most banks and schemes ask for.",
+        "**Udyam registration costs nothing** and is the first paper most banks and schemes ask for.",
         "**Proof beats paperwork.** Paying customers and clean bank statements matter more than any pitch deck.",
       ],
     },
@@ -49,12 +49,12 @@ export const fundingQuestions: TopicPage = {
       intro: "What each scheme is for and where to check it. Limits change from time to time; confirm the current figure on the official page before you apply.",
       blocks: [
         { kind: "table", columns: ["Scheme or rule", "What it offers", "Official source"], rows: [
-          ["MUDRA (PMMY)", "Collateral-free loans for non-farm micro businesses in four bands by size", "[mudra.org.in](https://www.mudra.org.in/)"],
+          ["MUDRA (PMMY)", "No-collateral loans for non-farm micro businesses in four bands by size", "[mudra.org.in](https://www.mudra.org.in/)"],
           ["PMEGP", "Margin-money subsidy on a bank loan for a new micro enterprise; an EDP training is part of the process", "[KVIC PMEGP portal](https://www.kviconline.gov.in/pmegpeportal/pmegphome/index.jsp)"],
           ["Stand-Up India", "Bank loans for SC/ST and women entrepreneurs starting a new enterprise", "[standupmitra.in](https://www.standupmitra.in/)"],
           ["CGTMSE", "Credit guarantee that lets banks lend to micro and small units without collateral", "[cgtmse.in](https://www.cgtmse.in/)"],
           ["Startup India Seed Fund", "Grants and debt for DPIIT-recognised startups, through incubators", "[seedfund.startupindia.gov.in](https://seedfund.startupindia.gov.in/)"],
-          ["Udyam registration", "Free, online, Aadhaar-based MSME registration", "[udyamregistration.gov.in](https://udyamregistration.gov.in/)"],
+          ["Udyam registration", "No-fee, online, Aadhaar-based MSME registration", "[udyamregistration.gov.in](https://udyamregistration.gov.in/)"],
           ["MSME classification", "Investment and turnover limits for micro, small and medium enterprises", "[News On AIR](https://newsonair.gov.in/govt-notifies-revised-criteria-for-classifying-msmes)"],
         ] },
         { kind: "p", text: "For today's exact limits, rates and subsidy shares, run the Validate button. [Validate: current loan limits for MUDRA bands, Stand-Up India loan range, PMEGP subsidy rates and Seed Fund amounts]" },
@@ -96,7 +96,7 @@ export const fundingQuestions: TopicPage = {
       blocks: [
         { kind: "steps", items: [
           { title: "Know your number", body: "Use the [funding needed calculator](/calculator/funding-needed): setup + running costs until break-even + a buffer." },
-          { title: "Check your credit report", body: "Banks check it. Get your free report from a credit bureau and fix any errors before you apply." },
+          { title: "Check your credit report", body: "Banks check it. Get your no-cost report from a credit bureau and fix any errors before you apply." },
           { title: "Prepare your papers", body: "Udyam, KYC, GST if registered, bank statements, quotations, premises papers, and for companies the filings on [MCA](https://www.mca.gov.in/)." },
           { title: "Write a short plan or pitch", body: "For a bank, a [project report](/how-to-write-a-business-plan-for-a-bank-loan-in-india). For an investor, a ten-slide deck with proof." },
           { title: "Meet the right door", body: "Bank branch or [Jan Samarth](https://www.jansamarth.in/) for loans; incubators for the Seed Fund; angel networks for equity." },
@@ -125,7 +125,7 @@ export const fundingQuestions: TopicPage = {
           "**Keep business money separate.** A current account with all UPI receipts makes banks trust you.",
           "**Ask two banks.** Branch experience with schemes differs a lot, even in the same town.",
           "**Write down family money**: is it a loan or a share, at what interest if any, and when it comes back.",
-          "**Never pay agents for scheme approval.** Applications on official portals are free; anyone promising a guaranteed subsidy for a fee is a warning sign.",
+          "**Never pay agents for scheme approval.** Applications on official portals cost nothing; anyone promising a guaranteed subsidy for a fee is a warning sign.",
           "**Track your numbers monthly.** See [business numbers to track](/business-numbers-every-small-business-in-india-should-track).",
         ] },
         { kind: "h3", text: "How it differs for you" },
@@ -197,7 +197,7 @@ export const fundingQuestions: TopicPage = {
       items: [
         { title: "How to raise funds for a startup", body: "The full funding ladder for Indian startups.", href: "/how-to-raise-funds-for-a-startup-in-india", cta: "Read" },
         { title: "How much money you need", body: "Your number, line by line.", href: "/how-much-money-is-needed-to-start-a-business-in-india", cta: "Read" },
-        { title: "Free government resources", body: "Portals, incubators and schemes that cost nothing.", href: "/free-government-resources-for-starting-a-business-in-india", cta: "Read" },
+        { title: "Government resources", body: "Portals, incubators and schemes that cost nothing.", href: "/government-resources-for-starting-a-business-in-india", cta: "Read" },
         { title: "Startup terms in plain words", body: "Equity, dilution, runway and more.", href: "/startup-terms-india", cta: "Read" },
       ],
     },

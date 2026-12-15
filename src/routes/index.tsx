@@ -32,13 +32,13 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Free business ideas for India, researched not guessed | businessidea.io" },
+      { title: "Business ideas for India, researched not guessed | businessidea.io" },
       {
         name: "description",
         content:
-          "A free library of researched business ideas for India: who pays you, how the money works, what hurts in year one and a straight verdict. No sign-up, nothing to pay.",
+          "A researched business ideas database for India at the lowest price: who pays you, how the money works, what hurts in year one and a straight verdict. Run by Ethical Founder.",
       },
-      { property: "og:title", content: "Free business ideas for India, researched not guessed | businessidea.io" },
+      { property: "og:title", content: "Business ideas for India, researched not guessed | businessidea.io" },
       { property: "og:type", content: "website" },
     ],
   }),
@@ -52,7 +52,7 @@ const h2 = "eh-h2 mt-2 font-display text-2xl font-semibold tracking-tight text-s
 
 const IMG = "/images/categories/";
 const BUILT_FOR = [
-  { t: "No money to invest", l: "“Save up first” is not advice when there is nothing to save.", to: "/category/side-hustle-business-ideas", img: "zero-investment-business-ideas-no-money-free-to-start-online-beginners.webp" },
+  { t: "No money to invest", l: "“Save up first” is not advice when there is nothing to save.", to: "/category/side-hustle-business-ideas", img: "zero-investment-business-ideas-no-money-to-start-online-beginners.webp" },
   { t: "Working from home", l: "Start from the room you are already paying rent for.", to: "/category/work-from-home-business-ideas", img: "work-from-home-business-ideas-remote-online-jobs-home-based-self-employed.webp" },
   { t: "Little capital", l: "Small capital is a constraint. It is not a verdict.", to: "/category/home-based-business-ideas", img: "low-investment-business-ideas-small-capital-startup-low-budget-beginners.webp" },
   { t: "Keeping your job", l: "Keep the salary. Build the second thing quietly.", to: "/category/part-time-business-ideas", img: "side-hustle-business-ideas-part-time-income-evenings-weekends-beginners.webp" },
@@ -64,18 +64,18 @@ const THEM = [
   "You pay every month, whether you use it that month or not.",
   "A handful of checks, then it asks for more.",
   "What comes back is the same generic paragraph anyone else would get.",
-  "You pay before you are allowed to see whether it was worth paying for.",
+  "Prices in dollars or euros, plus tax, for an answer nobody checked.",
 ];
 const US = [
-  "Read every researched idea in the library without paying anything.",
-  "Validate as many ideas as you like. We do not ration it.",
-  "No sign-up, no card, no account. Just open a page and read.",
-  "Change your mind, come back in a year, and it is all still here.",
+  "One payment in rupees, at the lowest price for a researched ideas database. No auto-renewal.",
+  "Validate as many ideas as you like with Full or Lifetime Access. We do not ration it.",
+  "Every idea answers who pays you, how the money works and what will hurt.",
+  "With Lifetime Access, come back in a year and it is all still here, with every new idea added.",
 ];
 
 const FAQ = [
   { q: "Are these real business ideas or just inspiration?", a: "Every entry is a researched blueprint, not a topic suggestion. It covers what the business does day to day, who the specific customer is, how money changes hands, the realistic obstacles, and whether it suits the person building it." },
-  { q: "Is the whole library free?", a: "Yes. Every blueprint is free to read, start to finish. Validating an idea is free too: you use AI tools you already pay for, so it costs you nothing extra, ever. There is no sign-up." },
+  { q: "What does access cost?", a: "One payment opens the library: a Browse Pass, Full Access or Lifetime Access, all at the lowest price for a researched business ideas database, with no auto-renewal. Validate runs on an AI tool you already use, so it adds nothing to your bill. See the pricing page for today's prices." },
   { q: "Who is this library for?", a: "Someone starting from zero, often without capital, a team or even a laptop, and people who already earn but want to test a second-income idea without giving up what they have." },
   { q: "Can a blueprint guarantee that a business will work?", a: "No. A blueprint is research to help you ask better questions, not a promise of success. You still need to speak with customers, test whether they will pay, and check the facts in your own town." },
   { q: "What if the honest answer is not to build?", a: "Then the blueprint says so. A useful research library does not push every idea. It shows who an idea suits, who it does not, and when walking away is the better decision." },
@@ -112,12 +112,12 @@ const ICON_ROW = [
   { img: "/icons/home/home-how-the-money-works.webp", I: BadgeIndianRupee, t: "How the money works", d: "How a rupee comes in, how often, and what it costs." },
   { img: "/icons/home/home-what-hurts-year-one.webp", I: TriangleAlert, t: "What hurts in year one", d: "The risks people find too late, written down first." },
   { img: "/icons/home/home-straight-verdict.webp", I: Scale, t: "A straight verdict", d: "Build it, or walk away. We say which." },
-  { img: "/icons/home/home-validate-free.webp", I: SearchCheck, t: "Validate for free", d: "Test any idea with an AI tool you already use." },
-  { img: "/icons/home/home-free-calculators.webp", I: Calculator, t: "Free calculators", d: "Break-even, margins and startup cost in minutes." },
+  { img: "/icons/home/home-validate-any-idea.webp", I: SearchCheck, t: "Validate any idea", d: "Test any idea with an AI tool you already use." },
+  { img: "/icons/home/home-startup-calculators.webp", I: Calculator, t: "Startup calculators", d: "Break-even, margins and startup cost in minutes." },
 ];
 
 const INSIDE = [
-  { ic: "/icons/home/home-validate-free.webp", t: "Search by any word", d: "Tiffin, tuition, tailoring" },
+  { ic: "/icons/home/home-validate-any-idea.webp", t: "Search by any word", d: "Tiffin, tuition, tailoring" },
   { ic: "/icons/ui/ui-category.webp", t: "Sorted by category", d: "Easy to browse and compare" },
   { ic: "/icons/ui/ui-compare.webp", t: "Same checks on every idea", d: "Buyer, money, risk, verdict" },
   { ic: "/icons/ui/ui-launch.webp", t: "Made for your phone", d: "Light pages, no app needed" },
@@ -132,9 +132,9 @@ const STRIP = ["Home Kitchen Food", "Tuition and Coaching", "Tailoring and Bouti
  */
 const C = "/images/categories/";
 const HOME_IMG = {
-  hero: C + "researched-business-ideas-library-startup-opportunity-blueprints-free.webp",
+  hero: C + "researched-business-ideas-library-startup-opportunity-blueprints.webp",
   story: C + "side-hustle-business-ideas-young-creators-income-streams.webp",
-  pageBlueprints: C + "researched-business-ideas-library-startup-opportunity-blueprints-free.webp",
+  pageBlueprints: C + "researched-business-ideas-library-startup-opportunity-blueprints.webp",
   pageCalculators: C + "fintech-finance-business-ideas-payments-lending-personal-finance-startup.webp",
   pageValidate: C + "productivity-workflow-business-ideas-saas-tools-automation-remote-teams.webp",
   pageTopics: C + "timeless-business-ideas-evergreen-small-business-profitable-long-term.webp",
@@ -192,7 +192,7 @@ const STORY = [
   { ic: "/icons/ui/ui-startup-cost.webp", t: "Paid three platforms", d: "Our founder paid three validation platforms to check four business ideas." },
   { ic: "/icons/ui/ui-sources.webp", t: "Got templated answers", d: "The same generic shape every time. One had no refund policy, another offered half back." },
   { ic: "/icons/ui/ui-language.webp", t: "Asked our communities", d: "Two WhatsApp communities of side hustlers and job holders told the same story." },
-  { ic: "/icons/ui/ui-about.webp", t: "Built it free instead", d: "Four engineers from Madurai built the honest library they needed back then." },
+  { ic: "/icons/ui/ui-about.webp", t: "Built it honest instead", d: "Founded by Siva Charan V, with supporters from Madurai who needed this library themselves." },
 ];
 
 /** How a blueprint is made: the curved infographic. */
@@ -211,13 +211,13 @@ const btn3dLight = "g-btn-light";
 /** The ecosystem hub: every kind of page around one centre, Odoo-style. */
 const HUB = [
   { I: BookOpen, c: "", img: "/icons/home/home-blueprints.webp", t: "Blueprints", d: "4 honest answers per idea", to: "/browse" },
-  { I: SearchCheck, c: "pink", img: "/icons/home/home-validate.webp", t: "Validate", d: "Check your own idea free", to: "/startup-idea-validation" },
+  { I: SearchCheck, c: "pink", img: "/icons/home/home-validate.webp", t: "Validate", d: "Check your own idea first", to: "/startup-idea-validation" },
   { I: Calculator, c: "blue", img: "/icons/home/home-calculators.webp", t: "Calculators", d: "Break-even to payback", to: "/calculator" },
   { I: Compass, c: "teal", img: "/icons/home/home-answers-for-india.webp", t: "Answers for India", d: "Funding, GST, bank loans", to: "/topics" },
   { I: ClipboardCheck, c: "amber", img: "/icons/home/home-startup-guides.webp", t: "Startup guides", d: "Read before you build", to: "/startup-guides" },
   { I: Layers3, c: "violet", img: "/icons/home/home-idea-lists.webp", t: "Idea lists", d: "Sets for one kind of reader", to: "/lists" },
   { I: Newspaper, c: "pink", img: "/icons/home/home-blog.webp", t: "Blog", d: "Long reads, real mistakes", to: "/blog" },
-  { I: Users, c: "blue", img: "/icons/home/home-founders.webp", t: "Founders", d: "Who writes this, and why", to: "/founders" },
+  { I: Users, c: "blue", img: "/icons/home/home-founders.webp", t: "Founder and team", d: "Siva Charan V and his supporters", to: "/founders" },
 ];
 
 const GUIDE_PICKS = ["Business Idea Validation Framework", "Zero-Investment Business Models", "Startup Cash Flow Management", "Competitor Analysis Framework", "Minimum Viable Product Development", "Startup Equity Split Guide"];
@@ -273,7 +273,7 @@ function HomePage() {
   const floats = [
     total ? { ic: "/icons/home/home-blueprints.webp", n: total, l: "Researched blueprints" } : null,
     categories.length ? { ic: "/icons/ui/ui-category.webp", n: String(categories.length), l: "Categories" } : null,
-    { ic: "/icons/home/home-calculators.webp", n: String(READY_CALCULATORS.length), l: "Free calculators" },
+    { ic: "/icons/home/home-calculators.webp", n: String(READY_CALCULATORS.length), l: "Startup calculators" },
   ].filter(Boolean) as { ic: string; n: string; l: string }[];
 
   return (
@@ -284,10 +284,10 @@ function HomePage() {
         slides={(() => {
           const intro = (
             <>
-              <span className="fm-kick">Free for every reader in India</span>
+              <span className="fm-kick">The lowest price for every reader in India</span>
               <span aria-hidden className="fm-tri" />
               <h1 className="fm-h">Tired of paying just to check if <em>your idea will work?</em></h1>
-              <p className="fm-p">We built a free home for real business ideas: side hustles, zero investment ideas, work from home ideas and low investment ideas. Every idea is researched, not guessed.</p>
+              <p className="fm-p">We built an honest home for real business ideas, at the lowest price: side hustles, zero investment ideas, work from home ideas and low investment ideas. Every idea is researched, not guessed.</p>
               <span className="fm-cue">Scroll</span>
             </>
           );
@@ -331,7 +331,7 @@ function HomePage() {
           <div className={wrap + " grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] [&>*]:min-w-0"}>
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4643ba]/25 bg-white/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4643ba]">
-                <Sparkles aria-hidden size={13} /> Free for every reader in India
+                <Sparkles aria-hidden size={13} /> The lowest price for every reader in India
               </span>
               <h2 className="eh-title mt-4 font-display text-[2.3rem] font-bold leading-[1.05] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.6rem]">
                 <span className="eh-kicker" data-keep-colour="">Open any idea and see</span>{" "}
@@ -352,8 +352,8 @@ function HomePage() {
                 </a>
               </div>
               {/* Founder, 9 Nov 2026: on phones the names sit in neat rows above the line, never cut off */}
-              <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-                <ul className="eh-team grid w-full grid-cols-4 gap-x-2 gap-y-2 sm:flex sm:w-auto sm:shrink-0 sm:flex-wrap sm:gap-x-3" aria-label="The people who sign off every blueprint">
+              <div className="mt-6 flex flex-col items-start gap-3">
+                <ul className="eh-team grid w-full grid-cols-3 gap-x-2 gap-y-2 sm:flex sm:w-auto sm:shrink-0 sm:flex-wrap sm:gap-x-3" aria-label="The founder and the supporters behind every blueprint">
                   {TEAM.map((m) => (
                     <li key={m.name} title={m.name} className="flex items-center gap-1.5">
                       <img src={`/icons/letters/letter-${m.name[0]!.toLowerCase()}.webp`} alt="" width={32} height={33} className="eh-letter h-8 w-8 shrink-0 object-contain" />
@@ -362,7 +362,7 @@ function HomePage() {
                   ))}
                 </ul>
                 <p className="text-sm leading-snug text-slate-600">
-                  Researched and signed off by {TEAM.length} named people.<br className="hidden sm:block" /> No sign-up. Nothing to pay.
+                  Signed off by the founder, Siva Charan V.<br className="hidden sm:block" /> One payment. The lowest price.
                 </p>
               </div>
             </div>
@@ -475,7 +475,7 @@ function HomePage() {
               {[
                 ["Find an idea", "Search, or open a category that fits your money, time and town."],
                 ["Read the four answers", "Who pays, how the money works, what hurts, and a straight verdict."],
-                ["Check it for free", "Press Validate on any blueprint. We never charge for it."],
+                ["Check it before you spend", "Press Validate on any blueprint, as many times as you like, with Full or Lifetime Access."],
               ].map(([t, d], i) => (
                 <li key={t} className="flex gap-3">
                   <img src={`/icons/numbers/number-${i + 1}.webp`} alt="" width={32} height={33} loading="lazy" decoding="async" className="h-8 w-8 shrink-0 object-contain" />
@@ -566,7 +566,7 @@ function HomePage() {
               <p className={eyebrow}>Why we started</p>
               <h2 className={h2}>We have been where you are.</h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                We paid for those “validation” platforms too. We got a few generic lines back, spent our money, and got nothing real in return. When we asked for help, no one answered. That hurt. So we built the thing we needed back then: a free, honest library of small business ideas and side hustles, with real research, not empty hype.
+                We paid for those “validation” platforms too. We got a few generic lines back, spent our money, and got nothing real in return. When we asked for help, no one answered. That hurt. So we built the thing we needed back then: an honest, low-priced library of small business ideas and side hustles, with real research, not empty hype.
               </p>
               <p className="mt-3 text-base leading-relaxed text-slate-600">
                 Some of us have been jobless. Some of us have started over with no savings. BusinessIdea.io is for the person Googling “business ideas” from a phone, at 1am, hoping something makes sense for their actual life.
@@ -583,7 +583,7 @@ function HomePage() {
               <div className="relative -mt-16 ml-4 mr-4 rounded-2xl bg-white p-5 shadow-xl ring-1 ring-[#4643ba]/10 sm:ml-10 sm:mr-0">
                 <Quote aria-hidden size={26} className="text-[#7b6ff0]" />
                 <p className="mt-1 font-display text-lg leading-snug text-slate-900">We tell you who will actually pay you, how the money works, and what will hurt in year one. Then we give it to you straight.</p>
-                <div className="mt-3 flex items-center gap-3">
+                <div className="mt-3 flex flex-col items-start gap-2">
                   <ul className="flex flex-wrap gap-x-3 gap-y-1.5">
                     {TEAM.map((m) => (
                       <li key={m.name} className="flex items-center gap-1.5">
@@ -592,7 +592,7 @@ function HomePage() {
                       </li>
                     ))}
                   </ul>
-                  <span className="text-xs text-slate-500">The founders' promise</span>
+                  <span className="text-xs text-slate-500">Siva Charan V, founder, and the team</span>
                 </div>
               </div>
             </div>
@@ -603,22 +603,22 @@ function HomePage() {
           <div className="mt-12 rounded-2xl border border-[#4643ba]/15 bg-[#f7f6ff] p-5 sm:p-6">
             <h3 className="font-display text-lg font-semibold text-slate-900">What is businessidea.io?</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
-              businessidea.io is {ORGANISATION_NAME}: a free library of researched business blueprints for India. It was built by four engineers who studied at Anna University Regional Campus, Madurai, after the founder paid three platforms to validate four business ideas and got templated answers back. Every blueprint answers the same four questions: who will pay you, how the money works, what will hurt in year one, and whether you should build it at all. There is no sign-up and nothing to pay. Readers can also check their own idea for free with an AI tool they already use, and work out the numbers with free calculators.
+              businessidea.io is {ORGANISATION_NAME}: a researched business ideas database for India, owned and run by Ethical Founder, founded by Siva Charan V. Four supporters who studied at Anna University Regional Campus, Madurai help him with the research and checks; one of them had paid three platforms to validate four business ideas and got templated answers back. Every blueprint answers the same four questions: who will pay you, how the money works, what will hurt in year one, and whether you should build it at all. One payment opens it, at the lowest price for a researched ideas database. Readers with Full or Lifetime Access can also check their own idea with an AI tool they already use, and anyone can work out the numbers with the startup calculators.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Why it stays free: the brand band */}
+      {/* Why it costs so little: the brand band */}
       <section data-reveal data-ember="band" className="pb-10 sm:pb-14">
         <div className={wrap}>
           <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#4643ba] via-[#5a50d6] to-[#8a7ff5] px-6 py-10 text-white sm:px-10 lg:py-12">
             <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
             <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-2 [&>*]:min-w-0">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/75">Why it stays free</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/75">Why it costs so little</p>
                 <h2 className="eh-h2 mt-2 font-display text-2xl font-semibold leading-tight sm:text-[2rem]">Checking an idea should not cost the money you were going to start it with.</h2>
-                <p className="mt-3 max-w-lg text-white/85">No sign-up, no card, no account. Read every blueprint, validate as many ideas as you like, and come back in a year: it is all still here.</p>
+                <p className="mt-3 max-w-lg text-white/85">One payment, the lowest price for a researched ideas database, and no auto-renewal. Read every blueprint, validate as many ideas as you like, and with Lifetime Access come back in a year: it is all still here.</p>
                 <Link to="/browse" className={btn3dLight + " mt-6"}>Explore the library <ArrowRight size={16} /></Link>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -641,8 +641,8 @@ function HomePage() {
         slides={[
           <><span className="fm-no" aria-hidden>01</span><h2 className="fm-h is-sm">Start with <em>your own street.</em></h2><p className="fm-p">Type one word, or open a category that fits your money, your time and your town.</p></>,
           <><span className="fm-no" aria-hidden>02</span><p className="fm-h is-sm">Four truths, <em>before one rupee.</em></p><p className="fm-p">Who pays you. How the money moves. What will hurt. And our straight verdict.</p></>,
-          <><span className="fm-no" aria-hidden>03</span><p className="fm-h is-sm">Test it on paper, <em>not with your savings.</em></p><p className="fm-p">Tap Validate on any blueprint. It is free, every time.</p><div className="fm-row"><Link to="/startup-idea-validation" className={btn3dLight}>How validating works</Link></div></>,
-          <><span className="fm-no" aria-hidden>04</span><p className="fm-h is-sm">Walk in sure, <em>or walk away wiser.</em></p><p className="fm-p">We tell you which. No sign-up, nothing to pay.</p><div className="fm-row"><Link to="/browse" className={btnHero}>Explore the library <ArrowRight size={16} /></Link></div></>,
+          <><span className="fm-no" aria-hidden>03</span><p className="fm-h is-sm">Test it on paper, <em>not with your savings.</em></p><p className="fm-p">Tap Validate on any blueprint, as many times as you like.</p><div className="fm-row"><Link to="/startup-idea-validation" className={btn3dLight}>How validating works</Link></div></>,
+          <><span className="fm-no" aria-hidden>04</span><p className="fm-h is-sm">Walk in sure, <em>or walk away wiser.</em></p><p className="fm-p">We tell you which, at the lowest price.</p><div className="fm-row"><Link to="/browse" className={btnHero}>Explore the library <ArrowRight size={16} /></Link></div></>,
         ]} />
 
       {/* The ecosystem: every kind of page around one hub */}
@@ -650,12 +650,12 @@ function HomePage() {
         <div className={wrap}>
           <div className="text-center">
             <p className={eyebrow}>The businessidea.io ecosystem</p>
-            <h2 className={h2}>One free home. Eight ways to make up your mind.</h2>
+            <h2 className={h2}>One honest home. Eight ways to make up your mind.</h2>
           </div>
           <OrbitRing items={HUB} centre={
             <div>
               <p className="font-display text-lg font-bold tracking-tight sm:text-2xl"><span className="text-white">businessidea</span><span className="text-[#e01b1f]">.io</span></p>
-              <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70 sm:text-[11px]">Free business research</p>
+              <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70 sm:text-[11px]">Business research</p>
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70 sm:text-[11px]">for India</p>
             </div>
           } />
@@ -763,7 +763,7 @@ function HomePage() {
       <section className={"relative " + sec} data-reveal data-ember="tools">
         <div className={wrap}>
           <div className="text-center">
-            <p className={eyebrow}>Free tools and reading</p>
+            <p className={eyebrow}>Tools and reading</p>
             <h2 className={h2}>Four steps from a hunch to a decision.</h2>
           </div>
         </div>
@@ -772,7 +772,7 @@ function HomePage() {
           { n: "02", viz: "feed", t: "Answers for India", links: topics.slice(0, 5).map((x) => ({ href: `/${x.slug}`, label: x.seo.title.replace(/:.*$/, "").replace(/\?.*$/, "?") })), more: ["/topics", "All answers"] },
           { n: "03", viz: "list", t: "Read before you build", links: guides.slice(0, 5).map((g) => ({ href: `/startup-guides/${g.slug}`, label: g.title.replace(/:.*$/, "") })), more: ["/startup-guides", "All guides"] },
           { n: "04", viz: "scan", t: "Check your own idea", links: [
-            { href: "/startup-idea-validation", label: "Validate your idea for free" },
+            { href: "/startup-idea-validation", label: "Validate your idea" },
             { href: "/how-to-validate-a-business-idea-in-india", label: "How validation works in India" },
             { href: "/how-to-talk-to-customers-before-starting-a-business-in-india", label: "Talk to customers before you start" },
             { href: "/how-to-check-if-your-business-idea-is-good-in-india", label: "Is my business idea good?" },
@@ -838,7 +838,7 @@ function HomePage() {
             </div>
             <div className="text-center">
               <Link to="/browse" className={btnHero}>Explore the library <ArrowRight size={16} /></Link>
-              <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-slate-500"><ShieldCheck aria-hidden size={14} className="text-[#4643ba]" /> No sign-up · Nothing to pay</p>
+              <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-slate-500"><ShieldCheck aria-hidden size={14} className="text-[#4643ba]" /> One payment · The lowest price</p>
             </div>
           </div>
         </div>

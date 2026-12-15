@@ -54,7 +54,7 @@ export const bootstrapping: TopicPage = {
         { kind: "h3", text: "Step 2: Get paid before or at delivery" },
         { kind: "p", text: "Ask for advances on custom orders, monthly plans paid at the start of the month (tiffin, tuition, cleaning, gym), and deposits for event bookings. UPI makes small advances easy and leaves a clear record. In many Indian markets a part-advance is normal; customers who refuse every advance are often the ones who pay late." },
         { kind: "h3", text: "Step 3: Keep fixed costs tiny" },
-        { kind: "p", text: "Work from home or a shared space; hire part-time help or family members with a fair, written arrangement; rent equipment for events; buy second-hand; use free tools (WhatsApp Business, Google Business Profile, UPI, free accounting apps). Rent, salaries and EMIs are what sink bootstrapped businesses in a slow month." },
+        { kind: "p", text: "Work from home or a shared space; hire part-time help or family members with a fair, written arrangement; rent equipment for events; buy second-hand; use no-cost tools (WhatsApp Business, Google Business Profile, UPI, no-cost accounting apps). Rent, salaries and EMIs are what sink bootstrapped businesses in a slow month." },
         { kind: "h3", text: "Step 4: Control udhaar from day one" },
         { kind: "p", text: "Credit is expected in many Indian trades, especially with shops, offices and regular customers. Decide your rules before you start: who gets credit, how much, and the collection day. Write it in the notebook or the billing app. For B2B buyers who pay late, register on Udyam: micro and small enterprises are protected by delayed-payment rules and can file on the government's MSME Samadhaan portal. [Validate: current MSMED Act payment deadline for buyers of micro and small enterprises]" },
         { kind: "h3", text: "Step 5: Reinvest profit in what brings customers back" },
@@ -149,7 +149,7 @@ export const bootstrapping: TopicPage = {
           "**Ask every happy customer for one referral**, with a ready-to-forward WhatsApp message.",
           "**Track monthly profit, not just sales.** A busy month can still lose money. See [business numbers to track](/business-numbers-every-small-business-in-india-should-track).",
           "**Negotiate supplier credit** once you are a regular buyer; it is the cheapest working capital you will ever get.",
-          "**Register on Udyam early.** It is free, helps with bank loans, and gives you delayed-payment protection with B2B buyers.",
+          "**Register on Udyam early.** It costs nothing, helps with bank loans, and gives you delayed-payment protection with B2B buyers.",
           "**Write family arrangements down.** Who put in money, who works for what, what happens if it closes. It saves relationships later.",
         ] },
         { kind: "checklist", title: "Bootstrapping readiness check", items: [
@@ -188,7 +188,7 @@ export const bootstrapping: TopicPage = {
         { label: "Zero-investment business models", href: "/startup-guides/zero-investment-business-models" },
       ],
     },
-    { ...CTA, heading: "Let customers fund your growth.", body: "Find one thing you can sell this month and take the first advance. Then check the biggest risk in your idea, free." },
+    { ...CTA, heading: "Let customers fund your growth.", body: "Find one thing you can sell this month and take the first advance. Then check the biggest risk in your idea." },
     {
       type: "rich",
       heading: "What to do this week",

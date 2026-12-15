@@ -51,7 +51,7 @@ export const businessNumbers: TopicPage = {
         { kind: "list", items: [
           "**UPI apps and bank statement:** download last month's statement from your bank app or the business section of PhonePe, Google Pay or Paytm. It gives sales, supplier payments and marketing spends in one place.",
           "**Cash book or galla notebook:** add daily cash sales. If you do not keep one, start today; cash is where most small businesses lose track.",
-          "**Udhaar register or billing app:** the list of who owes you and since when. Many free billing apps keep this for you.",
+          "**Udhaar register or billing app:** the list of who owes you and since when. Many no-cost billing apps keep this for you.",
           "**Supplier bills:** for material cost and stock bought.",
           "**GST returns:** if you are registered, your returns on the [GST portal](https://www.gst.gov.in/) are a useful cross-check on monthly sales and purchases.",
           "**Marketplace or delivery-app dashboard:** orders, returns, commissions and payouts for online sellers and food businesses.",
@@ -133,7 +133,7 @@ export const businessNumbers: TopicPage = {
     {
       type: "cards",
       heading: "Calculate your numbers instantly",
-      intro: "Free calculators and guides. Put in last month's figures and see where you stand.",
+      intro: "Calculators and guides. Put in last month's figures and see where you stand.",
       items: [
         { title: "Break-even calculator", body: "Orders a month before you stop losing money.", href: "/calculator/break-even", cta: "Calculate" },
         { title: "Startup cost calculator", body: "Every rupee you need before the first sale.", href: "/calculator/startup-cost", cta: "Calculate" },
@@ -146,7 +146,7 @@ export const businessNumbers: TopicPage = {
         { title: "Money needed to start", body: "Plan your start-up amount properly.", href: "/how-much-money-is-needed-to-start-a-business-in-india", cta: "Read" },
         { title: "Market size for your area", body: "How many buyers you can actually reach.", href: "/how-to-calculate-tam-sam-som-for-a-business-in-india", cta: "Read" },
         { title: "Business plan for a bank loan", body: "Turn your monthly numbers into a project report.", href: "/how-to-write-a-business-plan-for-a-bank-loan-in-india", cta: "Read" },
-        { title: "All calculators", body: "Every free calculator on one page.", href: "/calculator", cta: "Browse" },
+        { title: "All calculators", body: "Every calculator on one page.", href: "/calculator", cta: "Browse" },
       ],
     },
     { type: "sources", heading: "Sources", items: [SRC.gst, SRC.udyam, SRC.npci, { label: "RBI: Financial Education", href: "https://rbi.org.in/FinancialEducation/", note: "Reserve Bank of India material on managing money and credit." }, { label: "MSME Samadhaan: delayed payment portal", href: "https://samadhaan.msme.gov.in/", note: "Micro and small enterprises can file against buyers who pay late." }, { label: "Ministry of MSME", href: "https://msme.gov.in/" }] },

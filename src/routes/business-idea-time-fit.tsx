@@ -57,7 +57,7 @@ function TimeFitPage() {
     <section className="bg-slate-50 py-12 lg:py-16"><div className={wrap}><h2 className="text-3xl font-bold">Published ideas to inspect</h2><div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{ideas.map(idea => <a className={card} href={`/idea/${idea.slug}`} key={idea.slug}><h3 className="text-xl font-bold">{idea.title}</h3><p className="mt-3 line-clamp-3 text-slate-600">{idea.hook || idea.summary}</p><span className="mt-4 inline-flex items-center gap-2 font-semibold text-blue-700">Read idea <ArrowRight size={17}/></span></a>)}</div></div></section>
     <section className="py-12 lg:py-16"><div className={wrap}><h2 className="text-3xl font-bold">Related categories</h2><div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{related.map(category => <a className={card} href={`/category/${category.slug}`} key={category.slug}><h3 className="text-xl font-bold">{category.name}</h3><span className="mt-4 inline-flex items-center gap-2 font-semibold text-blue-700">Explore category <ArrowRight size={17}/></span></a>)}</div></div></section>
     <SellerFaq title="Questions from a crowded calendar" faq={[
-      { q: "Should I count all free time?", a: "Start with repeatable hours after essential obligations and rest. Keep a buffer." },
+      { q: "Should I count all my spare time?", a: "Start with repeatable hours after essential obligations and rest. Keep a buffer." },
       { q: "What if the first order takes longer?", a: "Record actual time, update your plan and narrow the next offer." },
       { q: "Does fitting my week mean the idea will sell?", a: "No. Capacity and demand are different questions. Speak to a buyer and test a defined priced offer." },
     ]} />

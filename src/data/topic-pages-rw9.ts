@@ -42,7 +42,7 @@ export const interviews: TopicPage = {
         "**Ask about the past, not the future.** \"When did this last happen to you?\" and \"What did you spend on it?\" get true answers. \"Would you buy this?\" gets polite ones.",
         "**Ten good conversations usually show a pattern.** If ten people describe the same problem in similar words, you have something. If every answer is different, your buyer line is too broad.",
         "**Speak their language and meet them where the problem happens**: the vegetable market at dawn, the society gate in the evening, the mandi at harvest, the school gate at pickup time.",
-        "**End every conversation with a small ask**: a sample, a trial order, a UPI advance or the name of someone else to talk to. Words are free; commitments are evidence.",
+        "**End every conversation with a small ask**: a sample, a trial order, a UPI advance or the name of someone else to talk to. Words cost nothing; commitments are evidence.",
         "**Write their exact words straight after.** Your memory will soften what they said into what you hoped to hear.",
       ],
     },
@@ -149,7 +149,7 @@ export const interviews: TopicPage = {
       items: [
         { title: "Laundry pickup, a Noida society", body: "Residents said they wanted it, but when asked about last week, most used the press-wala downstairs and were happy. The founder moved to office-goers in nearby PGs, who had no such option." },
         { title: "Seed supply, farmers near Nashik", body: "Conversations at the mandi showed farmers trusted their local dealer more than any app. The founder partnered with dealers instead of selling directly." },
-        { title: "Kids' coding class, Mysuru", body: "Parents' real worry was screen time, not coding. The founder changed the class to offline weekend sessions with screen-free activities." },
+        { title: "Kids' coding class, Mysuru", body: "Parents' real worry was screen time, not coding. The founder changed the class to offline weekend sessions with screen-less activities." },
         { title: "Billing software, Ludhiana traders", body: "Shopkeepers did not complain about billing; they complained about tracking udhaar. The founder built a simple credit-tracking tool first." },
         { title: "Tiffin service, Kondapur", body: "Mothers cared less about price and more about the tiffin reaching before lunch break. Delivery timing became the main promise." },
         { title: "Pickle brand, Guntur", body: "Shopkeepers said they would stock it only after customers asked for it twice. She sold directly to families first, then returned to the shops with proof." },
@@ -178,7 +178,7 @@ export const interviews: TopicPage = {
         ] },
       ],
     },
-    { type: "sources", heading: "Sources", items: [OGD, CENSUS, { label: "Ministry of MSME", href: "https://msme.gov.in/", note: "Cluster and district information for small businesses." }, { label: "Udyam Registration portal", href: "https://udyamregistration.gov.in/", note: "Free registration once you decide to start." }] },
+    { type: "sources", heading: "Sources", items: [OGD, CENSUS, { label: "Ministry of MSME", href: "https://msme.gov.in/", note: "Cluster and district information for small businesses." }, { label: "Udyam Registration portal", href: "https://udyamregistration.gov.in/", note: "No-fee registration once you decide to start." }] },
     {
       type: "chips",
       heading: "Related questions",
@@ -190,7 +190,7 @@ export const interviews: TopicPage = {
         { label: "How to do competitor analysis", href: "/how-to-do-competitor-analysis-for-a-small-business-in-india" },
       ],
     },
-    { ...CTA, heading: "Ten honest conversations beat ten months of guessing.", body: "Write your buyer line tonight and book three conversations for this week. Then check the biggest risk in your idea, free." },
+    { ...CTA, heading: "Ten honest conversations beat ten months of guessing.", body: "Write your buyer line tonight and book three conversations for this week. Then check the biggest risk in your idea." },
     {
       type: "rich",
       heading: "What to do this week",

@@ -120,7 +120,7 @@ function fullPrompt(facts: IdeaFacts, data: ValidatePromptRequest): string {
     "",
     "RESEARCH RULES",
     "- Respond in " + (data.language || "English") + ". Preserve local names and phrases where useful.",
-    "- Interpret clear constraints in the founder's free text, but do not claim this website has independently verified them. If a city, state, budget, time limit or output request is ambiguous and materially changes the recommendation, ask up to three short questions. Otherwise state assumptions and continue.",
+    "- Interpret clear constraints in the founder's own words, but do not claim this website has independently verified them. If a city, state, budget, time limit or output request is ambiguous and materially changes the recommendation, ask up to three short questions. Otherwise state assumptions and continue.",
     "- Focus on the supplied Indian town/city/state when present. Research current local alternatives, buyer behaviour, competitor offerings, realistic costs and rules that actually apply. Cite working URLs and dates for material factual claims.",
     "- Separate the published record, current researched facts, estimates and assumptions. Never invent demand, market size, customer results, startup costs, legal permissions or success probabilities. When reliable evidence is missing, say so.",
     "- Do not recommend irreversible spending as the first proof. Give a low-cost test with a specific buyer, offer, observable commitment, evidence log and review/stop condition.",

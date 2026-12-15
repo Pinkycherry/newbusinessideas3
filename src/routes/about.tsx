@@ -13,7 +13,7 @@ import { COMMUNITY, communityMembers, contactEmail, TEAM } from "@/lib/site-conf
  * schema.tsx resolves here — a name with no page behind it is a weaker signal
  * than no name at all.
  *
- * Every figure on this page is one the founder paid himself. No competitor is
+ * Every figure in the platform story is one Kartik, a supporter, paid himself. No competitor is
  * named: the point of the story is what the experience cost, not who to
  * blame for it.
  */
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/about")({
   head: () =>
     metaFor(
       "About | businessidea.io",
-      "BusinessIdea.io is a free library of researched business blueprints, built by four engineers from Madurai after paying three platforms to validate four ideas and getting templated answers back.",
+      "BusinessIdea.io is a researched business ideas database for India, founded by Siva Charan V and run by his company Ethical Founder, with four supporters from Madurai doing the research and checks.",
     ),
   component: AboutPage,
 });
@@ -38,8 +38,23 @@ function AboutPage() {
         eyebrow="About"
         title="He could afford to lose the money."
         highlight="Most people can't."
-        intro="BusinessIdea.io exists because its founder paid three platforms to validate four business ideas, got templated answers back, and could not get a rupee of it returned. He had the money to waste. The people he built this for do not."
+        intro="BusinessIdea.io is founded and owned by Siva Charan V, through his company Ethical Founder. It grew out of a story one of its supporters lived: he paid three platforms to validate four business ideas, got templated answers back, and could not get a rupee of it returned. He had the money to waste. The people this library is built for do not."
       >
+        <Section heading="The founder: Siva Charan V">
+          <p>
+            BusinessIdea.io is founded by <strong className="text-foreground">Siva Charan V</strong> and
+            is an official website of the Ethical Founder ecosystem. Ethical Founder (ethicalfounder.in),
+            his company, creates the database, operates it and sells access to it. Every blueprint is
+            published under his name, and the final say on what goes live is his. BusinessIdea.io is not
+            affiliated with any other company.
+          </p>
+          <p>
+            The four people named further down this page are supporters. They research, check, read
+            and answer email for the library. The story below is how one of them, Kartik, found out
+            why a library like this was needed.
+          </p>
+        </Section>
+
         <Section heading="The first twenty dollars">
           <p>
             Kartik Ramaswamy is an engineer. He works a corporate job in Delhi, he is from Tamil
@@ -94,8 +109,8 @@ function AboutPage() {
 
         <Section heading="It turned out not to be just him">
           <p>
-            Kartik and Chandini — his co-founder, who he met doing an MBA at the same campus — run
-            two WhatsApp communities between them. Side hustlers. People in corporate jobs trying to
+            Kartik and Chandini, who met doing an MBA at the same campus, run two WhatsApp
+            communities between them. Side hustlers. People in corporate jobs trying to
             build a second income. Small shop owners. A lot of people with an idea and no capital at
             all.
           </p>
@@ -117,24 +132,23 @@ function AboutPage() {
           </p>
         </Section>
 
-        <Section heading="So they built the thing they had been looking for">
+        <Section heading="So the library was built">
           <p>
-            They bought a domain the same week, while they were still annoyed. They imagined
-            something useful. They argued it into something meaningful. They built it into something
-            scalable — and it is live, which is the only part of that sentence that counts.
+            Siva Charan V took it on through Ethical Founder, and the library is the thing they had
+            all been looking for. It is live, which is the only part that counts.
           </p>
           <p>
-            The rule they set on day one has not moved since: someone starting from zero — no
-            capital, no team, no laptop, reading this on a phone at one in the morning — should get
-            the whole thing. Not a preview. Not three free credits. The research, the numbers, the
-            risks, and the verdict that says do not build this one.
+            The rule has not moved since day one: someone starting from zero — no capital, no team,
+            no laptop, reading this on a phone at one in the morning — gets the whole thing for one
+            payment at the lowest price. Not a preview. Not three trial credits. The research, the
+            numbers, the risks, and the verdict that says do not build this one.
           </p>
         </Section>
 
         <Section heading="Who actually makes this">
           <p>
-            Four people, three of whom passed out of Anna University Regional Campus, Madurai in
-            2012, and one who is rather newer.
+            The founder, Siva Charan V, and four supporters, three of whom passed out of Anna
+            University Regional Campus, Madurai in 2012, and one who is rather newer.
           </p>
           <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] gap-4">
             {TEAM.map((member) => (
@@ -152,13 +166,12 @@ function AboutPage() {
           <p className="mt-5">
             <strong className="text-foreground">Kartik</strong> is the son of Veerabhadra Swami and
             Manikyamba. He grew up in Tamil Nadu, studied computer science and then an MBA at the
-            Madurai campus, and now works a corporate job in Delhi. The library you are reading was
-            built around that job — evenings, weekends, and the hours nobody else wanted.
+            Madurai campus, and now works a corporate job in Delhi. He researches and checks
+            blueprints around that job — evenings, weekends, and the hours nobody else wanted.
           </p>
           <p>
-            <strong className="text-foreground">Chandini</strong> is his co-founder and his fiancée.
-            They met at the same campus doing the same MBA, and they are getting married on{" "}
-            <strong className="text-foreground">26 October 2026</strong>. She also runs a curry
+            <strong className="text-foreground">Chandini</strong> supports the editorial side. She
+            and Kartik met at the same campus doing the same MBA. She also runs a curry
             point she started herself, near his office — which makes her the only one of us
             currently running a business with real customers, real margins and real days when nobody
             turns up. She does not let the rest of us forget it, and she is right not to. A lot of
@@ -185,8 +198,8 @@ function AboutPage() {
           </p>
           <p>
             What it does not do is decide. Every blueprint is researched, checked and given its
-            verdict by one of us. The founder signs off on each one before it is published — which
-            is why his name, not a company name, sits in the byline.
+            verdict by one of us. The founder, Siva Charan V, signs off on each one before it is
+            published — which is why his name, not a company name, sits in the byline.
           </p>
           <Bullets
             items={[
@@ -197,9 +210,9 @@ function AboutPage() {
           />
         </Section>
 
-        <Section heading="Who gets everything free, no questions">
+        <Section heading="Who pays nothing, no questions">
           <p>
-            The whole library is free to read. Beyond that, there is a standing commitment, and it
+            The library opens with one payment, at the lowest price we could set. Beyond that, there is a standing commitment, and it
             is not a promotion that expires:
           </p>
           <p className="rounded-2xl border border-accent/40 bg-accent/5 px-5 py-4 text-base font-semibold leading-relaxed text-foreground">
@@ -222,8 +235,8 @@ function AboutPage() {
             law.
           </p>
           <p>
-            <strong className="text-foreground">Not one rupee is charged for any of that.</strong>{" "} Advice given in person, over email, to anyone who asks, is free and always will
-            be.
+            <strong className="text-foreground">Not one rupee is charged for any of that.</strong>{" "} Advice given in person, over email, to anyone who asks, costs nothing and always
+            will.
           </p>
           <p>
             And the honest half: nobody here can promise your business will work. He will give you
@@ -235,7 +248,7 @@ function AboutPage() {
         <Section heading="What we will never do">
           <Bullets
             items={[
-              "No AI chatbot. No AI voice agent. If you are talking to BusinessIdea.io, you are talking to one of the four people above.",
+              "No AI chatbot. No AI voice agent. If you are talking to BusinessIdea.io, you are talking to one of the five people above.",
               "No automated email. Nothing that reaches your inbox from us was generated and sent by a machine.",
               "No charging you for an answer that turned out to be wrong.",
               "No number we cannot source, on any page of this site.",

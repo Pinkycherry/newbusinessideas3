@@ -37,14 +37,14 @@ function buyerLens(idea: Example["idea"]) {
     ],
   };
   if (/sev|namkeen|snack|packaged food/.test(model)) return {
-    distinction: "A neighbour may praise a free sample. The useful question is whether the household pays for another pack.",
+    distinction: "A neighbour may praise a complimentary sample. The useful question is whether the household pays for another pack.",
     occasion: "Think of the last time you bought a snack for home or guests. Where did you buy it and why there?",
     alternatives: "Did you choose loose namkeen, a packaged brand or something homemade? What would make you switch?",
     payment: "Who picked the snack for the household? Who paid for it? Did they buy another pack without you asking?",
     counterevidence: "Compliments from relatives are encouraging, but a paid reorder is a clearer sign than a courtesy purchase.",
     decisions: [
       ["A household buys a sample and orders again without prompting", "Investigate the flavour, pack size and purchase occasion behind that repeat choice."],
-      ["People compliment a free sample but do not buy", "Do not write a loyal-customer persona; test a small paid offer first."],
+      ["People compliment a complimentary sample but do not buy", "Do not write a loyal-customer persona; test a small paid offer first."],
       ["The household buys loose sev elsewhere for a different reason", "Compare freshness, trust and convenience before changing the recipe or price."],
     ],
   };

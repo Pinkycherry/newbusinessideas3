@@ -19,11 +19,11 @@ export const PAGE_IMAGES = {
     focus: "business ideas library",
     keywords: ["browse business ideas", "business idea categories", "researched startup ideas"],
     longTail: [
-      "browse all business ideas by category for free",
+      "browse all business ideas by category",
       "library of researched business ideas for beginners in India",
     ],
     description:
-      "The full BusinessIdea.io idea library: every category of researched business ideas in one place, free to browse on this demo.",
+      "The full BusinessIdea.io idea library: every category of researched business ideas in one place.",
   },
   glossary: {
     src: `${DIR}/founder-glossary-unit-economics-startup-terms-business-definitions.webp`,
@@ -50,16 +50,16 @@ export const PAGE_IMAGES = {
       "Founder stories and case studies: breakdowns of how real businesses started, published here only once the numbers in them are real.",
   },
   resources: {
-    src: `${DIR}/founder-toolkit-learning-resources-free-startup-guides-calculators.webp`,
-    alt: "Founder toolkit of free learning resources, startup guides and calculators for starting a business",
+    src: `${DIR}/founder-toolkit-learning-resources-startup-guides-calculators.webp`,
+    alt: "Founder toolkit of learning resources, startup guides and calculators for starting a business",
     focus: "founder toolkit",
     keywords: ["learning resources for founders", "startup guides", "business calculators"],
     longTail: [
-      "free resources to start a business from scratch",
+      "resources to start a business from scratch",
       "startup toolkit with guides and calculators for beginners",
     ],
     description:
-      "The founder toolkit: guides, calculators, glossary terms and case studies gathered in one place, free to use.",
+      "The founder toolkit: guides, calculators, glossary terms and case studies gathered in one place.",
   },
 } satisfies Record<string, CategoryImage>;
 

@@ -38,7 +38,7 @@ const navGroups = [
   ] },
   { label: "About", links: [
     { label: "Our story", to: "/about", description: "Why this library exists" },
-    { label: "The founders", to: "/founders", description: "Who signs the research" },
+    { label: "Founder and team", to: "/founders", description: "Who signs the research" },
     { label: "Contact", to: "/contact", description: "Talk to a person" },
   ] },
 ] as const;

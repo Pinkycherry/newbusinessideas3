@@ -171,29 +171,43 @@ export type TeamMember = {
   credential: string;
 };
 
+/**
+ * 15 Dec 2026, founder's instruction: the founder is Siva Charan V, who owns
+ * BusinessIdea.io through his company Ethical Founder. Everyone else named on
+ * the site is a supporter, never a co-founder. Nothing is said about him here
+ * that he has not stated himself.
+ */
 export const FOUNDER: TeamMember = {
-  name: "Kartik Ramaswamy",
-  role: "Founder. Researches and signs off every blueprint published here.",
-  credential: "B.E. Computer Science and MBA, Anna University Regional Campus, Madurai",
+  name: "Siva Charan V",
+  role: "Founder. Owns BusinessIdea.io through Ethical Founder, and every blueprint is published under his name.",
+  credential: "Founder, Ethical Founder (ethicalfounder.in)",
 };
 
-export const CO_FOUNDER: TeamMember = {
+/** The editorial supporter named as reviewer on blog posts. */
+export const EDITOR: TeamMember = {
   name: "Chandini",
-  role: "Co-founder. Editorial and quality review, and the first reader of every idea.",
+  role: "Supporter. Editorial and quality review, and the first reader of every idea.",
   credential: "B.E. Electronics and MBA, Anna University Regional Campus, Madurai",
+};
+
+export const RESEARCHER: TeamMember = {
+  name: "Kartik Ramaswamy",
+  role: "Supporter. Researches and checks the blueprints before the founder signs them off.",
+  credential: "B.E. Computer Science and MBA, Anna University Regional Campus, Madurai",
 };
 
 export const TEAM: TeamMember[] = [
   FOUNDER,
-  CO_FOUNDER,
+  RESEARCHER,
+  EDITOR,
   {
     name: "Muthuraj Iyer",
-    role: "Research and verification. Volunteers his time and takes nothing for it.",
+    role: "Supporter. Research and verification. Volunteers his time and takes nothing for it.",
     credential: "B.E. Computer Science and MBA, Anna University Regional Campus, Madurai",
   },
   {
     name: "Prathap Purohit",
-    role: "Replies to roughly half the email that reaches us, and is learning the rest of it as he goes.",
+    role: "Supporter. Replies to roughly half the email that reaches us, and is learning the rest of it as he goes.",
     credential: "B.E. Computer Science, Anna University Regional Campus, Madurai",
   },
 ];
@@ -226,11 +240,11 @@ export function organisationSameAs(): string[] {
 }
 
 /**
- * The two founder profiles, for `/founders`.
+ * The founder and supporter profiles, for `/founders`.
  *
  * Every sentence below is already published on `/about` — the corporate job
  * in Delhi, the three platforms and four ideas, the campus and the year, the
- * curry point, the wedding date, the WhatsApp communities. Nothing is added
+ * curry point, the WhatsApp communities. Nothing is added
  * here that is not already written there, because a second page making a
  * larger claim than the first is exactly the drift this file exists to stop.
  *
@@ -238,9 +252,9 @@ export function organisationSameAs(): string[] {
  * every `Person` reference resolves to, so a byline always lands on the
  * paragraph that backs it up rather than at the top of a long page.
  *
- * Two profiles now, four later: `FOUNDER_PROFILES` is the whole list and the
- * page renders whatever it finds, so adding Muthuraj and Prathap is one entry
- * each and no layout work.
+ * The founder first, then the supporters. `FOUNDER_PROFILES` is the whole
+ * list and the page renders whatever it finds, so adding Muthuraj and Prathap
+ * is one entry each and no layout work.
  */
 export type FounderProfile = TeamMember & {
   slug: string;
@@ -253,22 +267,31 @@ export type FounderProfile = TeamMember & {
 export const FOUNDER_PROFILES: FounderProfile[] = [
   {
     ...FOUNDER,
-    slug: "kartik-ramaswamy",
-    standfirst: "Founder. Every blueprint on this site carries his sign-off.",
+    slug: "siva-charan-v",
+    standfirst: "Founder. BusinessIdea.io is his, run through his company, Ethical Founder.",
     bio: [
-      "Kartik Ramaswamy is an engineer. He is from Tamil Nadu, he works a corporate job in Delhi, and like a few million other people he spent years quietly wanting to start something of his own. He is the son of Veerabhadra Swami and Manikyamba. He studied computer science and then an MBA at Anna University Regional Campus, Madurai, passing out in 2012.",
-      "BusinessIdea.io exists because of what happened when he finally tried. He paid a platform twenty dollars plus tax to validate a business idea, wrote his prompts properly, and got a generic answer back. He assumed the platform was the problem rather than the pattern, so he tried a second at twenty euros plus tax, and a third at five to nine dollars with add-on credits. Four ideas, three platforms, the same shape of answer every time, and the credits spent the moment he pressed the button. One had no refund policy at all. Another, several emails in, offered half the money back.",
-      "He could absorb it. That was the part that stayed with him — if this is what it costs someone with a salary to find out an answer is useless, what happens to someone with nothing to spend in the first place? He and Chandini run two WhatsApp communities between them, and when they started asking, the same story came back from all directions.",
-      "So the rule was set on day one and has not moved since: someone starting from zero gets the whole thing. Not a preview, not three free credits. He researches, checks and signs off every blueprint published here, which is why his name and not a company name sits in the byline. The library was built around the corporate job — evenings, weekends, and the hours nobody else wanted.",
+      "Siva Charan V is the founder of BusinessIdea.io and of Ethical Founder (ethicalfounder.in). BusinessIdea.io is an official website of the Ethical Founder ecosystem: Ethical Founder creates the database, operates it and sells access to it, and the site is not affiliated with any other company.",
+      "Every blueprint here is published under his name, and the final say on what goes live is his. The people below support the work: they research, check, read and answer email, and he signs off.",
     ],
   },
   {
-    ...CO_FOUNDER,
+    ...RESEARCHER,
+    slug: "kartik-ramaswamy",
+    standfirst: "Supporter. Researches and checks the blueprints.",
+    bio: [
+      "Kartik Ramaswamy is an engineer. He is from Tamil Nadu, he works a corporate job in Delhi, and like a few million other people he spent years quietly wanting to start something of his own. He is the son of Veerabhadra Swami and Manikyamba. He studied computer science and then an MBA at Anna University Regional Campus, Madurai, passing out in 2012.",
+      "His own story is one reason this library is built the way it is. He paid a platform twenty dollars plus tax to validate a business idea, wrote his prompts properly, and got a generic answer back. He assumed the platform was the problem rather than the pattern, so he tried a second at twenty euros plus tax, and a third at five to nine dollars with add-on credits. Four ideas, three platforms, the same shape of answer every time, and the credits spent the moment he pressed the button. One had no refund policy at all. Another, several emails in, offered half the money back.",
+      "He could absorb it. That was the part that stayed with him — if this is what it costs someone with a salary to find out an answer is useless, what happens to someone with nothing to spend in the first place? He and Chandini run two WhatsApp communities between them, and when they started asking, the same story came back from all directions.",
+      "He researches and checks blueprints around the corporate job — evenings, weekends, and the hours nobody else wanted — before the founder signs them off.",
+    ],
+  },
+  {
+    ...EDITOR,
     slug: "chandini",
     standfirst:
-      "Co-founder. The first reader of every idea, and the only one of us with real customers.",
+      "Supporter. The first reader of every idea, and the only one of us with real customers.",
     bio: [
-      "Chandini is the co-founder. She and Kartik met at Anna University Regional Campus, Madurai, doing the same MBA; her engineering is in electronics. They are getting married on 26 October 2026.",
+      "Chandini supports the editorial side of BusinessIdea.io. She and Kartik met at Anna University Regional Campus, Madurai, doing the same MBA; her engineering is in electronics.",
       "She runs a curry point she started herself, near his office — which makes her the only one of the team currently running a business with real customers, real margins and real days when nobody turns up. She does not let the rest of us forget it, and she is right not to.",
       "A lot of what this site says about first customers comes from her rather than from a spreadsheet. She does the editorial and quality review here and reads every idea before anyone else does, which is the check that keeps a blueprint from going out sounding confident about something nobody has actually done.",
     ],

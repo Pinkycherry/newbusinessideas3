@@ -120,7 +120,7 @@ export const whenToRaise: TopicPage = {
         { label: "How to find a co-founder", href: "/how-to-find-a-co-founder-for-a-startup-in-india" },
       ],
     },
-    { ...CTA, heading: "Raise when proof is in your hands, not before.", body: "Check your readiness this week, then test the biggest risk in your plan, free." },
+    { ...CTA, heading: "Raise when proof is in your hands, not before.", body: "Check your readiness this week, then test the biggest risk in your plan." },
     TOOLS,
     {
       type: "takeaways",

@@ -21,7 +21,7 @@ const SLIDES = [
   {
     src: "https://ethicalfounder.in/wp-content/uploads/2025/10/image-37.jpg.webp",
     alt: "Close-up of hands typing on a laptop keyboard",
-    caption: "Free validation on every blueprint",
+    caption: "Validation on every blueprint",
   },
 ];
 

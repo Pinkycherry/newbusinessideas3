@@ -149,7 +149,7 @@ export const runway: TopicPage = {
         { label: "When to raise funds for a startup", href: "/when-to-raise-funds-for-a-startup-in-india" },
       ],
     },
-    { ...CTA, heading: "Know the date before the money runs out.", body: "Fill the runway worksheet tonight, then check the biggest risk in your plan, free." },
+    { ...CTA, heading: "Know the date before the money runs out.", body: "Fill the runway worksheet tonight, then check the biggest risk in your plan." },
     TOOLS,
     CALCS,
   ],

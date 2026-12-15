@@ -450,7 +450,7 @@ export function IdeaCinemaPage({
     ...(faqAbove.length > 0 ? [{ id: "questions", label: "Questions" }] : []),
     { id: "validate", label: "Validate" },
     ...(hasExplore ? [{ id: "explore", label: "Keep exploring" }] : []),
-    { id: "resources", label: "Free tools" },
+    { id: "resources", label: "Founder tools" },
   ];
   useTrackSections(sections);
 
@@ -755,7 +755,7 @@ export function IdeaCinemaPage({
           flow, same controls, same disabled and sign-in behaviour. */}
       <section id="validate" className="cm-console cm-section" data-reveal="rise">
         <CineHead icon="verdict">Run it before you commit</CineHead>
-        <p className="cm-console-sub">Free, on your own account, as many times as you want.</p>
+        <p className="cm-console-sub">On your own account, as many times as you want.</p>
         <ValidateButton slug={idea.slug} cinema />
         <Link to="/browse" className="cm-trace-link cm-console-browse">
           Browse more blueprints

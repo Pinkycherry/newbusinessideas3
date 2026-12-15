@@ -132,7 +132,7 @@ export const pmf: TopicPage = {
         { title: "Spoken English batch, Varanasi", body: "Students brought their cousins without being asked. That pull was the signal to start a second batch, not more pamphlets." },
         { title: "Home cleaning service, Gurugram", body: "Bookings dropped whenever ads stopped. The founder went back to fix trust (verified staff, fixed timings) before spending more on ads." },
         { title: "Tiffin service, Pune", body: "Plans for IT office workers renewed every month; plans for students did not. She raised the price for office plans and stopped student discounts." },
-        { title: "Billing app for kirana shops, Surat", body: "Shops used it daily during the free trial but few paid. Interviews showed they wanted a Gujarati interface and offline mode; after adding both, paid plans grew." },
+        { title: "Billing app for kirana shops, Surat", body: "Shops used it daily during the no-charge trial but few paid. Interviews showed they wanted a Gujarati interface and offline mode; after adding both, paid plans grew." },
         { title: "Organic vegetables, a village near Mysuru", body: "Weekly boxes to two apartment societies in the city renewed without reminders; one-off sales at a market did not. The farmer group focused on the societies." },
       ],
     },
@@ -179,7 +179,7 @@ export const pmf: TopicPage = {
         { label: "How to build an MVP with low investment", href: "/how-to-build-an-mvp-with-low-investment-in-india" },
       ],
     },
-    { ...CTA, heading: "Measure the pull before you push harder.", body: "Count last month's repeat buyers tonight. Then check the one risk that could stop your growth, free." },
+    { ...CTA, heading: "Measure the pull before you push harder.", body: "Count last month's repeat buyers tonight. Then check the one risk that could stop your growth." },
     {
       type: "rich",
       heading: "What to do this week",

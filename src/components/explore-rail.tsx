@@ -44,7 +44,7 @@ const REGISTRY: Record<ExploreDestination, Entry> = {
   },
   calculators: {
     to: "/calculator",
-    label: "Free startup calculators",
+    label: "Startup calculators",
     blurb: "Startup cost, break-even, runway — run your own numbers.",
     Icon: Calculator,
     tint: "--hl-coral",

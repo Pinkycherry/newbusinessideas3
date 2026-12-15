@@ -36,7 +36,7 @@ function ToolCard({ tool }: { tool: Tool }) {
   return <a className="td-tool" href={tool.url} target="_blank" rel="noopener noreferrer nofollow" aria-label={`Visit ${tool.name} (external site)`}>
     <span className="td-tool-top"><span className="td-logo"><Globe2 size={20} aria-hidden="true" /><img src={tool.logo} alt="" loading="lazy" width="32" height="32" onError={e => { e.currentTarget.style.display = "none"; }} /></span>
       <span className="td-tool-identity"><strong>{tool.name}</strong><small>{host}</small></span><ExternalLink size={15} className="td-external" aria-hidden="true" /></span>
-    <span className="td-tool-desc">{tool.description}</span><span className="td-tier">Free tier</span>
+    <span className="td-tool-desc">{tool.description}</span><span className="td-tier">No-cost tier</span>
   </a>;
 }
 function CategoryBlock({ category, query }: { category: Category; query: string }) {
@@ -74,7 +74,7 @@ export function ToolsDirectory({ hub, posts }: { hub: ListsHub; posts: BlogPostC
   }, [query]);
   const categories = externalData.categories;
   const faq = [
-    { q: "Where do these external tools go?", a: "The tool cards open their providers' sites in a new tab. Their features, free tiers and availability can change, so check the provider before relying on one." },
+    { q: "Where do these external tools go?", a: "The tool cards open their providers' sites in a new tab. Their features, no-cost tiers and availability can change, so check the provider before relying on one." },
     { q: "Which tools are part of businessidea.io?", a: "Our business calculators are linked in their own section. The external directory cards belong to their respective providers." },
     { q: "How should I choose a tool?", a: "Start with the decision you need to make. Read the relevant idea list or guide, then choose a tool that helps test that question." },
   ];

@@ -66,7 +66,7 @@ const questionFor = (index: number, idea: ListIdea) => {
     "Why would they switch from loose snacks or a familiar packaged brand?",
     "Who pays for a pack, and what does a genuine reorder look like?",
     "Would a neighbourhood introduction or a shop counter produce the first paid orders?",
-    "Which paid reorders happen without a reminder or a free sample?",
+    "Which paid reorders happen without a reminder or a complimentary sample?",
     "What do ingredients, packaging, delivery and unsold stock cost in the actual neighbourhood?",
     "Who can make, pack and deliver consistently without losing freshness?",
   ] : /lunch|dabba|tiffin|meal/.test(title) ? [

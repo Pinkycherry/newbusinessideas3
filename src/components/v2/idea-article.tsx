@@ -198,7 +198,7 @@ export function IdeaArticle({ data }: { data: IdeaArticleData }) {
 
         <section id="idea-validate" className="scroll-mt-28" data-stagger>
           <h2 className="font-display text-2xl font-semibold text-slate-900 sm:text-3xl">{copy.validate}</h2>
-          <p className="mt-2 text-slate-600">Add your town, budget and time. The checks run in an AI tool you already use, so it costs you nothing.</p>
+          <p className="mt-2 text-slate-600">Add your town, budget and time. The checks run in an AI tool you already use, on your own account. Included with Full Access and Lifetime Access.</p>
           <div className="mt-5"><ValidateButton slug={data.slug} /></div>
         </section>
 

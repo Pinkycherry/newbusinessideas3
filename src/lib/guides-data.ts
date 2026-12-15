@@ -53,7 +53,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 1148,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "b2b cold email lead generation",
       "outbound sales strategy",
@@ -77,7 +77,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 1009,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "b2b saas churn reduction",
       "customer retention rate",
@@ -101,7 +101,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 1056,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "business idea validation framework",
       "customer discovery interviews",
@@ -125,7 +125,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 733,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "calculating customer lifetime value",
       "saas unit economics",
@@ -149,7 +149,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 716,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "competitor analysis framework",
       "startup competitive advantage",
@@ -173,7 +173,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 1061,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "early stage startup hiring",
       "founding team recruitment",
@@ -192,12 +192,12 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     slug: "freemium-to-paid-conversion",
     title: "Freemium to Paid Conversion: Strategies that Actually Work",
     description:
-      "A massive free user base is a liability unless you can convert them. Freemium models only work when the friction between the free tier and the paid tier is perfectly calibrated. You must gate the exact features that drive professional value while leaving enough core functionality to hook the user.",
+      "A massive non-paying user base is a liability unless you can convert them. Freemium models only work when the friction between the no-cost tier and the paid tier is perfectly calibrated. You must gate the exact features that drive professional value while leaving enough core functionality to hook the user.",
     category: "Launch & Ops",
     wordCount: 716,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "freemium to paid conversion",
       "product qualified leads",
@@ -206,10 +206,10 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     ],
     rawMarkdown: extractBody(guide6),
     keyTakeaways: [
-      "Gate the features that drive professional value and keep enough free to hook the user.",
-      "Cut friction in sign-up and onboarding so free users reach value faster.",
+      "Gate the features that drive professional value and keep enough at no cost to hook the user.",
+      "Cut friction in sign-up and onboarding so no-cost users reach value faster.",
       "Spot product-qualified leads from real usage and approach them at the right moment.",
-      "Watch upgrade friction and retention cohorts to see where free users stall.",
+      "Watch upgrade friction and retention cohorts to see where no-cost users stall.",
     ],
   },
   {
@@ -221,7 +221,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 737,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "go to market strategy b2b",
       "ideal customer profile",
@@ -245,7 +245,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 718,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "inbound marketing bootstrapped startups",
       "content marketing strategy",
@@ -269,7 +269,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 757,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "minimum viable product development",
       "lean startup principles",
@@ -293,7 +293,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 1015,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "pre-launch checklist for startups",
       "startup launch preparation",
@@ -317,7 +317,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 698,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "product led growth onboarding",
       "time to value",
@@ -341,7 +341,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 737,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "product market fit metrics",
       "sean ellis test",
@@ -365,7 +365,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 775,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "micro saas pricing models",
       "value based pricing",
@@ -376,7 +376,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     keyTakeaways: [
       "Price on the value of the problem you solve, not on the hours you spent building.",
       "Compare tiered subscription plans and pick the structure that fits your customer.",
-      "Weigh freemium against a free trial for your product.",
+      "Weigh freemium against a no-charge trial for your product.",
       "Revisit pricing as you learn what customers will actually pay.",
     ],
   },
@@ -389,7 +389,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 740,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "startup cash flow management",
       "startup runway calculation",
@@ -413,7 +413,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 1270,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "startup equity split guide",
       "co-founder vesting schedules",
@@ -437,7 +437,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 710,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "startup metrics dashboard",
       "core startup kpis",
@@ -461,7 +461,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 1109,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "tam sam som market sizing",
       "total addressable market",
@@ -485,7 +485,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 715,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "user retention strategies saas",
       "customer success management",
@@ -509,7 +509,7 @@ export const STARTUP_GUIDES: StartupGuideMeta[] = [
     wordCount: 663,
     readTime: "5 min read",
     publishedDate: "2026-09-14",
-    author: "Kartik Ramaswamy",
+    author: "Siva Charan V",
     keywords: [
       "zero investment business models",
       "bootstrapped business ideas",

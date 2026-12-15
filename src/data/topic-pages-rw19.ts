@@ -102,7 +102,7 @@ export const validateFood: TopicPage = {
           { title: "Count repeat orders for four weeks", body: "Regulars matter more than first-week excitement. See [product-market fit](/how-to-know-if-your-business-has-product-market-fit-in-india)." },
           { title: "Check the numbers on one order", body: "Profit after every cost, including any app fees. Fill the sheet below and see [unit economics](/unit-economics-india)." },
           { title: "Test one delivery app only after direct orders work", body: "List on one app with a small menu and compare profit per order with your direct WhatsApp orders." },
-          { title: "Register before you grow", body: "Upgrade FSSAI as you grow; register on Udyam (free); check GST when your turnover or way of selling needs it." },
+          { title: "Register before you grow", body: "Upgrade FSSAI as you grow; register on Udyam (no fee); check GST when your turnover or way of selling needs it." },
         ] },
         { kind: "h3", text: "Worked rupee example: cost per plate for a lunch tiffin" },
         { kind: "table", columns: ["Line", "How to work it out", "Your figure"], rows: [
@@ -193,7 +193,7 @@ export const validateFood: TopicPage = {
         { label: "Business numbers to track", href: "/business-numbers-every-small-business-in-india-should-track" },
       ],
     },
-    { ...CTA, heading: "Cook for ten paying strangers before you rent a kitchen.", body: "Run the free risk check for your food idea, then take your first pre-orders this week.", button: { label: "Check my food idea", href: "/business-idea-risk-check" } },
+    { ...CTA, heading: "Cook for ten paying strangers before you rent a kitchen.", body: "Run the risk check for your food idea, then take your first pre-orders this week.", button: { label: "Check my food idea", href: "/business-idea-risk-check" } },
     {
       type: "takeaways",
       heading: "Rules worth knowing",
@@ -201,7 +201,7 @@ export const validateFood: TopicPage = {
       items: [
         "Every food business operator needs **FSSAI registration or a licence**; which one depends on the size of the business. [Validate: current FSSAI turnover bands and fees]",
         "**Packaged food** must carry a label with the FSSAI number, ingredients, date of manufacture, best-before and other details under FSSAI labelling rules.",
-        "**Udyam registration** is free and helps with MSME schemes and loans.",
+        "**Udyam registration** costs nothing and helps with MSME schemes and loans.",
         "**GST** depends on your turnover and how you sell; restaurant, delivery-app and packaged food rules differ, so check the GST portal or ask a CA.",
         "**Street food** stalls need permission from the local body; many cities follow the street vendors' law with vending zones and certificates.",
       ],

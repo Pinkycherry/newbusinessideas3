@@ -25,7 +25,7 @@ const workflow = [
 const faq = [
   { q: "How many interviews do I need?", a: "There is no number that proves demand. Start with people who recently made the relevant decision, include those who chose another option, and compare the reasons. Test the emerging pattern with actual behaviour before spending heavily." },
   { q: "What makes a useful interview question?", a: "It asks about a specific event and leaves the answer open. ‘Tell me about the last time you bought lunch near work’ invites a story; ‘Would you buy my lunch subscription?’ asks for a prediction." },
-  { q: "Can I interview friends?", a: "A friend can help you practise asking clearly. For evidence about a purchase, also speak to people who recently faced that decision and can disagree freely. Explain that honest criticism is useful." },
+  { q: "Can I interview friends?", a: "A friend can help you practise asking clearly. For evidence about a purchase, also speak to people who recently faced that decision and can disagree openly. Explain that honest criticism is useful." },
   { q: "Should I record the call?", a: "Ask permission first. If the person declines, take notes without recording. Keep any personal details private and do not publish a quote without permission." },
   { q: "When can I show my idea?", a: "After hearing their account of the existing problem and choice. Showing your offer early may shift the conversation from their experience to a polite review of your pitch." },
   { q: "What if the buyer and user are different people?", a: "Interview both about their part of the decision. A parent can explain choosing and paying for tuition; a child can explain what happens during class. Do not combine those answers into one invented person." },

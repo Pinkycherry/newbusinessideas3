@@ -62,7 +62,7 @@ export const Route = createFileRoute("/validate/$industrySlug")({
     const name = subject(loaderData.categoryName);
     const n = loaderData.ideas.length;
     const title = `How to validate a ${name} business idea | BusinessIdea.io`;
-    const desc = `Validate a ${name} idea before you spend on it. Work through ${n} researched ${name} blueprints — who pays, how the money moves, what hurts in year one — free.`;
+    const desc = `Validate a ${name} idea before you spend on it. Work through ${n} researched ${name} blueprints — who pays, how the money moves, what hurts in year one — at the lowest price.`;
     return {
       meta: [
         { title },
@@ -184,7 +184,7 @@ function ValidateIndustryPage() {
             You do not need a subscription to find out whether a {name.toLowerCase()} idea is worth
             your time. Below are {data.ideas.length} researched {name.toLowerCase()} blueprints —
             each one already answers who pays, how the money moves, and what will hurt in year one.
-            Read them for free, then validate your own version as many times as you want.
+            Read them, then validate your own version as many times as you want.
           </p>
 
           {/* Live figures, not claims. */}
@@ -199,7 +199,7 @@ function ValidateIndustryPage() {
             </div>
             <div className="glass rounded-2xl p-4">
               <dt className="t-meta">Cost to read all of it</dt>
-              <dd className="mt-1 text-2xl font-semibold text-hl-green">Free</dd>
+              <dd className="mt-1 text-2xl font-semibold text-hl-green">One pass</dd>
             </div>
           </dl>
           {topScore !== null && (

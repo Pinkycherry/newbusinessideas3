@@ -51,18 +51,18 @@ const IMAGES: Record<string, GuideImage> = {
       "Early stage startup hiring: finding founding engineers with high agency and an ownership mindset, and aligning incentives from the first hire.",
   },
   "freemium-to-paid-conversion": {
-    src: `${DIR}/freemium-to-paid-conversion-strategies-free-plan-pro-plan-upgrade-saas.webp`,
+    src: `${DIR}/freemium-to-paid-conversion-strategies-basic-plan-pro-plan-upgrade-saas.webp`,
     width: 1003,
     height: 565,
-    alt: "Freemium to paid conversion strategies: free plan to pro upgrade",
+    alt: "Freemium to paid conversion strategies: no-cost plan to pro upgrade",
     focus: "freemium to paid conversion",
-    keywords: ["free plan", "pro plan", "upgrade strategies"],
+    keywords: ["no-cost plan", "pro plan", "upgrade strategies"],
     longTail: [
       "how to increase freemium to paid conversion rate",
-      "strategies for converting free SaaS users to paid customers",
+      "strategies for converting non-paying SaaS users to paid customers",
     ],
     description:
-      "Freemium to paid conversion: how to gate the features that drive professional value, keep enough free to hook users and turn them into paying customers.",
+      "Freemium to paid conversion: how to gate the features that drive professional value, keep enough open to hook users and turn them into paying customers.",
   },
   "go-to-market-strategy-b2b": {
     src: `${DIR}/go-to-market-strategy-for-b2b-startups-target-customers-pricing-sales-distribution.webp`,
