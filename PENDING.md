@@ -36,6 +36,9 @@ Owner: **You** = needs the founder (an account, a decision, a click).
 | 51 | Cloudflare Workers Paid ($5 a month): free plan errors (1102) on uncached renders were seen again on 2026-12-14 (/contact 503 once in four). | **You** decide |
 | 52 | Make the GitHub repository private; keep the Cloudflare GitHub app's access so deploys continue. | **You** |
 | 53 | ethicalfounder.in copy: "Pricing and GST Details" uses "lifetime database access Rs 99" as an example, and "Service Purchase Terms" says checkout needs a full address; both should match the BusinessIdea.io passes.. Also the sales page badge and site text say "world's lowest price" / "the lowest price"; founder to decide the wording (15 Dec: "reasonable price" is the direction). | Claude, with approval |
+| 54 | Two devices per account (founder, 15 Dec): one phone plus one laptop, desktop or tablet per email login. Needs a device/session register in Supabase and a check at sign-in; parked until the founder says go (after #44/#45). | Claude |
+| 55 | Keep how Validate works secret (founder, 15 Dec, strict): the sales page no longer explains it, but businessidea.io still does in `src/lib/bi-plans.ts` plan lines ("continue the comparison with AI"), the /pricing FAQ "What is the Validate button?" and similar copy. Rewrite to say what it gives, never how it works. | Claude |
+| 56 | Lifetime promises now printed on the sales page (founder, 15 Dec): personalised weekly update email, tutorials and videos by email, new tools from Q1 2027, Secret Library bonus launching January 2027 (Lifetime only). Each needs building before its date; also add the support phone number to the sales page when the founder sends it. | Claude, with you |
 
 ## P1 — visible on the site, or blocks AdSense
 
