@@ -1,5 +1,14 @@
 /**
- * Pre-launch private mode (founder, 15 Dec 2026): the whole site is locked until launch.
+ * Members-only mode (founder, 16 Dec 2026 18:22 IST, PENDING #45): only people with an active
+ * pass reach the library. Anyone else gets the landing page (/join), the login page and the
+ * policy pages; every other page sends them to /join (home) or /login (deep links).
+ *
+ * A member is recognised by the HttpOnly cookie `bi_member`: the Supabase access token of their
+ * login, handed over by the browser after sign-in (POST /__member, see src/lib/member-sync.ts).
+ * The server asks the database `my_access()` with that token, so an expired, forged or unpaid
+ * login never opens a page. The founder's old Vault login cookie (`bi_gate`) still works too.
+ *
+ * Earlier: pre-launch private mode (founder, 15 Dec 2026): the whole site was locked until launch.
  *
  * A visitor without the founder's login sees every page behind a dark, blurred veil with a
  * login card, and no page script runs. The user ID and password are never in this repository:
@@ -10,9 +19,29 @@
  * Switched OFF on 15 Dec 2026 22:55 IST by the founder so footage of the site can be recorded for
  * the videos (PENDING #45). Set it back to true to lock the site again; the Vault login still works.
  */
-export const SITE_GATE_ON = false;
+export const SITE_GATE_ON = true;
 
 export const GATE_COOKIE = "bi_gate";
+export const MEMBER_COOKIE = "bi_member";
+const MEMBER_COOKIE_DAYS = 30;
+
+/** Pages anyone (and Google) can open while the site is members-only (founder, 16 Dec 2026). */
+const OPEN_PAGES = new Set([
+  "/join",
+  "/login",
+  "/sign-in",
+  "/account",
+  "/pricing",
+  "/privacy",
+  "/terms",
+  "/refund-policy",
+  "/cookie-policy",
+  "/disclaimer",
+  "/gdpr",
+  "/contact",
+  "/about",
+  "/founders",
+]);
 const GATE_ERR_COOKIE = "bi_gate_err";
 const SESSION_DAYS = 30;
 
@@ -23,7 +52,11 @@ const DB_KEY = "sb_publishable_jjA0oFdaqraLaCTY_AqUIw_hKOVV8mD";
 /** Paths that stay reachable while the site is locked: machine files and the gate itself. */
 export function gateExempt(pathname: string): boolean {
   if (!SITE_GATE_ON) return true;
-  if (pathname.startsWith("/__gate")) return true;
+  if (pathname.startsWith("/__gate") || pathname.startsWith("/__member")) return true;
+  const page = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (OPEN_PAGES.has(page)) return true;
+  // Files (scripts, styles, images, fonts) are not pages; only HTML pages are members-only.
+  if (/\.[a-z0-9]{1,8}$/i.test(pathname) && !/\.html?$/i.test(pathname)) return true;
   if (pathname.startsWith("/_serverFn") || pathname.startsWith("/api/")) return true;
   if (/^\/(robots\.txt|llms\.txt|ads\.txt|version\.json|manifest\.webmanifest|site\.webmanifest)$/.test(pathname)) return true;
   if (/^\/sitemap[^/]*\.xml$/.test(pathname)) return true;
@@ -39,12 +72,12 @@ function readCookie(request: Request, name: string): string {
   return "";
 }
 
-async function rpc(name: string, args: Record<string, unknown>): Promise<unknown> {
+async function rpc(name: string, args: Record<string, unknown>, bearer = DB_KEY): Promise<unknown> {
   const response = await fetch(`${DB_URL}/rest/v1/rpc/${name}`, {
     method: "POST",
     headers: {
       apikey: DB_KEY,
-      Authorization: `Bearer ${DB_KEY}`,
+      Authorization: `Bearer ${bearer}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify(args),
@@ -58,6 +91,85 @@ async function rpc(name: string, args: Record<string, unknown>): Promise<unknown
 const known = new Map<string, number>();
 
 export async function isUnlocked(request: Request): Promise<boolean> {
+  if (await memberUnlocked(readCookie(request, MEMBER_COOKIE))) return true;
+  return founderUnlocked(request);
+}
+
+/** Seconds since 1970 when a Supabase access token expires, or 0 if it is not one. */
+function tokenExpiry(token: string): number {
+  const parts = token.split(".");
+  if (parts.length !== 3 || token.length > 4096) return 0;
+  try {
+    const json = atob(parts[1]!.replace(/-/g, "+").replace(/_/g, "/"));
+    const exp = (JSON.parse(json) as { exp?: unknown }).exp;
+    return typeof exp === "number" ? exp : 0;
+  } catch {
+    return 0;
+  }
+}
+
+type Tier = "browse" | "full" | "lifetime";
+
+/** The member's active pass, asked of the database with their own login token; null = none. */
+async function memberTier(token: string): Promise<Tier | null> {
+  const exp = tokenExpiry(token);
+  if (!exp || exp * 1000 <= Date.now()) return null;
+  try {
+    const data = await rpc("my_access", {}, token);
+    const row = (Array.isArray(data) ? data[0] : data) as Record<string, unknown> | undefined;
+    const tier = row?.["tier"];
+    return tier === "browse" || tier === "full" || tier === "lifetime" ? tier : null;
+  } catch {
+    return null;
+  }
+}
+
+const knownMembers = new Map<string, number>();
+
+async function memberUnlocked(token: string): Promise<boolean> {
+  if (!token) return false;
+  const exp = tokenExpiry(token) * 1000;
+  if (exp <= Date.now()) return false;
+  const until = knownMembers.get(token);
+  if (until && until > Date.now()) return true;
+  const ok = (await memberTier(token)) !== null;
+  if (ok) knownMembers.set(token, Math.min(exp, Date.now() + 5 * 60 * 1000));
+  if (knownMembers.size > 5000) knownMembers.clear();
+  return ok;
+}
+
+/** Where a visitor without an active pass is sent: home goes to the landing page, others log in. */
+export function lockedRedirect(url: URL): string {
+  if (url.pathname === "/" || url.pathname === "") return "/join";
+  return `/login?redirect=${encodeURIComponent((url.pathname + url.search).slice(0, 500))}`;
+}
+
+const memberCookie = (token: string, days: number) =>
+  `${MEMBER_COOKIE}=${token}; Max-Age=${days * 86400}; Path=/; HttpOnly; Secure; SameSite=Lax`;
+
+/** POST /__member {access_token}: remember a signed-in member. POST /__member/out: forget. */
+async function memberRoute(request: Request, pathname: string): Promise<Response> {
+  const json = (body: unknown, cookie?: string) => {
+    const headers = new Headers({ "content-type": "application/json", "cache-control": "no-store" });
+    if (cookie) headers.append("set-cookie", cookie);
+    return new Response(JSON.stringify(body), { status: 200, headers });
+  };
+  if (request.method !== "POST") return new Response(null, { status: 405 });
+  if (pathname === "/__member/out") return json({ ok: true }, memberCookie("", 0));
+  let token = "";
+  try {
+    const body = (await request.json()) as { access_token?: unknown };
+    token = typeof body.access_token === "string" ? body.access_token : "";
+  } catch {
+    // A broken body is simply no login.
+  }
+  const tier = token ? await memberTier(token) : null;
+  if (!tier) return json({ ok: false }, memberCookie("", 0));
+  knownMembers.set(token, Math.min(tokenExpiry(token) * 1000, Date.now() + 5 * 60 * 1000));
+  return json({ ok: true, tier }, memberCookie(token, MEMBER_COOKIE_DAYS));
+}
+
+async function founderUnlocked(request: Request): Promise<boolean> {
   const token = readCookie(request, GATE_COOKIE);
   if (!/^[a-f0-9]{64}$/.test(token)) return false;
   const until = known.get(token);
@@ -80,6 +192,7 @@ function safeNext(raw: unknown): string {
 /** POST /__gate (login) and GET /__gate/out (logout). */
 export async function gateRoute(request: Request): Promise<Response | null> {
   const url = new URL(request.url);
+  if (url.pathname === "/__member" || url.pathname === "/__member/out") return memberRoute(request, url.pathname);
   if (url.pathname === "/__gate/out") {
     const token = readCookie(request, GATE_COOKIE);
     if (token) await rpc("bi_gate_logout", { p_token: token }).catch(() => undefined);

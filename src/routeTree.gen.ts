@@ -61,6 +61,7 @@ import { Route as HowToValidateABusinessIdeaInIndiaRouteImport } from './routes/
 import { Route as HowToValidateAFoodBusinessIdeaInIndiaRouteImport } from './routes/how-to-validate-a-food-business-idea-in-india'
 import { Route as HowToValidateAnOnlineSellingBusinessIdeaInIndiaRouteImport } from './routes/how-to-validate-an-online-selling-business-idea-in-india'
 import { Route as HowToWriteABusinessPlanForABankLoanInIndiaRouteImport } from './routes/how-to-write-a-business-plan-for-a-bank-loan-in-india'
+import { Route as JoinRouteImport } from './routes/join'
 import { Route as LocalBusinessIdeasIndiaRouteImport } from './routes/local-business-ideas-india'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MarketResearchRouteImport } from './routes/market-research'
@@ -420,6 +421,11 @@ const HowToWriteABusinessPlanForABankLoanInIndiaRoute =
     path: '/how-to-write-a-business-plan-for-a-bank-loan-in-india',
     getParentRoute: () => rootRouteImport,
   } as any)
+const JoinRoute = JoinRouteImport.update({
+  id: '/join',
+  path: '/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LocalBusinessIdeasIndiaRoute = LocalBusinessIdeasIndiaRouteImport.update({
   id: '/local-business-ideas-india',
   path: '/local-business-ideas-india',
@@ -839,6 +845,7 @@ export interface FileRoutesByFullPath {
   '/how-to-validate-a-food-business-idea-in-india': typeof HowToValidateAFoodBusinessIdeaInIndiaRoute
   '/how-to-validate-an-online-selling-business-idea-in-india': typeof HowToValidateAnOnlineSellingBusinessIdeaInIndiaRoute
   '/how-to-write-a-business-plan-for-a-bank-loan-in-india': typeof HowToWriteABusinessPlanForABankLoanInIndiaRoute
+  '/join': typeof JoinRoute
   '/local-business-ideas-india': typeof LocalBusinessIdeasIndiaRoute
   '/login': typeof LoginRoute
   '/market-research': typeof MarketResearchRoute
@@ -963,6 +970,7 @@ export interface FileRoutesByTo {
   '/how-to-validate-a-food-business-idea-in-india': typeof HowToValidateAFoodBusinessIdeaInIndiaRoute
   '/how-to-validate-an-online-selling-business-idea-in-india': typeof HowToValidateAnOnlineSellingBusinessIdeaInIndiaRoute
   '/how-to-write-a-business-plan-for-a-bank-loan-in-india': typeof HowToWriteABusinessPlanForABankLoanInIndiaRoute
+  '/join': typeof JoinRoute
   '/local-business-ideas-india': typeof LocalBusinessIdeasIndiaRoute
   '/login': typeof LoginRoute
   '/market-research': typeof MarketResearchRoute
@@ -1087,6 +1095,7 @@ export interface FileRoutesById {
   '/how-to-validate-a-food-business-idea-in-india': typeof HowToValidateAFoodBusinessIdeaInIndiaRoute
   '/how-to-validate-an-online-selling-business-idea-in-india': typeof HowToValidateAnOnlineSellingBusinessIdeaInIndiaRoute
   '/how-to-write-a-business-plan-for-a-bank-loan-in-india': typeof HowToWriteABusinessPlanForABankLoanInIndiaRoute
+  '/join': typeof JoinRoute
   '/local-business-ideas-india': typeof LocalBusinessIdeasIndiaRoute
   '/login': typeof LoginRoute
   '/market-research': typeof MarketResearchRoute
@@ -1214,6 +1223,7 @@ export interface FileRouteTypes {
     | '/how-to-validate-a-food-business-idea-in-india'
     | '/how-to-validate-an-online-selling-business-idea-in-india'
     | '/how-to-write-a-business-plan-for-a-bank-loan-in-india'
+    | '/join'
     | '/local-business-ideas-india'
     | '/login'
     | '/market-research'
@@ -1338,6 +1348,7 @@ export interface FileRouteTypes {
     | '/how-to-validate-a-food-business-idea-in-india'
     | '/how-to-validate-an-online-selling-business-idea-in-india'
     | '/how-to-write-a-business-plan-for-a-bank-loan-in-india'
+    | '/join'
     | '/local-business-ideas-india'
     | '/login'
     | '/market-research'
@@ -1461,6 +1472,7 @@ export interface FileRouteTypes {
     | '/how-to-validate-a-food-business-idea-in-india'
     | '/how-to-validate-an-online-selling-business-idea-in-india'
     | '/how-to-write-a-business-plan-for-a-bank-loan-in-india'
+    | '/join'
     | '/local-business-ideas-india'
     | '/login'
     | '/market-research'
@@ -1587,6 +1599,7 @@ export interface RootRouteChildren {
   HowToValidateAFoodBusinessIdeaInIndiaRoute: typeof HowToValidateAFoodBusinessIdeaInIndiaRoute
   HowToValidateAnOnlineSellingBusinessIdeaInIndiaRoute: typeof HowToValidateAnOnlineSellingBusinessIdeaInIndiaRoute
   HowToWriteABusinessPlanForABankLoanInIndiaRoute: typeof HowToWriteABusinessPlanForABankLoanInIndiaRoute
+  JoinRoute: typeof JoinRoute
   LocalBusinessIdeasIndiaRoute: typeof LocalBusinessIdeasIndiaRoute
   LoginRoute: typeof LoginRoute
   MarketResearchRoute: typeof MarketResearchRoute
@@ -2016,6 +2029,13 @@ declare module '@tanstack/react-router' {
       path: '/how-to-write-a-business-plan-for-a-bank-loan-in-india'
       fullPath: '/how-to-write-a-business-plan-for-a-bank-loan-in-india'
       preLoaderRoute: typeof HowToWriteABusinessPlanForABankLoanInIndiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join': {
+      id: '/join'
+      path: '/join'
+      fullPath: '/join'
+      preLoaderRoute: typeof JoinRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/local-business-ideas-india': {
@@ -2656,6 +2676,7 @@ const rootRouteChildren: RootRouteChildren = {
     HowToValidateAnOnlineSellingBusinessIdeaInIndiaRoute,
   HowToWriteABusinessPlanForABankLoanInIndiaRoute:
     HowToWriteABusinessPlanForABankLoanInIndiaRoute,
+  JoinRoute: JoinRoute,
   LocalBusinessIdeasIndiaRoute: LocalBusinessIdeasIndiaRoute,
   LoginRoute: LoginRoute,
   MarketResearchRoute: MarketResearchRoute,

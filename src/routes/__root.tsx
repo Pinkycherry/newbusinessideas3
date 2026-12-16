@@ -23,6 +23,7 @@ import { getPageResources } from "../lib/resources.functions";
 import { JsonLd, organisationSchema } from "@/lib/schema";
 import { canonicalUrl, siteIndexable } from "../lib/site-config";
 import { SiteInteractions } from "@/components/v2/site-interactions";
+import { startMemberSync } from "@/lib/member-sync";
 
 /**
  * The 404 and error screens render outside every route's SiteShell, so they
@@ -291,6 +292,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // Members-only mode (16 Dec 2026): keeps the server's member cookie in step with the login.
+  useEffect(() => startMemberSync(), []);
 
   return (
     <QueryClientProvider client={queryClient}>

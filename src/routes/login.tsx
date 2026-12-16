@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 import { GlassShell } from "@/components/glass-shell";
 import { metaFor } from "@/components/glass-editorial";
@@ -7,6 +7,7 @@ import { V2PageHero } from "@/components/v2/page-sections";
 import { useAuth } from "@/hooks/use-auth";
 import { authClient } from "@/lib/auth-client";
 import { SUPPORT_EMAIL } from "@/lib/bi-plans";
+import { syncMember } from "@/lib/member-sync";
 import "@/components/glass-library.css";
 import "@/components/bi-paid.css";
 
@@ -23,18 +24,42 @@ function safeRedirect(): string {
   return to.startsWith("/") && !to.startsWith("//") ? to : "/account";
 }
 
+const NO_PASS = "This login has no active pass right now. Pick a pass to open the library.";
+
 function LoginPage() {
   const auth = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [membersOnly, setMembersOnly] = useState(false);
+  const [noPass, setNoPass] = useState(false);
+
+  useEffect(() => {
+    setMembersOnly(new URLSearchParams(window.location.search).has("redirect"));
+  }, []);
+
+  // Members-only mode (16 Dec 2026): someone already logged in who was sent here from a locked
+  // page (a renewed login, or a new browser tab) is let straight back in.
+  const sessionToken = auth.status === "authenticated" ? auth.session.access_token : "";
+  useEffect(() => {
+    if (!sessionToken) return;
+    let cancelled = false;
+    void syncMember(sessionToken).then((ok) => {
+      if (cancelled) return;
+      if (ok && new URLSearchParams(window.location.search).has("redirect")) window.location.replace(safeRedirect());
+      if (!ok) setNoPass(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [sessionToken]);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     setBusy(true);
     setError("");
-    const { error: signInError } = await authClient.auth.signInWithPassword({
+    const { data, error: signInError } = await authClient.auth.signInWithPassword({
       email: email.trim().toLowerCase(),
       password,
     });
@@ -45,6 +70,12 @@ function LoginPage() {
           ? "That email and password do not match. Use the login ID and password from your email."
           : "Could not log in just now. Please try again in a minute.",
       );
+      return;
+    }
+    const token = data.session?.access_token ?? "";
+    if (!token || !(await syncMember(token))) {
+      setBusy(false);
+      setNoPass(true);
       return;
     }
     window.location.assign(safeRedirect());
@@ -63,11 +94,20 @@ function LoginPage() {
           <h1>
             Welcome <em>back</em>
           </h1>
-          <p>Use the login ID (your email) and the password we emailed you after payment.</p>
+          <p>
+            {membersOnly
+              ? "That page is for members. Log in with the login ID (your email) and the password we emailed you after payment."
+              : "Use the login ID (your email) and the password we emailed you after payment."}
+          </p>
         </V2PageHero>
         <div className="bi-paid">
           <div className="bi-wrap bi-grid2">
             <section className="bi-box">
+              {noPass ? (
+                <p className="bi-msg is-error">
+                  {NO_PASS} <a href="/join">See the passes</a>.
+                </p>
+              ) : null}
               {auth.status === "authenticated" ? (
                 <>
                   <p className="bi-meta">You are logged in as {auth.session.user.email}.</p>
@@ -109,7 +149,7 @@ function LoginPage() {
             <section className="bi-box bi-copy">
               <h2>No login yet?</h2>
               <p>
-                Logins are created when you buy a pass. <a href="/pricing">See the passes</a>.
+                Logins are created when you buy a pass. <a href="/join">See the passes</a>.
               </p>
               <h3>Forgot your password?</h3>
               <p>

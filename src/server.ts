@@ -3,8 +3,8 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { isBlockedAgent } from "./lib/ai-bots";
-import { REF_COOKIE, REF_COOKIE_DAYS, checkoutUrl, cleanRef, isPlanCode } from "./lib/bi-plans";
-import { CLEAR_GATE_ERROR, gateError, gateExempt, gateRoute, isUnlocked, lockHtml } from "./lib/site-gate";
+import { REF_COOKIE, REF_COOKIE_DAYS, checkoutUrl, cleanRef, directCheckoutUrl, isPlanCode } from "./lib/bi-plans";
+import { gateExempt, gateRoute, isUnlocked, lockedRedirect } from "./lib/site-gate";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -128,16 +128,17 @@ function paidAccessRoute(request: Request): Response | null {
     }
     return new Response(null, { status: 302, headers });
   }
-  const buy = /^\/buy\/([a-z]+)\/?$/.exec(url.pathname);
+  const buy = /^\/(buy|checkout)\/([a-z]+)\/?$/.exec(url.pathname);
   if (buy) {
-    const plan = buy[1]!;
+    const plan = buy[2]!;
     if (!isPlanCode(plan)) {
       return new Response(null, { status: 302, headers: { location: "/pricing", "cache-control": "no-store" } });
     }
     const ref = cleanRef(url.searchParams.get("ref")) || cleanRef(readCookie(request, REF_COOKIE));
     return new Response(null, {
       status: 302,
-      headers: { location: checkoutUrl(plan, ref), "cache-control": "no-store" },
+      // /checkout/<plan> (landing page, 16 Dec 2026) goes straight to the shop checkout.
+      headers: { location: buy[1] === "checkout" ? directCheckoutUrl(plan, ref) : checkoutUrl(plan, ref), "cache-control": "no-store" },
     });
   }
   return null;
@@ -159,18 +160,6 @@ async function getPage(request: Request, env: unknown, ctx: unknown): Promise<Re
   return normalizeCatastrophicSsrResponse(await handler.fetch(request, env, ctx));
 }
 
-/** A locked visitor gets any HTML page blurred behind the login card (src/lib/site-gate.ts). */
-async function lockResponse(response: Response, url: URL, error: boolean): Promise<Response> {
-  if (!isHtml(response)) return response;
-  const html = lockHtml(await response.text(), url.pathname + url.search, error);
-  const headers = new Headers(response.headers);
-  headers.delete("content-length");
-  headers.set("cache-control", "no-store");
-  headers.set("x-bbi-gate", "locked");
-  if (error) headers.append("set-cookie", CLEAR_GATE_ERROR);
-  return new Response(html, { status: response.status, headers });
-}
-
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     // Content protection: AI crawlers and site downloaders get a 403 (robots.txt stays readable).
@@ -185,33 +174,21 @@ export default {
     const gate = await gateRoute(request);
     if (gate) return gate;
     const url = new URL(request.url);
-    // Pre-launch private mode (15 Dec 2026): src/lib/site-gate.ts.
-    const locked = !gateExempt(url.pathname) && !(await isUnlocked(request));
+    // Members-only mode (16 Dec 2026): src/lib/site-gate.ts. No pass, no page: home goes to
+    // the landing page, any other page to the login page, before anything renders.
+    if (!gateExempt(url.pathname) && (request.method === "GET" || request.method === "HEAD") && !(await isUnlocked(request))) {
+      return new Response(null, {
+        status: 302,
+        headers: { location: lockedRedirect(url), "cache-control": "no-store", "x-bbi-gate": "members" },
+      });
+    }
     try {
-      if (locked && gateError(request)) {
-        const response = await getPage(request, env, ctx);
-        return await lockResponse(response, url, true);
-      }
       if (isCacheablePage(request)) {
         const cache = edgeCache();
-        if (locked) {
-          const lockedKey = cacheKey(request, "locked");
-          const lockedHit = cache ? await cache.match(lockedKey) : undefined;
-          if (lockedHit) return servedFromCache(lockedHit);
-        }
         const hit = cache ? await cache.match(cacheKey(request)) : undefined;
-        const page = hit ? servedFromCache(hit) : await renderAndMaybeCache(request, env, ctx);
-        if (!locked) return page;
-        const lockedPage = await lockResponse(page, url, false);
-        if (cache && lockedPage.status === 200 && isHtml(lockedPage)) {
-          const copy = new Response(lockedPage.clone().body, lockedPage);
-          copy.headers.set("cache-control", `public, max-age=${EDGE_TTL_SECONDS}`);
-          await cache.put(cacheKey(request, "locked"), copy).catch((error: unknown) => console.error("edge cache put", error));
-        }
-        return lockedPage;
+        return hit ? servedFromCache(hit) : await renderAndMaybeCache(request, env, ctx);
       }
-      const response = await getPage(request, env, ctx);
-      return locked ? await lockResponse(response, url, false) : response;
+      return await getPage(request, env, ctx);
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

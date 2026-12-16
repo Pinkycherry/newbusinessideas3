@@ -104,6 +104,17 @@ export function checkoutUrl(plan: PlanCode, ref: string): string {
   return url.toString();
 }
 
+/** WooCommerce product of each pass on ethicalfounder.in (checked 16 Dec 2026). */
+export const PRODUCT_IDS: Record<PlanCode, number> = { browse: 19894, full: 19895, lifetime: 19896 };
+
+/** Where /checkout/<plan> sends the buyer: the shop checkout with that pass already in the cart. */
+export function directCheckoutUrl(plan: PlanCode, ref: string): string {
+  const url = new URL("/checkout/", CHECKOUT_PAGE);
+  url.searchParams.set("add-to-cart", String(PRODUCT_IDS[plan]));
+  if (ref) url.searchParams.set("ref", ref);
+  return url.toString();
+}
+
 export type LivePrice = { price: number; regular_price: number; on_sale: boolean; sale_ends: string | null };
 
 /** Live prices from the products on ethicalfounder.in, or null if the feed is unreachable. */

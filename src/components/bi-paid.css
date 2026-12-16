@@ -90,3 +90,11 @@
   color: var(--bi-accent) !important; text-decoration: underline !important; font-weight: 600;
 }
 .bi-paid .bi-box p, .bi-paid .bi-box li, .bi-paid .bi-banner, .bi-paid .bi-meta { color: rgba(255, 255, 255, 0.86) !important; }
+
+/* Landing page /join (members-only mode, 16 Dec 2026). */
+.bi-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; padding: 0; }
+.bi-hero-cta .bi-btn { display: inline-block; }
+.bi-section-title { margin: 36px 0 16px; font-size: clamp(24px, 4vw, 32px); line-height: 1.2; scroll-margin-top: 90px; }
+.bi-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 12px; }
+.bi-answers h3 { margin: 0 0 8px; font-size: 18px; color: var(--bi-accent); }
+.bi-paid .bi-answers h3 { color: var(--bi-accent) !important; }
