@@ -9,6 +9,8 @@ import { useGlassMotion } from "@/components/home/use-glass-motion";
 import { OrbitMenu, type OrbitLink } from "@/components/home/scroll-story";
 import { useFounderWorkspace, removeShortlistIdea, clearShortlist, MAX_SHORTLIST } from "@/lib/founder-workspace";
 import "@/components/bi-paid.css";
+import { useAuth } from "@/hooks/use-auth";
+import { signOut } from "@/lib/auth-client";
 
 /**
  * Header and footer of the purchased page architecture, converted to React.
@@ -86,6 +88,27 @@ const MEGA = MENUS.map((m) => ({ label: m.label, Panel: () => <MegaPanel m={m} /
 /** Where each menu's "All ..." link goes: the hub of the connection lines in its panel. */
 const HUBS: Record<string, [string, string]> = { Ideas: ["All business ideas", "/browse"], Lists: ["All idea lists", "/lists"], Validate: ["Validate an idea", "/product"], Tools: ["All tools", "/tools"], Learn: ["All guides", "/startup-guides"] };
 type Wire = { i: number; w: number; hub: number; xs: number[] };
+
+/** Header account link (16 Dec 2026): the member's name and Log out when signed in, else Log in. */
+function AccountLink() {
+  const auth = useAuth();
+  if (auth.status !== "authenticated") return <a className="mm-login" href="/login">Log in</a>;
+  const meta = auth.session.user.user_metadata as Record<string, unknown> | undefined;
+  const full = String(meta?.["full_name"] ?? meta?.["name"] ?? "").trim();
+  const name = full ? full.split(/\s+/)[0]! : (auth.session.user.email ?? "Account").split("@")[0]!;
+  return (
+    <>
+      <a className="mm-login" href="/account" title={auth.session.user.email ?? ""}>Hi, {name}</a>
+      <button
+        type="button"
+        className="mm-login mm-logout"
+        onClick={() => void signOut().then(() => fetch("/__member/out", { method: "POST" })).finally(() => window.location.assign("/join"))}
+      >
+        Log out
+      </button>
+    </>
+  );
+}
 
 function Logo({ footer = false }: { footer?: boolean }) {
   return <a className={footer ? "mm-brand mm-brand-footer" : "mm-brand"} href="/" aria-label="businessidea.io home">
@@ -192,7 +215,7 @@ export function Header({ active: _active }: { active?: string | undefined }) {
           <a className="mm-search" href="/search" aria-label="Search"><Search size={19} aria-hidden="true" /></a>
         </div>
         <div className="mm-actions">
-          <a className="mm-login" href="/login">Log in</a>
+          <AccountLink />
           <a className="mm-report mm-cta" href="/browse">Browse ideas</a>
           <a className="mm-mobile-search" href="/search" aria-label="Search"><Search size={20} aria-hidden="true" /></a>
           <button className="mm-mobile-toggle" type="button" aria-label={mobile ? "Close navigation menu" : "Open navigation menu"}

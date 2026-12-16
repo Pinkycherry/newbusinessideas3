@@ -98,3 +98,4 @@
 .bi-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 12px; }
 .bi-answers h3 { margin: 0 0 8px; font-size: 18px; color: var(--bi-accent); }
 .bi-paid .bi-answers h3 { color: var(--bi-accent) !important; }
+.mm-logout { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
