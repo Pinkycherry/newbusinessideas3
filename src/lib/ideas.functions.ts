@@ -17,7 +17,7 @@ function client() {
   // BBI_DB_* = the new database (ubuavzcuwvvedojsrmux). IDEAVAULT_DB_* stays the live database
   // (jqzadwobnfypmytcbpkw) for the live FAQ, list and validate pages.
   const url = process.env["BBI_DB_URL"] || PUBLIC_URL;
-  const key = process.env["BBI_DB_ANON_KEY"] || PUBLIC_KEY;
+  const key = process.env["BBI_DB_SECRET_KEY"] || process.env["BBI_DB_ANON_KEY"] || PUBLIC_KEY;
   return createClient(url, key, {
     auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
     global: { fetch: cleanFetch },
