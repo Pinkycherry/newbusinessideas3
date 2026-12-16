@@ -19,29 +19,15 @@
  * Switched OFF on 15 Dec 2026 22:55 IST by the founder so footage of the site can be recorded for
  * the videos (PENDING #45). Set it back to true to lock the site again; the Vault login still works.
  */
+import { OPEN_PAGES } from "./open-pages";
+
 export const SITE_GATE_ON = true;
 
 export const GATE_COOKIE = "bi_gate";
 export const MEMBER_COOKIE = "bi_member";
 const MEMBER_COOKIE_DAYS = 30;
 
-/** Pages anyone (and Google) can open while the site is members-only (founder, 16 Dec 2026). */
-const OPEN_PAGES = new Set([
-  "/join",
-  "/login",
-  "/sign-in",
-  "/account",
-  "/pricing",
-  "/privacy",
-  "/terms",
-  "/refund-policy",
-  "/cookie-policy",
-  "/disclaimer",
-  "/gdpr",
-  "/contact",
-  "/about",
-  "/founders",
-]);
+
 const GATE_ERR_COOKIE = "bi_gate_err";
 const SESSION_DAYS = 30;
 
@@ -54,10 +40,10 @@ export function gateExempt(pathname: string): boolean {
   if (!SITE_GATE_ON) return true;
   if (pathname.startsWith("/__gate") || pathname.startsWith("/__member")) return true;
   const page = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  if (OPEN_PAGES.has(page)) return true;
+  if (page !== "/" && OPEN_PAGES.has(page)) return true;
   // Files (scripts, styles, images, fonts) are not pages; only HTML pages are members-only.
   if (/\.[a-z0-9]{1,8}$/i.test(pathname) && !/\.html?$/i.test(pathname)) return true;
-  if (pathname.startsWith("/_serverFn") || pathname.startsWith("/api/")) return true;
+  if (pathname.startsWith("/api/")) return true;
   if (/^\/(robots\.txt|llms\.txt|ads\.txt|version\.json|manifest\.webmanifest|site\.webmanifest)$/.test(pathname)) return true;
   if (/^\/sitemap[^/]*\.xml$/.test(pathname)) return true;
   return false;
@@ -137,6 +123,23 @@ async function memberUnlocked(token: string): Promise<boolean> {
   if (knownMembers.size > 5000) knownMembers.clear();
   return ok;
 }
+
+/**
+ * Anti-scraping (founder, 16 Dec 2026): every library page a member opens is counted in the
+ * database (bi_page_hit(), table bi_page_views). Too many pages too fast, or too many in a day,
+ * and the account is paused for a while. Fails open if the database cannot answer.
+ */
+export async function memberPageAllowed(request: Request): Promise<boolean> {
+  const token = readCookie(request, MEMBER_COOKIE);
+  if (!token || tokenExpiry(token) * 1000 <= Date.now()) return true;
+  try {
+    return (await rpc("bi_page_hit", {}, token)) !== false;
+  } catch {
+    return true;
+  }
+}
+
+export const SLOW_DOWN_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Slow down | BusinessIdea.io</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c0606;color:#fff;font-family:Poppins,system-ui,sans-serif;padding:24px}div{max-width:440px;text-align:center}h1{font-size:30px;margin:0 0 12px}p{color:rgba(255,255,255,.75);line-height:1.6}a{color:#ff4d4d}</style></head><body><div><h1>Too many pages, too fast.</h1><p>Your account opened far more pages than a person reads, so it is paused for a while. Please come back later. If you think this is a mistake, write to Admin@ethicalfounder.in.</p><p><a href="/account">Your account</a></p></div></body></html>`;
 
 /** Where a visitor without an active pass is sent: home goes to the landing page, others log in. */
 export function lockedRedirect(url: URL): string {

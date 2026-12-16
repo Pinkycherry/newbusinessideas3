@@ -99,3 +99,10 @@
 .bi-answers h3 { margin: 0 0 8px; font-size: 18px; color: var(--bi-accent); }
 .bi-paid .bi-answers h3 { color: var(--bi-accent) !important; }
 .mm-logout { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+
+/* Members-only pages (16 Dec 2026, src/components/member-shield.tsx): no selecting, no printing. */
+html.bi-protect body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html.bi-protect input, html.bi-protect textarea, html.bi-protect [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
+html.bi-protect img { -webkit-user-drag: none; }
+.bi-watermark { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; background-repeat: repeat; }
+@media print { html.bi-protect body { display: none !important; } }

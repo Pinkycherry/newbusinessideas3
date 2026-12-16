@@ -4,7 +4,7 @@ import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { isBlockedAgent } from "./lib/ai-bots";
 import { REF_COOKIE, REF_COOKIE_DAYS, checkoutUrl, cleanRef, directCheckoutUrl, isPlanCode } from "./lib/bi-plans";
-import { gateExempt, gateRoute, isUnlocked, lockedRedirect } from "./lib/site-gate";
+import { SLOW_DOWN_HTML, gateExempt, gateRoute, isUnlocked, lockedRedirect, memberPageAllowed } from "./lib/site-gate";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -176,11 +176,24 @@ export default {
     const url = new URL(request.url);
     // Members-only mode (16 Dec 2026): src/lib/site-gate.ts. No pass, no page: home goes to
     // the landing page, any other page to the login page, before anything renders.
-    if (!gateExempt(url.pathname) && (request.method === "GET" || request.method === "HEAD") && !(await isUnlocked(request))) {
-      return new Response(null, {
-        status: 302,
-        headers: { location: lockedRedirect(url), "cache-control": "no-store", "x-bbi-gate": "members" },
-      });
+    if (!gateExempt(url.pathname)) {
+      if (!(await isUnlocked(request))) {
+        // Data calls from the browser (server functions) are members-only too.
+        if (url.pathname.startsWith("/_serverFn")) {
+          return new Response("Members only.", { status: 403, headers: { "cache-control": "no-store" } });
+        }
+        if (request.method === "GET" || request.method === "HEAD") {
+          return new Response(null, {
+            status: 302,
+            headers: { location: lockedRedirect(url), "cache-control": "no-store", "x-bbi-gate": "members" },
+          });
+        }
+      } else if (request.method === "GET" && !url.pathname.startsWith("/_serverFn") && !(await memberPageAllowed(request))) {
+        return new Response(SLOW_DOWN_HTML, {
+          status: 429,
+          headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "retry-after": "1800" },
+        });
+      }
     }
     try {
       if (isCacheablePage(request)) {
