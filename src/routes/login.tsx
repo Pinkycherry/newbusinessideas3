@@ -6,10 +6,10 @@ import { metaFor } from "@/components/glass-editorial";
 import { V2PageHero } from "@/components/v2/page-sections";
 import { useAuth } from "@/hooks/use-auth";
 import { authClient } from "@/lib/auth-client";
-import { SUPPORT_EMAIL } from "@/lib/bi-plans";
 import { syncMember } from "@/lib/member-sync";
 import "@/components/glass-library.css";
 import "@/components/bi-paid.css";
+import { useSupportEmail } from "@/lib/live-contact";
 
 // Paid access (2026-12-15): log in with the email and password sent after payment.
 export const Route = createFileRoute("/login")({
@@ -27,6 +27,7 @@ function safeRedirect(): string {
 const NO_PASS = "This login has no active pass right now. Pick a pass to open the library.";
 
 function LoginPage() {
+  const supportEmail = useSupportEmail();
   const auth = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -153,7 +154,7 @@ function LoginPage() {
               </p>
               <h3>Forgot your password?</h3>
               <p>
-                Write to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> from the email you paid with, with
+                Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a> from the email you paid with, with
                 your order number, and we will send you a new password.
               </p>
             </section>

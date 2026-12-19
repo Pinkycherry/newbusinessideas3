@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { ContentPage, Section, metaFor } from "@/components/glass-editorial";
-import { SELLER_NAME, SELLER_REFUND_POLICY, SUPPORT_EMAIL } from "@/lib/bi-plans";
+import { SELLER_NAME, SELLER_REFUND_POLICY } from "@/lib/bi-plans";
+import { useSupportEmail } from "@/lib/live-contact";
 
 // Paid access (2026-12-15): passes are sold by Ethical Founder, whose refund policy applies.
 export const Route = createFileRoute("/refund-policy")({
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/refund-policy")({
 });
 
 function RefundPage() {
+  const supportEmail = useSupportEmail();
   return (
     <ContentPage
       tone="notice"
@@ -44,8 +46,8 @@ function RefundPage() {
       <Section heading="If your login did not arrive">
         <p>
           That is not a reason to lose your money. Check your spam folder, then write to{" "}
-          <a href={`mailto:${SUPPORT_EMAIL}`} className="mo-link font-semibold text-accent">
-            {SUPPORT_EMAIL}
+          <a href={`mailto:${supportEmail}`} className="mo-link font-semibold text-accent">
+            {supportEmail}
           </a>{" "}
           with your order number and we will send your login again.
         </p>
@@ -53,8 +55,8 @@ function RefundPage() {
       <Section heading="Questions">
         <p>
           Write to{" "}
-          <a href={`mailto:${SUPPORT_EMAIL}`} className="mo-link font-semibold text-accent">
-            {SUPPORT_EMAIL}
+          <a href={`mailto:${supportEmail}`} className="mo-link font-semibold text-accent">
+            {supportEmail}
           </a>
           . Our{" "}
           <Link to="/terms" className="mo-link font-semibold text-accent">

@@ -6,9 +6,9 @@ import { metaFor } from "@/components/glass-editorial";
 import { V2PageHero } from "@/components/v2/page-sections";
 import { useAuth } from "@/hooks/use-auth";
 import { authClient, signOut } from "@/lib/auth-client";
-import { SUPPORT_EMAIL } from "@/lib/bi-plans";
 import "@/components/glass-library.css";
 import "@/components/bi-paid.css";
+import { usePartnersEmail } from "@/lib/live-contact";
 
 /*
  * Partner dashboard (19 Dec 2026). A partner logs in with the login sent when the owner added
@@ -50,6 +50,7 @@ const STATUS: Record<string, string> = {
 };
 
 function PartnerPage() {
+  const partnersEmail = usePartnersEmail();
   const auth = useAuth();
   const [data, setData] = useState<Partner | null | undefined>(undefined);
   const [email, setEmail] = useState("");
@@ -119,20 +120,20 @@ function PartnerPage() {
                     {busy ? "Logging in…" : "Log in"}
                   </button>
                 </form>
-                <p className="bi-meta">Your login was emailed when you joined. Lost it? Write to {SUPPORT_EMAIL}.</p>
+                <p className="bi-meta">Your login was emailed when you joined. Lost it? Write to {partnersEmail}.</p>
               </section>
             ) : null}
 
             {signedIn && data === null ? (
               <p className="bi-banner">
-                This login is not a partner account. Write to {SUPPORT_EMAIL} if you joined as a partner.
+                This login is not a partner account. Write to {partnersEmail} if you joined as a partner.
               </p>
             ) : null}
 
             {signedIn && data ? (
               <>
                 {data.status !== "approved" ? (
-                  <p className="bi-banner">Your partner account is paused. Write to {SUPPORT_EMAIL}.</p>
+                  <p className="bi-banner">Your partner account is paused. Write to {partnersEmail}.</p>
                 ) : null}
                 <div className="bi-grid2">
                   <section className="bi-box bi-copy">

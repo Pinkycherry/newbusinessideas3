@@ -8,7 +8,6 @@ import {
   PLANS,
   SELLER_NAME,
   SELLER_REFUND_POLICY,
-  SUPPORT_EMAIL,
   cleanRef,
   fetchLivePrices,
   formatRupees,
@@ -17,6 +16,7 @@ import {
 } from "@/lib/bi-plans";
 import "@/components/glass-library.css";
 import "@/components/bi-paid.css";
+import { useSupportEmail } from "@/lib/live-contact";
 
 // Members-only mode (founder, 16 Dec 2026): the landing page every visitor without a pass sees.
 // Home sends them here (src/lib/site-gate.ts). No idea counts, no tool names, and never how
@@ -44,6 +44,7 @@ const ANSWERS = [
 ];
 
 function JoinPage() {
+  const supportEmail = useSupportEmail();
   const [live, setLive] = useState<Partial<Record<PlanCode, LivePrice>> | null>(null);
   const [ref, setRef] = useState("");
 
@@ -145,7 +146,7 @@ function JoinPage() {
                 <h2>Need help?</h2>
                 <p>
                   Paid but no login in your inbox? Check spam first, then write to{" "}
-                  <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> with your order number.
+                  <a href={`mailto:${supportEmail}`}>{supportEmail}</a> with your order number.
                 </p>
                 <p>BusinessIdea.io is built by Siva Charan.</p>
               </section>

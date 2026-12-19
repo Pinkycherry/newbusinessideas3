@@ -9,7 +9,6 @@ import {
   PLANS,
   SELLER_NAME,
   SELLER_REFUND_POLICY,
-  SUPPORT_EMAIL,
   cleanRef,
   fetchLivePrices,
   formatRupees,
@@ -18,6 +17,7 @@ import {
 } from "@/lib/bi-plans";
 import "@/components/glass-library.css";
 import "@/components/bi-paid.css";
+import { useSupportEmail } from "@/lib/live-contact";
 
 // Paid access (2026-12-15): the three passes. Buy buttons go to /buy/<plan> (src/server.ts),
 // which sends the buyer to the BusinessIdea.io sales page on ethicalfounder.in.
@@ -33,6 +33,7 @@ export const Route = createFileRoute("/pricing")({
 const PLAN_NAMES: Record<PlanCode, string> = { browse: "Browse Pass", full: "Full Access", lifetime: "Lifetime Access" };
 
 function PricingPage() {
+  const supportEmail = useSupportEmail();
   const [live, setLive] = useState<Partial<Record<PlanCode, LivePrice>> | null>(null);
   const [ref, setRef] = useState("");
   const auth = useAuth();
@@ -151,7 +152,7 @@ function PricingPage() {
                 <h3>I paid but did not get my login.</h3>
                 <p>
                   Check your spam folder first. If it is not there, write to{" "}
-                  <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> with your order number.
+                  <a href={`mailto:${supportEmail}`}>{supportEmail}</a> with your order number.
                 </p>
               </section>
             </div>

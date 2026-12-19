@@ -50,7 +50,7 @@ th{color:var(--dim);font-weight:600}
 <body>
 <header><div class="in">
   <h1>BBI · Agent Pinky handoff</h1>
-  <p>The one page every agent reads first: Pinky 1, 2, 3, 4 (four Claude Code accounts), or any other agent the owner hands this file to. Read top to bottom, then start at <a href="#ongoing" style="color:#ff8a8d">In progress</a>. Last updated 19 Dec 2026, 12:50 IST by Pinky 1.</p>
+  <p>The one page every agent reads first: Pinky 1, 2, 3, 4 (four Claude Code accounts), or any other agent the owner hands this file to. Read top to bottom, then start at <a href="#ongoing" style="color:#ff8a8d">In progress</a>. Last updated 19 Dec 2026, 13:15 IST by Pinky 2.</p>
   <div class="now">
     <div><b>Status</b><span>Paid site live. Members-only lock on. Prices ₹199 / ₹299 / ₹399, partner 50%.</span></div>
     <div><b>Just finished</b><span>Partner dashboard /partner, one pricing page (/join → /pricing), 3D pass images, CMS Business column.</span></div>
@@ -182,6 +182,7 @@ th{color:var(--dim);font-weight:600}
 <tr><td><span class="tag done">done</span> One pricing page: home (no pass) and /join go to /pricing; ?ref= kept</td><td>src/server.ts, src/lib/site-gate.ts</td></tr>
 <tr><td><span class="tag done">done</span> Partner dashboard: link, coupon, clicks, orders, earnings, payouts</td><td><a href="https://businessidea.io/partner">businessidea.io/partner</a>; <a href="https://github.com/Pinkycherry/newbusinessideas3/blob/main/src/routes/partner.tsx">partner.tsx</a>; rpc <code>my_partner()</code></td></tr>
 <tr><td><span class="tag done">done</span> Adding a partner in the CMS creates their login, their 10% shop coupon (code = partner code) and emails them</td><td>edge function <code>desk</code> → shop route <code>/ef-bi/v1/partner-signed</code> (snippet 39)</td></tr>
+<tr><td><span class="tag done">done</span> Official emails switch: owner, support and partners email set once in the CMS; site shows support/partners live (no deploy)</td><td>CMS card "Official emails" in <a href="https://github.com/Pinkycherry/cherrry-cms/blob/main/desk.html">desk.html</a>; edge function <code>desk</code> action <code>emails_save</code> (<a href="https://github.com/Pinkycherry/cherrry-cms/blob/main/supabase/functions/desk/index.ts">source</a>); <code>bi_settings</code> email columns; rpc <code>bi_contact()</code>; site hook <a href="https://github.com/Pinkycherry/newbusinessideas3/blob/main/src/lib/live-contact.ts">live-contact.ts</a>. Shop side (snippet 39 reply-to) still to do.</td></tr>
 </tbody></table>
 </section>
 
