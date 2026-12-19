@@ -4,7 +4,7 @@ import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { isBlockedAgent } from "./lib/ai-bots";
 import { CHECKOUT_PAGE, REF_COOKIE, REF_COOKIE_DAYS, SETTINGS_FEED, checkoutUrl, cleanRef, directCheckoutUrl, isPlanCode } from "./lib/bi-plans";
-import { SLOW_DOWN_HTML, gateExempt, gateRoute, isUnlocked, lockedRedirect, memberPageAllowed } from "./lib/site-gate";
+import { SITE_GATE_ON, SLOW_DOWN_HTML, gateExempt, gateRoute, isUnlocked, lockedRedirect, memberPageAllowed } from "./lib/site-gate";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -263,6 +263,14 @@ export default {
       return new Response("Automated copying of businessidea.io is not allowed.", {
         status: 403,
         headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
+      });
+    }
+    // In-app navigation check (19 Dec 2026): the browser asks this before showing a members-only
+    // page it opened without a full page load (header menu, links). Same rule as the page lock.
+    if (new URL(request.url).pathname === "/__member/check") {
+      const ok = !SITE_GATE_ON || owner || (await isUnlocked(request));
+      return new Response(JSON.stringify({ ok }), {
+        headers: { "content-type": "application/json", "cache-control": "no-store" },
       });
     }
     // One page for the passes (founder, 19 Dec 2026): /join now lives on /pricing.
