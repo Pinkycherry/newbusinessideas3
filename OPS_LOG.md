@@ -9,6 +9,7 @@ One line per change: `- YYYY-MM-DD · where · what · who`. Add yours at the to
 in the same session you made the change. `scripts/session-brief.mjs` prints the
 latest eight lines at the start of every session.
 
+- 2026-12-19 14:45 IST · Supabase ubuavzcuwvvedojsrmux · Owner test partner "Founder Test" (spandhana1212@gmail.com, approved, code FOUNDERTEST, no shop coupon yet) linked to that login; one test click on /r/FOUNDERTEST · Pinky 1 assistant
 - 2026-12-19 14:40 IST · Supabase ubuavzcuwvvedojsrmux · Migration bi_partner_apply_001: public rpc bi_partner_apply() (pending partners row, 30/hour cap, one per email); edge function desk v5: approving a pending partner now creates code, login, shop coupon and welcome email (shared provision helper) · Pinky 1 assistant
 - 2026-12-19 13:15 IST · Supabase ubuavzcuwvvedojsrmux · Migration bi_settings_official_emails_001: owner_email, support_email, partners_email on bi_settings (all admin@ethicalfounder.in) and public rpc bi_contact() (support + partners only); edge function desk v4 adds owner-only action emails_save and passes support_email/reply_to to the shop partner route (source now in cherrry-cms supabase/functions/desk/index.ts) · Pinky 2
 - 2026-12-19 12:40 IST · ethicalfounder.in · Replaced the three pass product images with 4:5 (1080×1350) upright-card versions (media *-4x5-1.webp on products 19894/19895/19896); old square media 20050–20052 deleted.
