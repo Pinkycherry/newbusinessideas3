@@ -113,7 +113,23 @@ function readCookie(request: Request, name: string): string {
   return "";
 }
 
-function paidAccessRoute(request: Request): Response | null {
+/** Partner program (19 Dec 2026): one row in partner_clicks per /r/CODE visit; unknown codes are ignored. */
+async function logPartnerClick(request: Request, code: string): Promise<void> {
+  const country = (request as Request & { cf?: { country?: string } }).cf?.country ?? null;
+  const referrer = request.headers.get("referer");
+  await fetch("https://ubuavzcuwvvedojsrmux.supabase.co/rest/v1/rpc/bi_log_partner_click", {
+    method: "POST",
+    headers: {
+      apikey: "sb_publishable_jjA0oFdaqraLaCTY_AqUIw_hKOVV8mD",
+      Authorization: "Bearer sb_publishable_jjA0oFdaqraLaCTY_AqUIw_hKOVV8mD",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ p_code: code, p_country: country, p_referrer: referrer }),
+    signal: AbortSignal.timeout(1500),
+  }).catch((error: unknown) => console.error("partner click", error));
+}
+
+async function paidAccessRoute(request: Request): Promise<Response | null> {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
   const url = new URL(request.url);
   const partner = /^\/r\/([^/]+)\/?$/.exec(url.pathname);
@@ -121,6 +137,7 @@ function paidAccessRoute(request: Request): Response | null {
     const ref = cleanRef(decodeURIComponent(partner[1]!));
     const headers = new Headers({ location: "/pricing", "cache-control": "no-store" });
     if (ref) {
+      await logPartnerClick(request, ref);
       headers.append(
         "set-cookie",
         `${REF_COOKIE}=${ref}; Max-Age=${REF_COOKIE_DAYS * 86400}; Path=/; SameSite=Lax; Secure`,
@@ -169,7 +186,7 @@ export default {
         headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
       });
     }
-    const paid = paidAccessRoute(request);
+    const paid = await paidAccessRoute(request);
     if (paid) return paid;
     const gate = await gateRoute(request);
     if (gate) return gate;
