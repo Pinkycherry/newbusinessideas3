@@ -6,6 +6,7 @@ export const OPEN_PAGES = new Set([
   "/sign-in",
   "/account",
   "/pricing",
+  "/partner",
   "/privacy",
   "/terms",
   "/refund-policy",

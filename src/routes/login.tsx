@@ -105,7 +105,7 @@ function LoginPage() {
             <section className="bi-box">
               {noPass ? (
                 <p className="bi-msg is-error">
-                  {NO_PASS} <a href="/join">See the passes</a>.
+                  {NO_PASS} <a href="/pricing">See the passes</a>.
                 </p>
               ) : null}
               {auth.status === "authenticated" ? (
@@ -149,7 +149,7 @@ function LoginPage() {
             <section className="bi-box bi-copy">
               <h2>No login yet?</h2>
               <p>
-                Logins are created when you buy a pass. <a href="/join">See the passes</a>.
+                Logins are created when you buy a pass. <a href="/pricing">See the passes</a>.
               </p>
               <h3>Forgot your password?</h3>
               <p>

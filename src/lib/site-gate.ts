@@ -1,7 +1,7 @@
 /**
  * Members-only mode (founder, 16 Dec 2026 18:22 IST, PENDING #45): only people with an active
- * pass reach the library. Anyone else gets the landing page (/join), the login page and the
- * policy pages; every other page sends them to /join (home) or /login (deep links).
+ * pass reach the library. Anyone else gets the pricing page (/pricing), the login page and the
+ * policy pages; every other page sends them to /pricing (home) or /login (deep links).
  *
  * A member is recognised by the HttpOnly cookie `bi_member`: the Supabase access token of their
  * login, handed over by the browser after sign-in (POST /__member, see src/lib/member-sync.ts).
@@ -143,7 +143,7 @@ export const SLOW_DOWN_HTML = `<!doctype html><html lang="en"><head><meta charse
 
 /** Where a visitor without an active pass is sent: home goes to the landing page, others log in. */
 export function lockedRedirect(url: URL): string {
-  if (url.pathname === "/" || url.pathname === "") return "/join";
+  if (url.pathname === "/" || url.pathname === "") return "/pricing";
   return `/login?redirect=${encodeURIComponent((url.pathname + url.search).slice(0, 500))}`;
 }
 

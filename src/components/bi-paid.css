@@ -117,3 +117,16 @@ html.bi-protect img { -webkit-user-drag: none; }
   margin: 0 0 14px;
   object-fit: cover;
 }
+
+/* Partner dashboard (19 Dec 2026). */
+.pt-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 14px; }
+.pt-copy code { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; padding: 10px 12px; border: 1px solid var(--bi-rule); border-radius: 10px; font-size: 15px; }
+.pt-copy .bi-btn { width: auto; margin: 0; padding: 10px 16px; }
+.pt-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pt-nums div { border: 1px solid var(--bi-rule); border-radius: 12px; padding: 12px; }
+.pt-nums b { display: block; font-size: 26px; line-height: 1.15; }
+.pt-nums span { color: var(--bi-dim); font-size: 13px; }
+.pt-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pt-table th, .pt-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--bi-rule); }
+.pt-table th { color: var(--bi-dim); font-weight: 600; }
+.pt-link { background: none; border: 0; padding: 0; color: var(--bi-accent); text-decoration: underline; cursor: pointer; font: inherit; }

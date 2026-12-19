@@ -67,6 +67,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as MarketResearchRouteImport } from './routes/market-research'
 import { Route as OnlineBusinessIdeasIndiaRouteImport } from './routes/online-business-ideas-india'
 import { Route as OpenSourceRouteImport } from './routes/open-source'
+import { Route as PartnerRouteImport } from './routes/partner'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProductRouteImport } from './routes/product'
@@ -450,6 +451,11 @@ const OnlineBusinessIdeasIndiaRoute =
 const OpenSourceRoute = OpenSourceRouteImport.update({
   id: '/open-source',
   path: '/open-source',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnerRoute = PartnerRouteImport.update({
+  id: '/partner',
+  path: '/partner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -851,6 +857,7 @@ export interface FileRoutesByFullPath {
   '/market-research': typeof MarketResearchRoute
   '/online-business-ideas-india': typeof OnlineBusinessIdeasIndiaRoute
   '/open-source': typeof OpenSourceRoute
+  '/partner': typeof PartnerRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/product': typeof ProductRoute
@@ -976,6 +983,7 @@ export interface FileRoutesByTo {
   '/market-research': typeof MarketResearchRoute
   '/online-business-ideas-india': typeof OnlineBusinessIdeasIndiaRoute
   '/open-source': typeof OpenSourceRoute
+  '/partner': typeof PartnerRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/product': typeof ProductRoute
@@ -1101,6 +1109,7 @@ export interface FileRoutesById {
   '/market-research': typeof MarketResearchRoute
   '/online-business-ideas-india': typeof OnlineBusinessIdeasIndiaRoute
   '/open-source': typeof OpenSourceRoute
+  '/partner': typeof PartnerRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/product': typeof ProductRoute
@@ -1229,6 +1238,7 @@ export interface FileRouteTypes {
     | '/market-research'
     | '/online-business-ideas-india'
     | '/open-source'
+    | '/partner'
     | '/pricing'
     | '/privacy'
     | '/product'
@@ -1354,6 +1364,7 @@ export interface FileRouteTypes {
     | '/market-research'
     | '/online-business-ideas-india'
     | '/open-source'
+    | '/partner'
     | '/pricing'
     | '/privacy'
     | '/product'
@@ -1478,6 +1489,7 @@ export interface FileRouteTypes {
     | '/market-research'
     | '/online-business-ideas-india'
     | '/open-source'
+    | '/partner'
     | '/pricing'
     | '/privacy'
     | '/product'
@@ -1605,6 +1617,7 @@ export interface RootRouteChildren {
   MarketResearchRoute: typeof MarketResearchRoute
   OnlineBusinessIdeasIndiaRoute: typeof OnlineBusinessIdeasIndiaRoute
   OpenSourceRoute: typeof OpenSourceRoute
+  PartnerRoute: typeof PartnerRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ProductRoute: typeof ProductRoute
@@ -2071,6 +2084,13 @@ declare module '@tanstack/react-router' {
       path: '/open-source'
       fullPath: '/open-source'
       preLoaderRoute: typeof OpenSourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partner': {
+      id: '/partner'
+      path: '/partner'
+      fullPath: '/partner'
+      preLoaderRoute: typeof PartnerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -2682,6 +2702,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarketResearchRoute: MarketResearchRoute,
   OnlineBusinessIdeasIndiaRoute: OnlineBusinessIdeasIndiaRoute,
   OpenSourceRoute: OpenSourceRoute,
+  PartnerRoute: PartnerRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ProductRoute: ProductRoute,

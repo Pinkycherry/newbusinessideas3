@@ -102,7 +102,7 @@ function AccountLink() {
       <button
         type="button"
         className="mm-login mm-logout"
-        onClick={() => void signOut().then(() => fetch("/__member/out", { method: "POST" })).finally(() => window.location.assign("/join"))}
+        onClick={() => void signOut().then(() => fetch("/__member/out", { method: "POST" })).finally(() => window.location.assign("/pricing"))}
       >
         Log out
       </button>

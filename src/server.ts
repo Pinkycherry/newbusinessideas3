@@ -265,6 +265,11 @@ export default {
         headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
       });
     }
+    // One page for the passes (founder, 19 Dec 2026): /join now lives on /pricing.
+    const joinUrl = new URL(request.url);
+    if (joinUrl.pathname === "/join" || joinUrl.pathname === "/join/") {
+      return new Response(null, { status: 301, headers: { location: "/pricing" + joinUrl.search, "cache-control": "no-store" } });
+    }
     const paid = await paidAccessRoute(request);
     if (paid) return paid;
     const gate = await gateRoute(request);
