@@ -9,6 +9,7 @@ One line per change: `- YYYY-MM-DD · where · what · who`. Add yours at the to
 in the same session you made the change. `scripts/session-brief.mjs` prints the
 latest eight lines at the start of every session.
 
+- 2026-12-19 19:28 IST · Cloudflare DNS businessidea.io · Imported 7 Hostinger email records (MX mx1/mx2.hostinger.com 5/10, SPF TXT, DKIM CNAME hostingermail-a/b/c, DMARC p=none), all DNS only; Worker records untouched; Hostinger check green. Supabase SMTP saved (owner typed the mailbox password); test reset email to admin@ethicalfounder.in arrived · Pinky 1 assistant
 - 2026-12-19 19:20 IST · Supabase Auth ubuavzcuwvvedojsrmux · Site URL changed from https://bbinewcopy.vercel.app to https://businessidea.io; redirect allow list now https://businessidea.io/**; custom SMTP form filled (smtp.hostinger.com:465, sender admin@ethicalfounder.in, name BusinessIdea.io), password and save left to the owner · Pinky 1 assistant
 - 2026-12-19 14:45 IST · Supabase ubuavzcuwvvedojsrmux · Owner test partner "Founder Test" (spandhana1212@gmail.com, approved, code FOUNDERTEST, no shop coupon yet) linked to that login; one test click on /r/FOUNDERTEST · Pinky 1 assistant
 - 2026-12-19 14:40 IST · Supabase ubuavzcuwvvedojsrmux · Migration bi_partner_apply_001: public rpc bi_partner_apply() (pending partners row, 30/hour cap, one per email); edge function desk v5: approving a pending partner now creates code, login, shop coupon and welcome email (shared provision helper) · Pinky 1 assistant
