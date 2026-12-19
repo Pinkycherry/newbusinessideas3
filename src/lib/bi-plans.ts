@@ -31,6 +31,9 @@ export type Plan = {
   price: number;
   features: { text: string; included: boolean }[];
   best?: boolean;
+  /** Square 3D pass image (public/images/plans), also the WooCommerce product image. */
+  image: string;
+  imageAlt: string;
 };
 
 /*
@@ -43,6 +46,8 @@ export type Plan = {
 export const PLANS: Plan[] = [
   {
     code: "browse",
+    image: "/images/plans/bbi-browse-pass-30-days-india-business-ideas.webp",
+    imageAlt: "BBI Browse Pass card for reading every business idea page for 30 days",
     name: "Browse Pass",
     term: "30 days",
     pitch: "Just the ideas: read and browse, no AI checks.",
@@ -59,6 +64,8 @@ export const PLANS: Plan[] = [
   },
   {
     code: "full",
+    image: "/images/plans/bbi-full-access-2-months-business-ideas-validate-india.webp",
+    imageAlt: "BBI Full Access card with business ideas and the Validate button for two months",
     name: "Full Access",
     term: "2 months",
     pitch: "Read, check and compare: instant Validate on your own AI tool.",
@@ -75,6 +82,8 @@ export const PLANS: Plan[] = [
   },
   {
     code: "lifetime",
+    image: "/images/plans/bbi-lifetime-access-business-ideas-india-best-value.webp",
+    imageAlt: "BBI Lifetime Access card, best value, every business idea for life",
     name: "Lifetime Access",
     term: "Pay once, yours for life",
     pitch: "Everything in Full Access, for life. One payment.",

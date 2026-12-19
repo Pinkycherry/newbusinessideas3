@@ -91,6 +91,7 @@ function PricingPage() {
                 return (
                   <div key={plan.code} className={`bi-plan${plan.best ? " is-best" : ""}`}>
                     {plan.best ? <span className="bi-tag">Best value</span> : null}
+                    <img className="bi-plan-img" src={plan.image} alt={plan.imageAlt} width={600} height={600} loading="lazy" decoding="async" />
                     <h2>{plan.name}</h2>
                     <p className="bi-price">
                       {was ? <del>{formatRupees(was)}</del> : null}
