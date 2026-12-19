@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BBI Agent Pinky handoff</title>
+<meta name="claude:search" content="The single handoff and roadmap page for the BBI paid site, written so any agent or account can pick up exactly where the last one stopped. It lists the working rules, what is done, what is in progress and what is pending, with one-click buttons to every repo file, dashboard and admin screen. A red and black status board with jump links, similar to a project runbook.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0707);--ink:light-dark(#130909,#f4efef);--dim:light-dark(#5d5252,#b3a8a8);--line:light-dark(#e6dede,#2d2222);--face:light-dark(#faf6f6,#150e0e);--red:#e01b1f;--red2:light-dark(#b30d11,#ff5a5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+a{color:var(--red2)}
+code{overflow-wrap:anywhere;font:14px ui-monospace,Menlo,monospace;background:var(--face);padding:1px 5px;border-radius:5px}
+pre{overflow-x:auto;background:var(--face);border:1px solid var(--line);border-radius:10px;padding:12px;font:13.5px/1.5 ui-monospace,Menlo,monospace}
+html{scroll-padding-top:80px}
+header{background:#0b0707;color:#fff;padding:28px 16px 18px}
+.in{max-width:1180px;margin:0 auto}
+h1{font:400 44px/1.05 Anton,"Archivo Black",Impact,sans-serif;letter-spacing:.01em;margin:0 0 6px}
+header p{margin:0 0 14px;color:#d9cccc;max-width:70ch}
+.now{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:14px 0}
+.now div{background:#1a1010;border:1px solid #3a2222;border-radius:12px;padding:12px}
+.now b{display:block;font-size:13px;color:#ff8a8d;font-weight:700;margin-bottom:4px}
+.now span{font-size:14.5px;color:#f1e6e6}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--red);}
+nav.jump .in{display:flex;gap:6px;overflow-x:auto;padding:8px 16px}
+nav.jump a{flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 12px;border-radius:9px;background:rgba(0,0,0,.18)}
+nav.jump a:hover,nav.jump a:focus-visible{background:rgba(0,0,0,.4)}
+main{padding:8px 16px 60px}
+section{padding:26px 0;border-bottom:1px solid var(--line)}
+h2{font:400 32px/1.1 Anton,"Archivo Black",Impact,sans-serif;margin:0 0 12px;letter-spacing:.01em}
+h3{font-size:18px;margin:18px 0 6px}
+ol,ul{padding-left:22px}li{margin:4px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btns a{display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--face);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.btns a:hover{border-color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.done{background:light-dark(#e3f4e7,#14301b);color:light-dark(#145a26,#8fe0a3)}
+.doing{background:light-dark(#fff0d6,#3a2a08);color:light-dark(#7a4b00,#ffcf73)}
+.todo{background:light-dark(#fde3e3,#3a1214);color:light-dark(#8c0d10,#ff8a8d)}
+.lock{border-left:4px solid var(--red);background:var(--face);padding:12px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.small{font-size:13.5px;color:var(--dim)}
+@media(max-width:600px){h1{font-size:34px}h2{font-size:26px}table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--dim);font-size:12.5px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="in">
+  <h1>BBI · Agent Pinky handoff</h1>
+  <p>The one page every agent reads first: Pinky 1, 2, 3, 4 (four Claude Code accounts), or any other agent the owner hands this file to. Read top to bottom, then start at <a href="#ongoing" style="color:#ff8a8d">In progress</a>. Last updated 19 Dec 2026, 12:20 IST by Pinky 1.</p>
+  <div class="now">
+    <div><b>Status</b><span>Paid site live. Members-only lock on. Prices ₹199 / ₹299 / ₹399, partner 50%.</span></div>
+    <div><b>Just finished</b><span>Partner dashboard /partner, one pricing page (/join → /pricing), 3D pass images, CMS Business column.</span></div>
+    <div><b>Next</b><span>Test one partner end to end (add in CMS → email → /partner → coupon order). Then creator research (locked plan).</span></div>
+    <div><b>Never without the owner</b><span>Prices, coupons, commission, promotion pattern, distribution, slugs, payment pages.</span></div>
+  </div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="in">
+  <a href="#rules">Rules</a><a href="#start">Start here</a><a href="#ongoing">In progress</a><a href="#pending">Pending</a><a href="#done">Done</a><a href="#systems">Systems</a><a href="#money">Prices &amp; partners</a><a href="#secrets">Where secrets live</a><a href="#handoff">Before you stop</a>
+</div></nav>
+<main><div class="in">
+
+<section id="rules">
+<h2>Rules that bind every agent</h2>
+<div class="lock"><strong>Locked by the owner.</strong> No agent changes prices, coupon %, commission %, hold days, minimum payout, the promotion pattern, distribution, slugs or payment pages without the owner saying so in chat. Brand is <strong>BBI</strong>: do not repeat the domain or business name in public copy or posts.</div>
+<ol>
+<li><strong>Name.</strong> The assistant is Agent Pinky. The account that wrote this is Pinky 1; the next account is Pinky 2, then 3, 4. Plain, short replies; full clickable URLs, never bare paths or commit hashes.</li>
+<li><strong>Truth order.</strong> Live site and live database first, then <code>git log</code> on <code>main</code>, then the docs, then memory. Re-measure any count before quoting it.</li>
+<li><strong>Commit straight to <code>main</code></strong> of the site repo after each finished piece, and push. Main deploys to Cloudflare Workers automatically. Packages with <code>bun</code> only.</li>
+<li><strong>Log outside changes</strong> (Supabase, shop snippets, Cloudflare, CMS) as one line at the top of <a href="https://github.com/Pinkycherry/newbusinessideas3/blob/main/OPS_LOG.md">OPS_LOG.md</a>. Open work lives only in <a href="https://github.com/Pinkycherry/newbusinessideas3/blob/main/PENDING.md">PENDING.md</a>.</li>
+<li><strong>Go easy on the database and the site.</strong> One query that answers the question, never loops of calls in a fraction of a second; Cloudflare and Supabase treat bursts as an attack. Batch reads into one SQL statement. Wait for a deploy with a 30-second poll of <code>/version.json</code>, not tight loops.</li>
+<li><strong>Never mutate Supabase rows without asking</strong>, except rows the owner's request is directly about. Back up before editing content.</li>
+<li><strong>No fabricated numbers</strong> in any copy. No AI vendor names in public copy (the Validate picker is the one exception). No "prompt" wording to visitors.</li>
+<li><strong>Sales page 19903</strong> is native Elementor widgets only. Never add an HTML widget or custom code to it; prices on it change through BBI Settings (output filter), not by editing it.</li>
+<li><strong>Secrets never go into a file, commit, artifact or chat.</strong> See <a href="#secrets">Where secrets live</a>. If the owner pastes one, advise rotating it.</li>
+<li><strong>Edit, do not regenerate.</strong> Change this page and the plan doc in place, with targeted edits, and update the "Last updated" line.</li>
+</ol>
+</section>
+
+<section id="start">
+<h2>Start here (new account or new agent)</h2>
+<ol>
+<li>Clone the site repo: <code>git clone https://github.com/Pinkycherry/newbusinessideas3</code>. In Claude Code, <code>node scripts/session-brief.mjs</code> runs by itself and prints recent commits, the deployed commit and live checks; run it yourself elsewhere.</li>
+<li>Read <a href="https://github.com/Pinkycherry/newbusinessideas3/blob/main/CLAUDE.md">CLAUDE.md</a> (paid launch section at the top), then this page's <a href="#ongoing">In progress</a>.</li>
+<li>Check what is deployed: <a href="https://businessidea.io/version.json">businessidea.io/version.json</a> (commit and build time) against <a href="https://github.com/Pinkycherry/newbusinessideas3/commits/main">commits on main</a>.</li>
+<li>For the CMS work, also clone <code>https://github.com/Pinkycherry/cherrry-cms</code> and read its <a href="https://github.com/Pinkycherry/cherrry-cms/blob/main/PINKY.md">PINKY.md</a>.</li>
+<li>Ask the owner only for what this page says is the owner's to give (a decision, or a credential through a secure form). Everything else is here.</li>
+</ol>
+<div class="btns">
+<a href="https://github.com/Pinkycherry/newbusinessideas3">Site repo</a>
+<a href="https://github.com/Pinkycherry/cherrry-cms">CMS repo</a>
+<a href="https://github.com/Pinkycherry/newbusinessideas3/blob/main/PENDING.md">PENDING.md</a>
+<a href="https://github.com/Pinkycherry/newbusinessideas3/blob/main/OPS_LOG.md">OPS_LOG.md</a>
+<a href="https://claude.ai/artifact/PU7BMnYE7N74pu1HybPy3d">Partner plan doc</a>
+</div>
+</section>
+
+<section id="ongoing">
+<h2>In progress</h2>
+<table class="stack">
+<thead><tr><th>Task</th><th>State</th><th>Exactly where to continue</th></tr></thead>
+<tbody>
+<tr><td>Test one partner end to end</td><td><span class="tag doing">next</span></td><td>In the CMS Business column, add a test partner with a real inbox the owner controls (ask the owner which). Check: welcome email arrives with link, coupon and login; <a href="https://businessidea.io/partner">/partner</a> logs in and shows the code; coupon exists in <a href="https://ethicalfounder.in/wp-admin/edit.php?post_type=shop_coupon">shop coupons</a>. Then delete the test partner row, its code and coupon. Do not place a paid order without the owner.</td></tr>
+<tr><td>Creator research (locked plan)</td><td><span class="tag doing">after the test</span></td><td>Niche: business, stocks, SaaS, AI tools. 1,000+ subscribers or followers, 10–15 videos a month, any gender, AI-made or human, monetized or not. Order: Andhra Pradesh and Telangana (Telugu) first, then Maharashtra, then Madhya Pradesh. Target 100–500 this month. Details and DM text: <a href="https://claude.ai/artifact/PU7BMnYE7N74pu1HybPy3d">partner plan doc</a>, Research and Outreach sections.</td></tr>
+<tr><td>Demo pass for vetted partners</td><td><span class="tag todo">not started</span></td><td>Approved design: 7-day Browse-level pass, no Validate, watermark (already on: <a href="https://github.com/Pinkycherry/newbusinessideas3/blob/main/src/components/member-shield.tsx">member-shield.tsx</a>), about 30 pages a day, one device. Build as a plan code in Supabase <code>plans</code> plus a daily cap in <code>bi_page_hit()</code>. Never give Validate or bulk access.</td></tr>
+</tbody></table>
+</section>
+
+<section id="pending">
+<h2>Pending</h2>
+<table class="stack">
+<thead><tr><th>Item</th><th>Owner</th><th>Go to</th></tr></thead>
+<tbody>
+<tr><td>Partner self-signup (apply form → owner approves in CMS)</td><td>Agent</td><td><a href="https://github.com/Pinkycherry/newbusinessideas3/tree/main/src/routes">src/routes</a> (new /partners/apply), writes <code>partners</code> with status pending; approval already in the CMS</td></tr>
+<tr><td>Email partners when the owner changes their rate or rules</td><td>Agent</td><td>Snippet 39 <code>ef_bi_apply_settings()</code>: <a href="https://ethicalfounder.in/wp-admin/admin.php?page=edit-snippet&amp;id=39">edit snippet 39</a></td></tr>
+<tr><td>TDS and PAN rule for partner payouts</td><td>Owner + CA</td><td>Decision only; then add to the partner terms in the plan doc</td></tr>
+<tr><td>#44 cleanup: test order 19897, coupon <code>bitest</code>, test account</td><td>Agent, with owner OK</td><td><a href="https://ethicalfounder.in/wp-admin/edit.php?post_type=shop_order">shop orders</a>, <a href="https://ethicalfounder.in/wp-admin/edit.php?post_type=shop_coupon">coupons</a></td></tr>
+<tr><td>Password reset by email (custom SMTP in Supabase Auth)</td><td>Owner</td><td><a href="https://supabase.com/dashboard/project/ubuavzcuwvvedojsrmux/auth/smtp">Supabase SMTP</a> (PENDING #50)</td></tr>
+<tr><td>Cloudflare Workers paid plan (free-plan 1102 errors)</td><td>Owner</td><td>PENDING #51</td></tr>
+<tr><td>Make the site repo private</td><td>Owner</td><td><a href="https://github.com/Pinkycherry/newbusinessideas3/settings">repo settings</a> (PENDING #52)</td></tr>
+<tr><td>Two devices per account; keep Validate internals secret on the site</td><td>Agent</td><td>PENDING #54, #55</td></tr>
+<tr><td>Everything else (content quality, expansion editorial, housekeeping)</td><td>see file</td><td><a href="https://github.com/Pinkycherry/newbusinessideas3/blob/main/PENDING.md">PENDING.md</a></td></tr>
+</tbody></table>
+</section>
+
+<section id="done">
+<h2>Done (19 Dec 2026)</h2>
+<table class="stack">
+<thead><tr><th>What</th><th>Where it lives</th></tr></thead>
+<tbody>
+<tr><td><span class="tag done">done</span> Partner tables, hourly commission sync, click logging on /r/CODE</td><td>Supabase migrations <code>bi_partner_program_001–003</code>; cron <code>bi-partner-sync</code> at minute 7; <a href="https://github.com/Pinkycherry/newbusinessideas3/blob/main/src/server.ts">src/server.ts</a></td></tr>
+<tr><td><span class="tag done">done</span> One settings source: prices, partner %, coupon %, hold, minimum payout, checkout page</td><td>Shop snippet 39 "BBI Settings" (<a href="https://ethicalfounder.in/wp-admin/admin.php?page=ef-bi-settings">WooCommerce → BBI Settings</a>), pushes to Supabase <code>bi_settings</code>, emails the owner</td></tr>
+<tr><td><span class="tag done">done</span> CMS Business column: live numbers, settings save, partners, payouts, owner access</td><td><a href="https://cms.bbusiness.online/desk.html">CMS Writing Desk</a>; code <a href="https://github.com/Pinkycherry/cherrry-cms/blob/main/desk.html">desk.html</a>; backend Supabase edge function <code>desk</code> (owner-only actions, checked against <code>bi_settings.control_user_ids</code>)</td></tr>
+<tr><td><span class="tag done">done</span> Sales page prices follow BBI Settings, cache purged on save</td><td>Snippet 39 output filter on page 19903 (page itself untouched)</td></tr>
+<tr><td><span class="tag done">done</span> Owner access key for the owner's own tools (on)</td><td>Key and switch in the CMS Business column. Use: open the owner link once per device, or send header <code>x-bbi-owner-key</code>. Code: <code>ownerKeyFrom</code> in src/server.ts</td></tr>
+<tr><td><span class="tag done">done</span> 3D square pass images</td><td>Shop products 19894–19896; <a href="https://github.com/Pinkycherry/newbusinessideas3/tree/main/public/images/plans">public/images/plans</a>; shown on <a href="https://businessidea.io/pricing">/pricing</a></td></tr>
+<tr><td><span class="tag done">done</span> One pricing page: home (no pass) and /join go to /pricing; ?ref= kept</td><td>src/server.ts, src/lib/site-gate.ts</td></tr>
+<tr><td><span class="tag done">done</span> Partner dashboard: link, coupon, clicks, orders, earnings, payouts</td><td><a href="https://businessidea.io/partner">businessidea.io/partner</a>; <a href="https://github.com/Pinkycherry/newbusinessideas3/blob/main/src/routes/partner.tsx">partner.tsx</a>; rpc <code>my_partner()</code></td></tr>
+<tr><td><span class="tag done">done</span> Adding a partner in the CMS creates their login, their 10% shop coupon (code = partner code) and emails them</td><td>edge function <code>desk</code> → shop route <code>/ef-bi/v1/partner-signed</code> (snippet 39)</td></tr>
+</tbody></table>
+</section>
+
+<section id="systems">
+<h2>Systems map</h2>
+<table class="stack">
+<thead><tr><th>System</th><th>What it does</th><th>Open</th></tr></thead>
+<tbody>
+<tr><td>Members site</td><td>TanStack Start on Cloudflare Workers, deploys from <code>main</code>. Members-only lock (<code>src/lib/site-gate.ts</code>), AI-crawler block (<code>src/lib/ai-bots.ts</code>), page-rate limit, watermark.</td><td><a href="https://businessidea.io/pricing">site</a> · <a href="https://github.com/Pinkycherry/newbusinessideas3">repo</a></td></tr>
+<tr><td>Database</td><td>Supabase project <code>ubuavzcuwvvedojsrmux</code>: ideas, accounts, purchases, partners, partner_codes, partner_clicks, partner_commissions, partner_payouts, bi_settings.</td><td><a href="https://supabase.com/dashboard/project/ubuavzcuwvvedojsrmux/editor">tables</a> · <a href="https://supabase.com/dashboard/project/ubuavzcuwvvedojsrmux/sql/new">SQL</a> · <a href="https://supabase.com/dashboard/project/ubuavzcuwvvedojsrmux/functions">functions</a></td></tr>
+<tr><td>Shop (payments)</td><td>WooCommerce + Cashfree on the shop site. Products 19894 / 19895 / 19896. Snippet 26 checkout and order hand-off to edge function <code>ef-order</code>; snippet 39 BBI Settings and partner coupons.</td><td><a href="https://ethicalfounder.in/wp-admin/admin.php?page=snippets">snippets</a> · <a href="https://ethicalfounder.in/wp-admin/edit.php?post_type=product">products</a> · <a href="https://ethicalfounder.in/business-ideas-database-subscription/">sales page</a></td></tr>
+<tr><td>CMS</td><td>Cherrry CMS (Vite, Cloudflare Pages). Its own login lives in Supabase project <code>lvdpkofxjorqnubzvkxf</code>; it calls the BBI <code>desk</code> function.</td><td><a href="https://cms.bbusiness.online/desk.html">desk</a> · <a href="https://github.com/Pinkycherry/cherrry-cms">repo</a></td></tr>
+<tr><td>Flow of one partner sale</td><td colspan="2">Visitor opens <code>/r/CODE</code> (click logged, 30-day cookie <code>bi_ref</code>) or types the coupon at checkout → shop order with ref and coupon → <code>ef-order</code> writes <code>purchases</code> → hourly <code>bi_partner_sync()</code> makes a commission (coupon beats link; self-purchase and unapproved partners voided) → on hold for the hold days → payable → owner pays by UPI and marks it paid in the CMS → partner sees it on /partner.</td></tr>
+</tbody></table>
+</section>
+
+<section id="money">
+<h2>Prices and partner rules (read only for agents)</h2>
+<p>Current values: Browse Pass ₹199 (30 days, no Validate), Full Access ₹299 (2 months), Lifetime Access ₹399. Partner 50% of each paid order, once per order; no bonuses, no fixed fees, nothing for views. Buyer coupon 10%. Hold 7 days. Minimum payout ₹500. These are January launch prices; the owner may strike them through or change them later.</p>
+<p>To check the live values without touching anything: <a href="https://ethicalfounder.in/wp-json/ef-bi/v1/settings">settings feed</a>. Only the owner changes them, in the CMS Business column.</p>
+</section>
+
+<section id="secrets">
+<h2>Where secrets live (names only, never values)</h2>
+<p>This page is meant to be downloaded and handed to other agents, so it holds no password, key or token. A secret written here would travel with every copy. Each agent gets access in the place below, from the owner, through that service's own screen or a secure form.</p>
+<table class="stack">
+<thead><tr><th>Access</th><th>Where it is kept</th><th>How a new agent gets it</th></tr></thead>
+<tbody>
+<tr><td>GitHub (both repos)</td><td>Owner's GitHub account</td><td>Claude Code: connect GitHub. Other agents: the owner adds the repo or a fine-grained token in that agent's own settings.</td></tr>
+<tr><td>Supabase database</td><td>Supabase account; service keys at <a href="https://supabase.com/dashboard/project/ubuavzcuwvvedojsrmux/settings/api-keys">API keys</a></td><td>Claude: Supabase connector. Others: the owner pastes a key into that agent's secret store, never into chat or files.</td></tr>
+<tr><td>Shop admin (WordPress app password)</td><td>Saved as a network secret on the Claude Code environment "newbusinessideas3"</td><td>Claude Code sessions on that environment get it automatically. Others: the owner creates a new application password in the shop user profile.</td></tr>
+<tr><td>Order signing secret (shop ↔ database)</td><td>Supabase Vault (<code>bi_order_secret()</code>) and shop snippet 26 (<code>ef_bi_secret()</code>)</td><td>Nobody needs to read it; code calls it in place. Never print it.</td></tr>
+<tr><td>Owner access key</td><td><code>bi_settings.owner_key</code></td><td>The owner copies the owner link from the CMS. Rotate with "New key" if it leaks.</td></tr>
+<tr><td>CMS login</td><td>Supabase project <code>lvdpkofxjorqnubzvkxf</code> (one account, the owner's)</td><td>Owner only.</td></tr>
+</tbody></table>
+</section>
+
+<section id="handoff">
+<h2>Before you stop (every session)</h2>
+<ol>
+<li>Commit and push everything to <code>main</code> with a message that says what changed and why.</li>
+<li>One line per outside change at the top of OPS_LOG.md.</li>
+<li>Update PENDING.md: delete finished rows, fix wrong ones.</li>
+<li>Edit this page in place: move rows between In progress, Pending and Done, and change the "Last updated … by Pinky N" line in the header. Its source is <a href="https://github.com/Pinkycherry/newbusinessideas3/blob/main/docs/pinky-handoff.html">docs/pinky-handoff.html</a>; republish the artifact from it.</li>
+<li>If you are about to run out of tokens, write the exact next step in the In progress table first.</li>
+</ol>
+<p class="small">Source of this page: docs/pinky-handoff.html in the site repo. Plan and partner research: the "BBI creator partner plan" doc.</p>
+</section>
+
+</div></main>
+</body>
+</html>
