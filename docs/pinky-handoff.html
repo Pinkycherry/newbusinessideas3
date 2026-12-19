@@ -50,16 +50,16 @@ th{color:var(--dim);font-weight:600}
 <body>
 <header><div class="in">
   <h1>BBI · Agent Pinky handoff</h1>
-  <p>The one page every agent reads first: Pinky 1, 2, 3, 4 (four Claude Code accounts), or any other agent the owner hands this file to. Read top to bottom, then start at <a href="#ongoing" style="color:#ff8a8d">In progress</a>. Last updated 19 Dec 2026, 12:20 IST by Pinky 1.</p>
+  <p>The one page every agent reads first: Pinky 1, 2, 3, 4 (four Claude Code accounts), or any other agent the owner hands this file to. Read top to bottom, then start at <a href="#ongoing" style="color:#ff8a8d">In progress</a>. Last updated 19 Dec 2026, 12:50 IST by Pinky 1.</p>
   <div class="now">
     <div><b>Status</b><span>Paid site live. Members-only lock on. Prices ₹199 / ₹299 / ₹399, partner 50%.</span></div>
     <div><b>Just finished</b><span>Partner dashboard /partner, one pricing page (/join → /pricing), 3D pass images, CMS Business column.</span></div>
-    <div><b>Next</b><span>Test one partner end to end (add in CMS → email → /partner → coupon order). Then creator research (locked plan).</span></div>
+    <div><b>Next</b><span>Build A–D in <a href="#build" style="color:#ff8a8d">Build next</a> (sign-up, dashboard redesign, CMS controls, demo). Then test one partner end to end, then creator research.</span></div>
     <div><b>Never without the owner</b><span>Prices, coupons, commission, promotion pattern, distribution, slugs, payment pages.</span></div>
   </div>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="in">
-  <a href="#rules">Rules</a><a href="#start">Start here</a><a href="#ongoing">In progress</a><a href="#pending">Pending</a><a href="#done">Done</a><a href="#systems">Systems</a><a href="#money">Prices &amp; partners</a><a href="#secrets">Where secrets live</a><a href="#handoff">Before you stop</a>
+  <a href="#rules">Rules</a><a href="#start">Start here</a><a href="#ongoing">In progress</a><a href="#build">Build next</a><a href="#pending">Pending</a><a href="#done">Done</a><a href="#systems">Systems</a><a href="#money">Prices &amp; partners</a><a href="#secrets">Where secrets live</a><a href="#handoff">Before you stop</a>
 </div></nav>
 <main><div class="in">
 
@@ -105,7 +105,7 @@ th{color:var(--dim);font-weight:600}
 <tbody>
 <tr><td>Test one partner end to end</td><td><span class="tag doing">next</span></td><td>In the CMS Business column, add a test partner with a real inbox the owner controls (ask the owner which). Check: welcome email arrives with link, coupon and login; <a href="https://businessidea.io/partner">/partner</a> logs in and shows the code; coupon exists in <a href="https://ethicalfounder.in/wp-admin/edit.php?post_type=shop_coupon">shop coupons</a>. Then delete the test partner row, its code and coupon. Do not place a paid order without the owner.</td></tr>
 <tr><td>Creator research (locked plan)</td><td><span class="tag doing">after the test</span></td><td>Niche: business, stocks, SaaS, AI tools. 1,000+ subscribers or followers, 10–15 videos a month, any gender, AI-made or human, monetized or not. Order: Andhra Pradesh and Telangana (Telugu) first, then Maharashtra, then Madhya Pradesh. Target 100–500 this month. Details and DM text: <a href="https://claude.ai/artifact/PU7BMnYE7N74pu1HybPy3d">partner plan doc</a>, Research and Outreach sections.</td></tr>
-<tr><td>Demo pass for vetted partners</td><td><span class="tag todo">not started</span></td><td>Approved design: 7-day Browse-level pass, no Validate, watermark (already on: <a href="https://github.com/Pinkycherry/newbusinessideas3/blob/main/src/components/member-shield.tsx">member-shield.tsx</a>), about 30 pages a day, one device. Build as a plan code in Supabase <code>plans</code> plus a daily cap in <code>bi_page_hit()</code>. Never give Validate or bulk access.</td></tr>
+<tr><td>Demo, partner sign-up, dashboard redesign, CMS controls</td><td><span class="tag todo">spec ready</span></td><td>Full spec in <a href="#build">Build next</a> A–D. Watermark already exists: <a href="https://github.com/Pinkycherry/newbusinessideas3/blob/main/src/components/member-shield.tsx">member-shield.tsx</a>.</td></tr>
 </tbody></table>
 </section>
 
@@ -126,6 +126,48 @@ th{color:var(--dim);font-weight:600}
 </tbody></table>
 </section>
 
+<section id="build">
+<h2>Build next: spec for the next agent (owner request, 19 Dec 2026)</h2>
+<div class="lock"><strong>Every deploy, every agent:</strong> add the live link and the exact place it lives (repo file, Supabase table or function, shop snippet and route, CMS file) to this page's Done table in the same session, and one line to OPS_LOG.md. The next account must never have to search for where something is.</div>
+
+<h3>A. Partner sign-up (none exists today)</h3>
+<ol>
+<li>Page <code>/partners</code> (open page, add to <code>src/lib/open-pages.ts</code>): what the program pays, who it is for (business, stocks, SaaS, AI tools; 1,000+ followers; 10–15 posts a month), a short form: name, email, phone, platform, channel link, language, state, UPI ID. Two steps at most.</li>
+<li>Form posts to a new rpc <code>bi_partner_apply(...)</code> (security definer, granted to anon, one row per email, rate-limited by email and IP) that inserts <code>partners</code> with <code>status = 'pending'</code> and no code yet.</li>
+<li>Owner sees "Waiting approval" in the CMS Business column, opens the channel link, and taps Approve. Approve = today's <code>partner_add</code> path: picks a code, creates the login, coupon and welcome email. Rejected rows get status <code>suspended</code>.</li>
+<li>Applicant sees "Thanks, we check every channel by hand and reply by email". No instant access (prevents people signing up only to look around).</li>
+</ol>
+
+<h3>B. Partner dashboard redesign (<code>/partner</code>, mobile first, then tablet and desktop)</h3>
+<ul>
+<li>Top: a 4:5 3D feature image (BBI red and black, same style as the pass images in <code>public/images/plans</code>), name, status, and one big number: "ready to pay".</li>
+<li>Share block: link and coupon with Copy buttons, and WhatsApp, Telegram and copy-caption buttons that prefill a short message (owner writes the caption once in the CMS).</li>
+<li>Numbers: clicks (7 / 30 days), paid orders, conversion (orders ÷ clicks), on hold with release dates, ready to pay, paid. A simple 30-day bar row of clicks and orders.</li>
+<li>Orders and payouts tables (already built), plus "next payout": the date the hold ends and the amount.</li>
+<li>Creator kit: the owner's approved videos and clips to download (Supabase storage bucket <code>partner-kit</code>, listed from the CMS). No access to the paid library.</li>
+<li>Profile: UPI ID and phone edit (rpc <code>bi_partner_update_self</code>), password change. Rules and terms at the bottom.</li>
+<li>Layout: one column on phones (360px), two columns from 768px, three panels from 1200px. 44px tap targets.</li>
+</ul>
+
+<h3>C. CMS: everything controlled from one place</h3>
+<ul>
+<li><strong>Official emails switch:</strong> one card with owner email, support email and partners email. Saved in <code>bi_settings</code> (new columns <code>owner_email</code>, <code>support_email</code>, <code>partners_email</code>) and pushed to snippet 39's option, so shop emails, site footer/contact copy (read live, like prices) and partner emails all change at once.</li>
+<li><strong>Links and coupons for anyone:</strong> "New link / coupon" form: code, label, who it is for, coupon on/off, optional expiry. Creates a <code>partner_codes</code> row (kind <code>house</code> or tied to a partner) and the shop coupon through <code>/ef-bi/v1/partner-signed</code>. Shows clicks and orders per code.</li>
+<li><strong>Check every function:</strong> a "Health" card with one button that runs read-only checks in a single call to the <code>desk</code> function and shows green or red: site up (<code>/version.json</code> commit vs latest on main), prices feed, settings feed, Supabase cron last run (<code>cron.job_run_details</code> for <code>bi-partner-sync</code>), last order received by <code>ef-order</code>, signed-route reachability (expects 401 on a bad signature), partner email test (sends to the owner only).</li>
+<li><strong>Demo passes:</strong> issue / revoke a demo login for a vetted person (see D), with its expiry and pages viewed.</li>
+<li><strong>Subscribe for updates</strong> (owner asked: "no sign up option where I can get the updates"): an email capture on /pricing and /partners into a new <code>bi_subscribers</code> table (email, source, created_at), listed and exportable in the CMS.</li>
+</ul>
+
+<h3>D. Demo (approved rule: never the real library, even for influencers)</h3>
+<ul>
+<li>A separate demo area, <code>/demo</code>, built from <strong>sample data only</strong>: every category and feature is shown (browse, idea page layout, the four answers, calculators, compare, Validate button), but with a small fixed set of sample ideas written for the demo and watermarked "Demo". The Validate button shows what it does without sending anything.</li>
+<li>Open to everyone without login, so it doubles as a sales tool; influencers film it for their videos. Real idea pages still need a paid pass, influencer or not.</li>
+<li>If a vetted partner needs to see real pages: a 7-day Browse-level demo login from the CMS, about 30 pages a day (cap in <code>bi_page_hit()</code>), one device, watermark with their email (already on), no Validate, no copy, auto-expires, and stops early if they post nothing in 7 days.</li>
+<li>Misuse checks: page cap per day and per minute (existing 429), one active session per login, expiry, revoke button in the CMS, and the demo data never includes real rows. Industry practice is the same: fake data only, hard caps per account, and suspension for production use.</li>
+</ul>
+<p class="small">Research used: <a href="https://track360.io/blog/affiliate-onboarding-activation-saas-2026">Track360 onboarding</a>, <a href="https://blog.goaffpro.com/?p=4245">GoAffPro vetting</a>, <a href="https://www.shopify.com/blog/affiliate-dashboard">Shopify affiliate dashboard</a>, <a href="https://www.postaffiliatepro.com/blog/affiliate-dashboard-features-partner-engagement-retention/">Post Affiliate Pro dashboard features</a>, <a href="https://www.hubspot.com/agency-partner-resource-center/biglytics-resources">HubSpot demo account rules</a>, <a href="https://marketplace.gohighlevel.com/docs/MarketplacePolicies/SandBoxFUP/index.html">HighLevel sandbox fair use</a>, <a href="https://stripe.com/resources/more/free-trial-abuse">Stripe trial abuse</a>. Vendor sources; no figures from them are used.</p>
+</section>
+
 <section id="done">
 <h2>Done (19 Dec 2026)</h2>
 <table class="stack">
@@ -136,7 +178,7 @@ th{color:var(--dim);font-weight:600}
 <tr><td><span class="tag done">done</span> CMS Business column: live numbers, settings save, partners, payouts, owner access</td><td><a href="https://cms.bbusiness.online/desk.html">CMS Writing Desk</a>; code <a href="https://github.com/Pinkycherry/cherrry-cms/blob/main/desk.html">desk.html</a>; backend Supabase edge function <code>desk</code> (owner-only actions, checked against <code>bi_settings.control_user_ids</code>)</td></tr>
 <tr><td><span class="tag done">done</span> Sales page prices follow BBI Settings, cache purged on save</td><td>Snippet 39 output filter on page 19903 (page itself untouched)</td></tr>
 <tr><td><span class="tag done">done</span> Owner access key for the owner's own tools (on)</td><td>Key and switch in the CMS Business column. Use: open the owner link once per device, or send header <code>x-bbi-owner-key</code>. Code: <code>ownerKeyFrom</code> in src/server.ts</td></tr>
-<tr><td><span class="tag done">done</span> 3D square pass images</td><td>Shop products 19894–19896; <a href="https://github.com/Pinkycherry/newbusinessideas3/tree/main/public/images/plans">public/images/plans</a>; shown on <a href="https://businessidea.io/pricing">/pricing</a></td></tr>
+<tr><td><span class="tag done">done</span> 3D pass images, 4:5 (1080×1350), edge to edge on plan cards</td><td>Shop products 19894–19896; <a href="https://github.com/Pinkycherry/newbusinessideas3/tree/main/public/images/plans">public/images/plans</a>; shown on <a href="https://businessidea.io/pricing">/pricing</a></td></tr>
 <tr><td><span class="tag done">done</span> One pricing page: home (no pass) and /join go to /pricing; ?ref= kept</td><td>src/server.ts, src/lib/site-gate.ts</td></tr>
 <tr><td><span class="tag done">done</span> Partner dashboard: link, coupon, clicks, orders, earnings, payouts</td><td><a href="https://businessidea.io/partner">businessidea.io/partner</a>; <a href="https://github.com/Pinkycherry/newbusinessideas3/blob/main/src/routes/partner.tsx">partner.tsx</a>; rpc <code>my_partner()</code></td></tr>
 <tr><td><span class="tag done">done</span> Adding a partner in the CMS creates their login, their 10% shop coupon (code = partner code) and emails them</td><td>edge function <code>desk</code> → shop route <code>/ef-bi/v1/partner-signed</code> (snippet 39)</td></tr>
