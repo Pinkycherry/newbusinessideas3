@@ -10,6 +10,8 @@
  */
 export const CHECKOUT_PAGE = "https://ethicalfounder.in/business-ideas-database-subscription/";
 export const PRICES_FEED = "https://ethicalfounder.in/wp-json/ef-bi/v1/prices";
+/** BBI Settings (19 Dec 2026): WooCommerce > BBI Settings on the shop; its checkout page overrides CHECKOUT_PAGE. */
+export const SETTINGS_FEED = "https://ethicalfounder.in/wp-json/ef-bi/v1/settings";
 export const SELLER_NAME = "Ethical Founder";
 export const SELLER_REFUND_POLICY = "https://ethicalfounder.in/refund-and-cancellation-policy/";
 export const SUPPORT_EMAIL = "Admin@ethicalfounder.in";
@@ -44,7 +46,7 @@ export const PLANS: Plan[] = [
     name: "Browse Pass",
     term: "30 days",
     pitch: "Just the ideas: read and browse, no AI checks.",
-    price: 99,
+    price: 199,
     features: [
       { text: "Every business idea page in the library", included: true },
       { text: "The four answers on each idea: who pays you, how the money works, what hurts in year one, the verdict", included: true },
@@ -60,7 +62,7 @@ export const PLANS: Plan[] = [
     name: "Full Access",
     term: "2 months",
     pitch: "Read, check and compare: instant Validate on your own AI tool.",
-    price: 199,
+    price: 299,
     features: [
       { text: "Everything in Browse Pass", included: true },
       { text: "Instant Validate on any idea: one tap sends the idea and its research to the AI tool you already use", included: true },
@@ -76,7 +78,7 @@ export const PLANS: Plan[] = [
     name: "Lifetime Access",
     term: "Pay once, yours for life",
     pitch: "Everything in Full Access, for life. One payment.",
-    price: 299,
+    price: 399,
     best: true,
     features: [
       { text: "Everything in Full Access, for life", included: true },
@@ -97,8 +99,8 @@ export function cleanRef(raw: string | null | undefined): string {
 }
 
 /** Where /buy/<plan> sends the buyer. */
-export function checkoutUrl(plan: PlanCode, ref: string): string {
-  const url = new URL(CHECKOUT_PAGE);
+export function checkoutUrl(plan: PlanCode, ref: string, page: string = CHECKOUT_PAGE): string {
+  const url = new URL(page);
   url.searchParams.set("plan", plan);
   if (ref) url.searchParams.set("ref", ref);
   return url.toString();
@@ -108,8 +110,8 @@ export function checkoutUrl(plan: PlanCode, ref: string): string {
 export const PRODUCT_IDS: Record<PlanCode, number> = { browse: 19894, full: 19895, lifetime: 19896 };
 
 /** Where /checkout/<plan> sends the buyer: the shop checkout with that pass already in the cart. */
-export function directCheckoutUrl(plan: PlanCode, ref: string): string {
-  const url = new URL("/checkout/", CHECKOUT_PAGE);
+export function directCheckoutUrl(plan: PlanCode, ref: string, page: string = CHECKOUT_PAGE): string {
+  const url = new URL("/checkout/", page);
   url.searchParams.set("add-to-cart", String(PRODUCT_IDS[plan]));
   if (ref) url.searchParams.set("ref", ref);
   return url.toString();

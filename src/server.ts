@@ -3,7 +3,7 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { isBlockedAgent } from "./lib/ai-bots";
-import { REF_COOKIE, REF_COOKIE_DAYS, checkoutUrl, cleanRef, directCheckoutUrl, isPlanCode } from "./lib/bi-plans";
+import { CHECKOUT_PAGE, REF_COOKIE, REF_COOKIE_DAYS, SETTINGS_FEED, checkoutUrl, cleanRef, directCheckoutUrl, isPlanCode } from "./lib/bi-plans";
 import { SLOW_DOWN_HTML, gateExempt, gateRoute, isUnlocked, lockedRedirect, memberPageAllowed } from "./lib/site-gate";
 
 type ServerEntry = {
@@ -129,6 +129,20 @@ async function logPartnerClick(request: Request, code: string): Promise<void> {
   }).catch((error: unknown) => console.error("partner click", error));
 }
 
+/** Checkout page from BBI Settings on the shop, remembered for five minutes; CHECKOUT_PAGE if unreachable. */
+let checkoutPage = { url: CHECKOUT_PAGE, at: 0 };
+async function currentCheckoutPage(): Promise<string> {
+  if (Date.now() - checkoutPage.at < 300_000) return checkoutPage.url;
+  try {
+    const res = await fetch(SETTINGS_FEED, { signal: AbortSignal.timeout(1500) });
+    const url = res.ok ? ((await res.json()) as { checkout_url?: string }).checkout_url : undefined;
+    checkoutPage = { url: url && /^https:\/\//.test(url) ? url : CHECKOUT_PAGE, at: Date.now() };
+  } catch {
+    checkoutPage = { url: checkoutPage.url, at: Date.now() };
+  }
+  return checkoutPage.url;
+}
+
 async function paidAccessRoute(request: Request): Promise<Response | null> {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
   const url = new URL(request.url);
@@ -152,10 +166,11 @@ async function paidAccessRoute(request: Request): Promise<Response | null> {
       return new Response(null, { status: 302, headers: { location: "/pricing", "cache-control": "no-store" } });
     }
     const ref = cleanRef(url.searchParams.get("ref")) || cleanRef(readCookie(request, REF_COOKIE));
+    const page = await currentCheckoutPage();
     return new Response(null, {
       status: 302,
       // /checkout/<plan> (landing page, 16 Dec 2026) goes straight to the shop checkout.
-      headers: { location: buy[1] === "checkout" ? directCheckoutUrl(plan, ref) : checkoutUrl(plan, ref), "cache-control": "no-store" },
+      headers: { location: buy[1] === "checkout" ? directCheckoutUrl(plan, ref, page) : checkoutUrl(plan, ref, page), "cache-control": "no-store" },
     });
   }
   return null;
