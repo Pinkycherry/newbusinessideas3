@@ -129,6 +129,39 @@ async function logPartnerClick(request: Request, code: string): Promise<void> {
   }).catch((error: unknown) => console.error("partner click", error));
 }
 
+/**
+ * Owner access (19 Dec 2026): the founder's own tools and devices get past the AI-crawler block,
+ * the members lock and the page limit with the owner key. Switched on/off and the key rotated in
+ * the Cherrry CMS Writing Desk (bi_settings.owner_access_on / owner_key). The key arrives as the
+ * x-bbi-owner-key header, ?bbi_key= once (then a cookie), or the bbi_owner cookie.
+ */
+const ownerChecks = new Map<string, { ok: boolean; at: number }>();
+function ownerKeyFrom(request: Request): string {
+  const url = new URL(request.url);
+  return (request.headers.get("x-bbi-owner-key") || url.searchParams.get("bbi_key") || readCookie(request, "bbi_owner") || "").trim();
+}
+async function isOwnerKey(key: string): Promise<boolean> {
+  if (key.length < 20 || key.length > 100) return false;
+  const seen = ownerChecks.get(key);
+  if (seen && Date.now() - seen.at < 120_000) return seen.ok;
+  const ok = await fetch("https://ubuavzcuwvvedojsrmux.supabase.co/rest/v1/rpc/bi_check_owner_key", {
+    method: "POST",
+    headers: {
+      apikey: "sb_publishable_jjA0oFdaqraLaCTY_AqUIw_hKOVV8mD",
+      Authorization: "Bearer sb_publishable_jjA0oFdaqraLaCTY_AqUIw_hKOVV8mD",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ p_key: key }),
+    signal: AbortSignal.timeout(1500),
+  })
+    .then((r) => (r.ok ? r.json() : false))
+    .then((v) => v === true)
+    .catch(() => false);
+  if (ownerChecks.size > 50) ownerChecks.clear();
+  ownerChecks.set(key, { ok, at: Date.now() });
+  return ok;
+}
+
 /** Checkout page from BBI Settings on the shop, remembered for five minutes; CHECKOUT_PAGE if unreachable. */
 let checkoutPage = { url: CHECKOUT_PAGE, at: 0 };
 async function currentCheckoutPage(): Promise<string> {
@@ -192,10 +225,41 @@ async function getPage(request: Request, env: unknown, ctx: unknown): Promise<Re
   return normalizeCatastrophicSsrResponse(await handler.fetch(request, env, ctx));
 }
 
+async function servePage(request: Request, env: unknown, ctx: unknown): Promise<Response> {
+  try {
+    if (isCacheablePage(request)) {
+      const cache = edgeCache();
+      const hit = cache ? await cache.match(cacheKey(request)) : undefined;
+      return hit ? servedFromCache(hit) : await renderAndMaybeCache(request, env, ctx);
+    }
+    return await getPage(request, env, ctx);
+  } catch (error) {
+    console.error(error);
+    return new Response(renderErrorPage(), {
+      status: 500,
+      headers: { "content-type": "text/html; charset=utf-8" },
+    });
+  }
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const ownerKey = ownerKeyFrom(request);
+    const owner = ownerKey ? await isOwnerKey(ownerKey) : false;
+    if (owner && new URL(request.url).searchParams.has("bbi_key")) {
+      const clean = new URL(request.url);
+      clean.searchParams.delete("bbi_key");
+      return new Response(null, {
+        status: 302,
+        headers: {
+          location: clean.pathname + clean.search,
+          "set-cookie": `bbi_owner=${encodeURIComponent(ownerKey)}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`,
+          "cache-control": "no-store",
+        },
+      });
+    }
     // Content protection: AI crawlers and site downloaders get a 403 (robots.txt stays readable).
-    if (isBlockedAgent(request.headers.get("user-agent")) && new URL(request.url).pathname !== "/robots.txt") {
+    if (!owner && isBlockedAgent(request.headers.get("user-agent")) && new URL(request.url).pathname !== "/robots.txt") {
       return new Response("Automated copying of businessidea.io is not allowed.", {
         status: 403,
         headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
@@ -205,6 +269,7 @@ export default {
     if (paid) return paid;
     const gate = await gateRoute(request);
     if (gate) return gate;
+    if (owner) return servePage(request, env, ctx);
     const url = new URL(request.url);
     // Members-only mode (16 Dec 2026): src/lib/site-gate.ts. No pass, no page: home goes to
     // the landing page, any other page to the login page, before anything renders.
@@ -227,19 +292,6 @@ export default {
         });
       }
     }
-    try {
-      if (isCacheablePage(request)) {
-        const cache = edgeCache();
-        const hit = cache ? await cache.match(cacheKey(request)) : undefined;
-        return hit ? servedFromCache(hit) : await renderAndMaybeCache(request, env, ctx);
-      }
-      return await getPage(request, env, ctx);
-    } catch (error) {
-      console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
-    }
+    return servePage(request, env, ctx);
   },
 };
