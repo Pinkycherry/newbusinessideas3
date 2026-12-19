@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 import { GlassShell } from "@/components/glass-shell";
 import { metaFor } from "@/components/glass-editorial";
@@ -33,11 +33,18 @@ function AccountPage() {
   const [confirm, setConfirm] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  // Partner switch (19 Dec 2026): a partner gets a button to their dashboard, everyone else an invite.
+  const [isPartner, setIsPartner] = useState(false);
+  const signedIn = auth.status === "authenticated";
+  useEffect(() => {
+    if (!signedIn) return;
+    void authClient.rpc("my_partner").then(({ data }) => setIsPartner(Boolean(data)));
+  }, [signedIn]);
 
   async function onChangePassword(event: FormEvent) {
     event.preventDefault();
-    if (password.length < 8) {
-      setMessage({ ok: false, text: "Use at least 8 characters." });
+    if (password.length < 8 || !/\d/.test(password) || !/[^A-Za-z0-9]/.test(password)) {
+      setMessage({ ok: false, text: "Use at least 8 characters, with one number and one special character." });
       return;
     }
     if (password !== confirm) {
@@ -69,7 +76,7 @@ function AccountPage() {
           <h1>
             Your <em>account</em>
           </h1>
-          <p>Your pass, and your password.</p>
+          <p>Your pass, your password, and your partner earnings.</p>
         </V2PageHero>
         <div className="bi-paid">
           <div className="bi-wrap">
@@ -116,6 +123,17 @@ function AccountPage() {
                     >
                       Log out
                     </button>
+                  </div>
+                  <h2 style={{ marginTop: 24 }}>Earn with BBI</h2>
+                  <p>
+                    {isPartner
+                      ? "You are a partner. Your link, coupon, clicks and earnings are on your partner dashboard."
+                      : "Share your own link and coupon, and earn on every pass sold through them. Free to join."}
+                  </p>
+                  <div className="bi-links">
+                    <a className="bi-btn" href={isPartner ? "/partner" : "/partners"}>
+                      {isPartner ? "Partner dashboard" : "Become a partner"}
+                    </a>
                   </div>
                   <p className="bi-note" style={{ marginTop: 18 }}>
                     Billing questions: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>

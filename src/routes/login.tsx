@@ -75,12 +75,18 @@ function LoginPage() {
       return;
     }
     const token = data.session?.access_token ?? "";
-    if (!token || !(await syncMember(token))) {
-      setBusy(false);
-      setNoPass(true);
+    if (token && (await syncMember(token))) {
+      window.location.assign(safeRedirect());
       return;
     }
-    window.location.assign(safeRedirect());
+    // A partner without a pass goes to the partner dashboard instead of a dead end.
+    const { data: partner } = await authClient.rpc("my_partner");
+    if (partner) {
+      window.location.assign("/partner");
+      return;
+    }
+    setBusy(false);
+    setNoPass(true);
   }
 
   return (
@@ -98,8 +104,8 @@ function LoginPage() {
           </h1>
           <p>
             {membersOnly
-              ? "That page is for members. Log in with the login ID (your email) and the password we emailed you after payment."
-              : "Use the login ID (your email) and the password we emailed you after payment."}
+              ? "That page is for members. Log in, get a pass, or join as a partner."
+              : "Members and partners log in here. New? Get a pass or become a partner."}
           </p>
         </V2PageHero>
         <div className="bi-paid">
@@ -157,18 +163,34 @@ function LoginPage() {
                   <button className="bi-btn is-primary" type="submit" disabled={busy}>
                     {busy ? "Logging in…" : "Log in"}
                   </button>
+                  <p className="bi-meta">
+                    <a href="/reset-password">Forgot password?</a>
+                  </p>
                 </form>
               )}
             </section>
             <section className="bi-box bi-copy">
-              <h2>No login yet?</h2>
+              <h2>New here?</h2>
+              <p>Pick how you want to start.</p>
+              <div className="bi-links">
+                <a className="bi-btn is-primary" href="/pricing">
+                  Get a pass
+                </a>
+                <a className="bi-btn" href="/partners">
+                  Become a partner
+                </a>
+              </div>
+              <h3>Get a pass</h3>
+              <p>Read every business idea, with who pays you, how the money works and what hurts in year one. Your login reaches your email right after payment.</p>
+              <h3>Earn as a partner</h3>
               <p>
-                Logins are created when you buy a pass. <a href="/pricing">See the passes</a>.
+                Share your own link and coupon, and earn a share of every pass sold through them. Free to join. <a href="/partners">How it works</a>.
               </p>
-              <h3>Forgot your password?</h3>
+              <h3>Already a partner?</h3>
+              <p>Log in here with your partner email. You go straight to your partner dashboard.</p>
+              <h3>Need help?</h3>
               <p>
-                Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a> from the email you paid with, with
-                your order number, and we will send you a new password.
+                Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.
               </p>
             </section>
           </div>

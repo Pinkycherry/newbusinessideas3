@@ -68,12 +68,14 @@ import { Route as MarketResearchRouteImport } from './routes/market-research'
 import { Route as OnlineBusinessIdeasIndiaRouteImport } from './routes/online-business-ideas-india'
 import { Route as OpenSourceRouteImport } from './routes/open-source'
 import { Route as PartnerRouteImport } from './routes/partner'
+import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProductRouteImport } from './routes/product'
 import { Route as ProductBusinessIdeasIndiaRouteImport } from './routes/product-business-ideas-india'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as ResearchedCaseStudiesRouteImport } from './routes/researched-case-studies'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ServiceBusinessIdeasIndiaRouteImport } from './routes/service-business-ideas-india'
@@ -458,6 +460,11 @@ const PartnerRoute = PartnerRouteImport.update({
   path: '/partner',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
@@ -487,6 +494,11 @@ const RefundPolicyRoute = RefundPolicyRouteImport.update({
 const ResearchedCaseStudiesRoute = ResearchedCaseStudiesRouteImport.update({
   id: '/researched-case-studies',
   path: '/researched-case-studies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -858,12 +870,14 @@ export interface FileRoutesByFullPath {
   '/online-business-ideas-india': typeof OnlineBusinessIdeasIndiaRoute
   '/open-source': typeof OpenSourceRoute
   '/partner': typeof PartnerRoute
+  '/partners': typeof PartnersRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/product': typeof ProductRoute
   '/product-business-ideas-india': typeof ProductBusinessIdeasIndiaRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/researched-case-studies': typeof ResearchedCaseStudiesRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/search': typeof SearchRoute
   '/service-business-ideas-india': typeof ServiceBusinessIdeasIndiaRoute
@@ -984,12 +998,14 @@ export interface FileRoutesByTo {
   '/online-business-ideas-india': typeof OnlineBusinessIdeasIndiaRoute
   '/open-source': typeof OpenSourceRoute
   '/partner': typeof PartnerRoute
+  '/partners': typeof PartnersRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/product': typeof ProductRoute
   '/product-business-ideas-india': typeof ProductBusinessIdeasIndiaRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/researched-case-studies': typeof ResearchedCaseStudiesRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/search': typeof SearchRoute
   '/service-business-ideas-india': typeof ServiceBusinessIdeasIndiaRoute
@@ -1110,12 +1126,14 @@ export interface FileRoutesById {
   '/online-business-ideas-india': typeof OnlineBusinessIdeasIndiaRoute
   '/open-source': typeof OpenSourceRoute
   '/partner': typeof PartnerRoute
+  '/partners': typeof PartnersRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/product': typeof ProductRoute
   '/product-business-ideas-india': typeof ProductBusinessIdeasIndiaRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/researched-case-studies': typeof ResearchedCaseStudiesRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/search': typeof SearchRoute
   '/service-business-ideas-india': typeof ServiceBusinessIdeasIndiaRoute
@@ -1239,12 +1257,14 @@ export interface FileRouteTypes {
     | '/online-business-ideas-india'
     | '/open-source'
     | '/partner'
+    | '/partners'
     | '/pricing'
     | '/privacy'
     | '/product'
     | '/product-business-ideas-india'
     | '/refund-policy'
     | '/researched-case-studies'
+    | '/reset-password'
     | '/robots.txt'
     | '/search'
     | '/service-business-ideas-india'
@@ -1365,12 +1385,14 @@ export interface FileRouteTypes {
     | '/online-business-ideas-india'
     | '/open-source'
     | '/partner'
+    | '/partners'
     | '/pricing'
     | '/privacy'
     | '/product'
     | '/product-business-ideas-india'
     | '/refund-policy'
     | '/researched-case-studies'
+    | '/reset-password'
     | '/robots.txt'
     | '/search'
     | '/service-business-ideas-india'
@@ -1490,12 +1512,14 @@ export interface FileRouteTypes {
     | '/online-business-ideas-india'
     | '/open-source'
     | '/partner'
+    | '/partners'
     | '/pricing'
     | '/privacy'
     | '/product'
     | '/product-business-ideas-india'
     | '/refund-policy'
     | '/researched-case-studies'
+    | '/reset-password'
     | '/robots.txt'
     | '/search'
     | '/service-business-ideas-india'
@@ -1618,12 +1642,14 @@ export interface RootRouteChildren {
   OnlineBusinessIdeasIndiaRoute: typeof OnlineBusinessIdeasIndiaRoute
   OpenSourceRoute: typeof OpenSourceRoute
   PartnerRoute: typeof PartnerRoute
+  PartnersRoute: typeof PartnersRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ProductRoute: typeof ProductRoute
   ProductBusinessIdeasIndiaRoute: typeof ProductBusinessIdeasIndiaRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
   ResearchedCaseStudiesRoute: typeof ResearchedCaseStudiesRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SearchRoute: typeof SearchRoute
   ServiceBusinessIdeasIndiaRoute: typeof ServiceBusinessIdeasIndiaRoute
@@ -2093,6 +2119,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PartnerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
@@ -2133,6 +2166,13 @@ declare module '@tanstack/react-router' {
       path: '/researched-case-studies'
       fullPath: '/researched-case-studies'
       preLoaderRoute: typeof ResearchedCaseStudiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -2703,12 +2743,14 @@ const rootRouteChildren: RootRouteChildren = {
   OnlineBusinessIdeasIndiaRoute: OnlineBusinessIdeasIndiaRoute,
   OpenSourceRoute: OpenSourceRoute,
   PartnerRoute: PartnerRoute,
+  PartnersRoute: PartnersRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ProductRoute: ProductRoute,
   ProductBusinessIdeasIndiaRoute: ProductBusinessIdeasIndiaRoute,
   RefundPolicyRoute: RefundPolicyRoute,
   ResearchedCaseStudiesRoute: ResearchedCaseStudiesRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SearchRoute: SearchRoute,
   ServiceBusinessIdeasIndiaRoute: ServiceBusinessIdeasIndiaRoute,

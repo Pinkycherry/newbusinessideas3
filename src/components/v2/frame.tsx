@@ -89,6 +89,14 @@ const MEGA = MENUS.map((m) => ({ label: m.label, Panel: () => <MegaPanel m={m} /
 const HUBS: Record<string, [string, string]> = { Ideas: ["All business ideas", "/browse"], Lists: ["All idea lists", "/lists"], Validate: ["Validate an idea", "/product"], Tools: ["All tools", "/tools"], Learn: ["All guides", "/startup-guides"] };
 type Wire = { i: number; w: number; hub: number; xs: number[] };
 
+/** Header button (19 Dec 2026): visitors without a login get "Get a pass", members "Browse ideas". */
+function HeaderCta() {
+  const auth = useAuth();
+  return auth.status === "authenticated"
+    ? <a className="mm-report mm-cta" href="/browse">Browse ideas</a>
+    : <a className="mm-report mm-cta" href="/pricing">Get a pass</a>;
+}
+
 /** Header account link (16 Dec 2026): the member's name and Log out when signed in, else Log in. */
 function AccountLink() {
   const auth = useAuth();
@@ -216,7 +224,7 @@ export function Header({ active: _active }: { active?: string | undefined }) {
         </div>
         <div className="mm-actions">
           <AccountLink />
-          <a className="mm-report mm-cta" href="/browse">Browse ideas</a>
+          <HeaderCta />
           <a className="mm-mobile-search" href="/search" aria-label="Search"><Search size={20} aria-hidden="true" /></a>
           <button className="mm-mobile-toggle" type="button" aria-label={mobile ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobile} aria-controls="mm-mobile" onClick={() => {setMobile(!mobile);setOpen(null);}}>
@@ -239,7 +247,7 @@ export function Header({ active: _active }: { active?: string | undefined }) {
         <Panel />
       </div>)}
       <nav id="mm-mobile" className="mm-mobile" aria-label="Mobile navigation" hidden={!mobile}>
-        <div className="mm-quick">{[["Browse ideas","/browse"],["Pricing","/pricing"],["Log in","/login"],["Idea lists","/lists"],["Founder tools","/tools"]].map(([label,href])=><a key={href} href={href}>{label}</a>)}</div>
+        <div className="mm-quick">{[["Browse ideas","/browse"],["Pricing","/pricing"],["Log in","/login"],["Partner program","/partners"],["Idea lists","/lists"],["Founder tools","/tools"]].map(([label,href])=><a key={href} href={href}>{label}</a>)}</div>
         {MEGA.map(({label, Panel}) => <details key={label}>
           <summary>{label}<ChevronDown size={18} aria-hidden="true" /></summary>
           <div className="mm-mobile-content"><Panel /></div>
@@ -276,6 +284,8 @@ const FOOTER_COLS: { title: string; links: L[] }[] = [
   { title: "Company", links: [
     { label: "About us", href: "/about" },
     { label: "Contact", href: "/contact" },
+    { label: "Pricing", href: "/pricing" },
+    { label: "Partner program", href: "/partners" },
     { label: "Site map", href: "/sitemap" },
   ] },
 ];
