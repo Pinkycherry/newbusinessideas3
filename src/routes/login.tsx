@@ -31,6 +31,7 @@ function LoginPage() {
   const auth = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [membersOnly, setMembersOnly] = useState(false);
@@ -133,13 +134,25 @@ function LoginPage() {
                   </label>
                   <label className="bi-field">
                     <span>Password</span>
-                    <input
-                      type="password"
-                      autoComplete="current-password"
-                      required
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                    />
+                    <div style={{ position: "relative" }}>
+                      <input
+                        type={showPassword ? "text" : "password"}
+                        autoComplete="current-password"
+                        required
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        style={{ width: "100%", paddingRight: "5.5rem" }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword((v) => !v)}
+                        aria-pressed={showPassword}
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        style={{ position: "absolute", top: 0, right: 0, height: "100%", minWidth: 44, padding: "0 1rem", background: "transparent", border: 0, color: "inherit", fontWeight: 600, cursor: "pointer" }}
+                      >
+                        {showPassword ? "Hide" : "Show"}
+                      </button>
+                    </div>
                   </label>
                   <button className="bi-btn is-primary" type="submit" disabled={busy}>
                     {busy ? "Logging in…" : "Log in"}
