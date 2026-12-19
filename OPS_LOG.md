@@ -9,6 +9,7 @@ One line per change: `- YYYY-MM-DD · where · what · who`. Add yours at the to
 in the same session you made the change. `scripts/session-brief.mjs` prints the
 latest eight lines at the start of every session.
 
+- 2026-12-19 12:40 IST · ethicalfounder.in · Replaced the three pass product images with 4:5 (1080×1350) upright-card versions (media *-4x5-1.webp on products 19894/19895/19896); old square media 20050–20052 deleted.
 - 2026-12-19 12:10 IST · Supabase ubuavzcuwvvedojsrmux + ethicalfounder.in · Migration bi_partner_dashboard_001 (rpc my_partner() for /partner). Desk function v3: adding a partner in the CMS also creates their login (auth user, password emailed) and calls the shop. Snippet 39: new signed route /ef-bi/v1/partner-signed creates the partner's 10% WooCommerce coupon (code = partner code, passes 19894-19896 only, meta _ef_bi_partner) and emails link, coupon and dashboard login.
 - 2026-12-19 11:15 IST · ethicalfounder.in · Uploaded the three square 3D pass images (BBI red/black/chrome, copies in public/images/plans) to the media library with alt text and set them as the product images of 19894 / 19895 / 19896.
 - 2026-12-19 10:25 IST · ethicalfounder.in · Snippet 39 (BBI Settings) now swaps the typed launch prices (99/199/299) on sales page 19903 for the live product prices when the page is served (output filter, page itself not edited) and purges the LiteSpeed cache on every settings save. Added the signed route POST /wp-json/ef-bi/v1/settings-signed (HMAC with the shared order secret, 5-minute window) used by the CMS.

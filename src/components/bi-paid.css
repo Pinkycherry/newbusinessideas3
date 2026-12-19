@@ -107,14 +107,15 @@ html.bi-protect img { -webkit-user-drag: none; }
 .bi-watermark { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; background-repeat: repeat; }
 @media print { html.bi-protect body { display: none !important; } }
 
-/* 3D pass image at the top of each plan card (19 Dec 2026). Square, fills the card width. */
+/* 3D pass image at the top of each plan card (19 Dec 2026). 4:5, edge to edge of the card. */
 .bi-plan-img {
   display: block;
-  width: 100%;
+  width: calc(100% + 48px);
+  max-width: none;
   height: auto;
-  aspect-ratio: 1 / 1;
-  border-radius: 14px;
-  margin: 0 0 14px;
+  aspect-ratio: 4 / 5;
+  margin: -28px -24px 16px;
+  border-radius: 15px 15px 0 0;
   object-fit: cover;
 }
 
